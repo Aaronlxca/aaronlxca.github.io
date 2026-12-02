@@ -10,12 +10,12 @@ const evidence = process.env.QA_OUTPUT_DIR
 const ids = ['home', 'about', 'experience', 'projects', 'resources', 'contact'];
 fs.mkdirSync(path.join(evidence, 'screenshots'), { recursive: true });
 
-async function settle(page) { await page.waitForTimeout(1100); }
+async function settle(page) { await page.waitForFunction(() => document.documentElement.classList.contains('world-ready')); }
 async function chapter(page, id) {
   const link = await chapterLink(page, id);
   await expect(link).toBeVisible();
   await link.click();
-  await settle(page);
+  await expect(page.locator('#' + id + '-heading')).toBeFocused();
 }
 async function geometry(page) {
   return page.evaluate(() => ({
@@ -44,8 +44,7 @@ test('six chapters: navigation, screenshots, geometry, accessibility and disclos
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('/');
   await settle(page);
-  if(info.project.name==='desktop') await expect(page.locator('html')).toHaveClass(/cascade-enabled/);
-  else await expect(page.locator('html')).not.toHaveClass(/cascade-enabled/);
+  await expect(page.locator('html')).toHaveClass(/world-ready/);
   await expect(page.locator('main > section')).toHaveCount(6);
   const results = [];
   for (const [index, id] of ids.entries()) {
@@ -96,11 +95,17 @@ test('desktop cascade, keyboard, history, reduced motion and breakpoint probes',
   await page.goto('/'); await settle(page);
   const probes = {};
   probes.initial = await geometry(page);
-  await page.mouse.wheel(0, 100); await page.waitForTimeout(320);
+  const boundary = await page.locator('#about').evaluate(section => section.offsetTop);
+  await page.mouse.wheel(0, Math.round(boundary - page.viewportSize().height * .32));
+  await expect.poll(async () => Number(await page.locator('html').getAttribute('data-phase'))).toBeGreaterThan(.10);
+  expect(Number(await page.locator('html').getAttribute('data-phase'))).toBeLessThan(.95);
   await page.screenshot({ path: path.join(evidence, 'screenshots/desktop-transition-home-about.png') });
-  await settle(page);
   probes.wheel = await geometry(page);
-  await expect(page.locator('#about')).toHaveClass(/is-active/);
+  expect(probes.wheel.chapters[0].top).toBeLessThan(-20);
+  await page.getByRole('button', {name:'Pause scene'}).click();
+  await expect(page.locator('html')).toHaveClass(/scene-paused/);
+  await page.getByRole('button', {name:'Resume scene'}).click();
+  await expect(page.locator('html')).not.toHaveClass(/scene-paused/);
   await chapter(page, 'home');
   await page.keyboard.press('Tab');
   probes.focusAfterNavigationAndTab = await geometry(page);
@@ -112,16 +117,17 @@ test('desktop cascade, keyboard, history, reduced motion and breakpoint probes',
   probes.skipThenTab = await geometry(page);
   await expect(page.locator('#home .actions a').first()).toBeFocused();
   await page.goto('/'); await settle(page);
-  await page.keyboard.press('PageDown'); await settle(page);
+  await page.keyboard.press('PageDown');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(200);
   probes.pageDown = await geometry(page);
-  await expect(page.locator('#about')).toHaveClass(/is-active/);
   await chapter(page, 'projects'); await chapter(page, 'contact');
-  await page.goBack(); await settle(page);
+  await page.goBack();
+  await expect(page.locator('#projects-heading')).toBeFocused();
   probes.history = await geometry(page);
   await expect(page.locator('#projects')).toHaveClass(/is-active/);
   await page.emulateMedia({ reducedMotion: 'reduce' }); await settle(page);
   probes.reduced = await geometry(page);
-  expect(probes.reduced.classes).not.toContain('cascade-enabled');
+  await expect(page.locator('#scene-pause')).toBeHidden();
   await chapter(page, 'home');
   const before = await page.evaluate(() => scrollY);
   await page.locator('#home .actions a[href="#projects"]').click();
@@ -193,9 +199,9 @@ test('targeted audit diagnostics', async ({ page, context }, info) => {
     await page.waitForTimeout(20);
   }
   await swipe.send('Input.dispatchTouchEvent', {type:'touchEnd',touchPoints:[]});
-  await settle(page);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(20);
   results.nativeTouchSwipe=await geometry(page);
-  expect(results.nativeTouchSwipe.classes).not.toContain('cascade-enabled');
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(20);
   expect(results.nativeTouchSwipe.chapters[0].top).toBeLessThan(-20);
   await page.screenshot({path:path.join(evidence,'screenshots/mobile-dispatched-touch-swipe.png')});
   const tc=await context.browser().newContext({viewport:{width:1024,height:768},hasTouch:true,isMobile:true});
@@ -205,6 +211,9 @@ test('targeted audit diagnostics', async ({ page, context }, info) => {
   await tc.close();
   const nc=await context.browser().newContext({viewport:{width:390,height:844},javaScriptEnabled:false});
   const n=await nc.newPage(); await n.goto(info.project.use.baseURL+'/');
+  await expect(n.locator('.chapter')).toHaveCount(6);
+  await expect(n.locator('#projects details')).toHaveCount(3);
+  await expect(n.locator('.environment')).toBeHidden();
   results.noJS={menuDisplay:await n.locator('.small-nav nav').evaluate(e=>getComputedStyle(e).display),chapterCount:await n.locator('.chapter').count()};
   await n.screenshot({path:path.join(evidence,'screenshots/mobile-no-javascript.png')});
   await nc.close();

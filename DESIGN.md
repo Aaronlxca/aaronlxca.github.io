@@ -73,6 +73,8 @@ components:
 
 # Design System: Aarón Lozano Portfolio
 
+> The design measurements below document the original homepage audit. The current Luminous Intelligence foreground uses the locally hosted Plus Jakarta Sans and Inter faces and the tokens in [palette.css](palette.css). See [Evolving World](docs/evolving-world.md) for the foreground reference, current layer architecture, materials, and motion behavior.
+
 ## Overview
 
 This document records the existing implementation, including the A01–A04 accessibility corrections in PR #1, not a proposed redesign. The original `69af386` appearance remains documented in [the historical audit](audit/REPORT.md). Sources are the inline CSS, semantic HTML, interaction script, favicon and rendered homepage. The owner describes its intended character as **professional, precise, and approachable**. The homepage is an ordered six-chapter presentation of José Aarón Lozano Campos’s work in finance, business strategy, technology and sustainability.

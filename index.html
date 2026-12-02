@@ -11,8 +11,13 @@
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="portfolio.css">
   <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="world-integration.css">
 </head>
 <body class="portfolio">
+  <div class="environment" aria-hidden="true" hidden>
+    <canvas id="world"></canvas>
+    <canvas id="world-light"></canvas>
+  </div>
   <a class="skip" href="#home">Skip to content</a>
   <header class="site-header">
       <a class="wordmark" href="#home" aria-label="Aarón Lozano, home">
@@ -27,6 +32,8 @@
         <a href="#resources">Resources</a>
         <a href="#contact">Contact</a>
       </nav>
+      <div class="header-controls">
+      <button class="scene-pause" type="button" id="scene-pause" hidden>Pause scene</button>
       <a class="header-resume" href="resume.html">Résumé <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <details class="small-nav">
         <summary>Menu <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M3.5 6.5h13m-13 7h13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></summary>
@@ -40,6 +47,7 @@
           <a href="resume.html">Résumé</a>
         </nav>
       </details>
+      </div>
   </header>
   <nav class="chapter-rail" aria-label="Jump to section">
     <a href="#home" aria-label="Home" aria-current="page"><span aria-hidden="true">Home</span></a>
@@ -77,7 +85,7 @@
       <div class="home">
       <div class="reading">
         <p class="identity">Hi, I’m <strong>Aarón Lozano.</strong></p>
-        <h1 id="home-heading"><span class="title-line">Using business &amp;</span> <span class="title-line">technology for social &amp;</span> <span class="title-line impact">environmental impact.</span></h1>
+        <h1 id="home-heading" tabindex="-1"><span class="title-line">Using business &amp;</span> <span class="title-line">technology for social &amp;</span> <span class="title-line impact">environmental impact.</span></h1>
         <p class="lead">I work across finance, business strategy and technology—evaluating opportunities, improving business systems and turning complex information into practical decisions. I’m especially interested in applying that work to financial empowerment, renewable energy and more sustainable ways of producing and growing.</p>
         <div class="actions">
           <a class="action primary" href="#projects">Explore my work <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3.5 10h13m-5-5 5 5-5 5" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -102,7 +110,7 @@
       <div class="section-shell">
         <div class="about-layout chapter-content">
           <div class="biography biography-opening">
-            <h2 id="about-heading">I like figuring out how things fit together.</h2>
+            <h2 id="about-heading" tabindex="-1">I like figuring out how things fit together.</h2>
             <p class="lead">My journey into finance began with curiosity. While exploring entrepreneurship and digital businesses, I discovered trading and cryptocurrencies. What started as an interest in financial markets became a fascination with analysis, complexity, and how deeply finance connects to nearly every aspect of a business. That curiosity eventually led me to pursue a degree in Finance and Banking.</p>
           </div>
           <aside class="method" aria-labelledby="method-heading">
@@ -123,24 +131,7 @@
                   <label for="terrain-act">Take action</label>
                 </div>
               </div>
-              <figure class="strata" aria-hidden="true">
-                <img class="stratum stratum-blue" src="assets/stratum-blue.webp" width="920" height="680" loading="lazy" alt="">
-                <img class="stratum stratum-mist" src="assets/stratum-mist.webp" width="920" height="680" loading="lazy" alt="">
-                <img class="stratum stratum-sage" src="assets/stratum-sage.webp" width="920" height="680" loading="lazy" alt="">
-                <svg class="method-traces" viewBox="0 0 920 680" fill="none">
-                  <g class="trace trace-break">
-                    <path d="M206 401v91m0-44h17M723 260v114m-17-57h17" stroke="var(--navy)" stroke-opacity=".42" stroke-dasharray="4 8" stroke-width="1.5"/>
-                  </g>
-                  <g class="trace trace-connect">
-                    <path d="M234 506 355 484 468 462C511 448 492 426 438 414S373 381 430 360l112-46c37-15 88-38 84-69l-12-38" pathLength="1" class="trace-line"/>
-                    <circle cx="234" cy="506" r="7"/><circle cx="438" cy="414" r="7"/>
-                    <circle cx="542" cy="314" r="7"/><circle cx="614" cy="207" r="7"/>
-                  </g>
-                  <g class="trace trace-act">
-                    <path d="m229 428 128-35 87-36 77 13 80-35 64-47-27 4 27-4-11 24" pathLength="1" class="trace-line"/>
-                  </g>
-                </svg>
-              </figure>
+              <div class="method-terrain" aria-hidden="true"></div>
             </fieldset>
             <ol class="method-steps">
               <li><h4>Break it down</h4><p id="method-break-copy">Understand the problem, investigate its individual components, and challenge the assumptions behind it.</p></li>
@@ -175,7 +166,7 @@
         <div class="chapter-content">
           <div class="career-layout">
             <div class="career-intro">
-              <h2 id="experience-heading">Work that connects<br>strategy with reality.</h2>
+              <h2 id="experience-heading" tabindex="-1">Work that connects<br>strategy with reality.</h2>
               <p class="section-lead">From investment-readiness processes to SME financial systems and operational analysis, my experience combines financial judgment with practical execution.</p>
               <a class="action outline" href="resume.html">Explore full résumé <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 15 15 5M7.5 5h7.5v7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
@@ -208,10 +199,13 @@
       <div class="section-shell">
         <div class="chapter-content">
           <header class="projects-lead">
-            <h2 id="projects-heading">Ideas into action.<br>Evidence into impact.</h2>
-            <p class="section-lead">Representative work and research, with the analytical question, contribution and stage made explicit. Project details are summarized where original files are confidential.</p>
+            <h2 id="projects-heading" tabindex="-1">Ideas into action.<br>Evidence into impact.</h2>
+            <div>
+              <p class="section-lead">Representative work and research, with the analytical question, contribution and stage made explicit. Project details are summarized where original files are confidential.</p>
+                <p class="world-caveat" hidden>The evolving world is a conceptual illustration of a future landscape.</p>
+            </div>
           </header>
-          <article class="project-feature">
+          <article class="project-feature" data-intervention="0">
             <div class="project-copy">
               <p class="project-field"><span aria-hidden="true">01</span> Venture assessment</p>
               <h3>Sustainable Investments Navigator</h3>
@@ -229,7 +223,7 @@
             </figure>
           </article>
           <div class="project-continuations">
-            <article class="project-carbon">
+            <article class="project-carbon" data-intervention="1">
               <figure class="project-visual watershed">
                 <img src="assets/carbon-watershed.webp" width="1120" height="670" loading="lazy" alt="">
                 <img class="network" src="assets/carbon-network.svg" width="1120" height="670" loading="lazy" alt="">
@@ -243,7 +237,7 @@
               <details><summary>Read the approach</summary><p>My contribution focused on dashboard development and analytical reporting. The research was an institutional effort; this portfolio does not reproduce unpublished data or claim sole authorship.</p></details>
             </div>
             </article>
-            <article class="project-solar">
+            <article class="project-solar" data-intervention="2">
               <figure class="project-visual solar">
                 <img src="assets/solar-field.webp" width="1250" height="740" loading="lazy" alt="">
                 <figcaption>Hypothetical array illustration</figcaption>
@@ -269,7 +263,7 @@
       <div class="section-shell">
         <div class="resources-layout chapter-content">
           <div class="resources-intro">
-            <h2 id="resources-heading">Useful references.<br>Useful thinking.</h2>
+            <h2 id="resources-heading" tabindex="-1">Useful references.<br>Useful thinking.</h2>
             <p class="section-lead">A curated starting point for financial and energy-transition research. External resources belong to their publishers; original models and notes will be published after review.</p>
           </div>
           <section class="external-references" aria-labelledby="external-heading">
@@ -307,7 +301,7 @@
       <div class="section-shell">
         <div class="contact-layout chapter-content">
           <div class="contact-invitation">
-            <h2 id="contact-heading">Good work begins<br>with a <span class="accent">conversation.</span></h2>
+            <h2 id="contact-heading" tabindex="-1">Good work begins<br>with a <span class="accent">conversation.</span></h2>
             <p class="section-lead">I am interested in connecting with people and organizations working at the intersection of finance, business strategy, sustainable investment and the energy transition.</p>
             <p class="contact-disciplines">Professional connections · Collaboration · Opportunities</p>
           </div>
@@ -323,7 +317,7 @@
       </div>
     </section>
   </main>
-  <script src="portfolio.js" defer></script>
+  <script src="portfolio.js" type="module"></script>
   <script src="motion.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,158 @@
+/* The original foreground keeps its own composition. These layers only
+   control how the persistent scene shows through it. */
+html { scroll-padding-block-start: var(--header-height); }
+.chapter { scroll-margin-block-start: calc(0px - var(--header-height)); }
+.chapter :is(a, button, summary) { scroll-margin-block: .72rem; }
+
+.environment {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.environment canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+#main { position: relative; }
+.world-ready .chapter { background: none; }
+.world-ready .art::before,
+.world-ready :is(.art img, .foreground-light, .about-land, .career-planes, .resources-land, .project-atmosphere, .contact-scene) {
+  display: none;
+}
+
+.world-ready .chapter::before {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+}
+.world-ready .art::after { background: none; }
+.world-ready .portrait-arc { z-index: 5; opacity: .68; }
+
+.world-ready .home-stage::before {
+  background:
+    linear-gradient(96deg, var(--navy) 0%, rgb(15 23 40 / .95) 23%, rgb(15 23 40 / .78) 43%, transparent 78%),
+    linear-gradient(0deg, rgb(15 23 40 / .88), transparent 24%);
+}
+
+.world-ready .light-ground::before {
+  background: linear-gradient(102deg, rgb(247 244 239 / .98) 5%, rgb(247 244 239 / .91) 42%, rgb(247 244 239 / .76) 73%, rgb(221 230 222 / .43));
+}
+.world-ready .about::before {
+  background: linear-gradient(102deg, rgb(247 244 239 / .98) 9%, rgb(247 244 239 / .94) 43%, rgb(247 244 239 / .61) 57%, rgb(247 244 239 / .30) 71%, rgb(221 230 222 / .13));
+}
+.world-ready .experience::before {
+  background: linear-gradient(97deg, rgb(247 244 239 / .97), rgb(247 244 239 / .87) 47%, rgb(247 244 239 / .82) 85%);
+}
+.world-ready .resources::before {
+  background: linear-gradient(117deg, rgb(247 244 239 / .98), rgb(247 244 239 / .87) 57%, rgb(221 230 222 / .66));
+}
+
+.world-ready .projects::before {
+  background:
+    linear-gradient(100deg, rgb(15 23 40 / .97), rgb(15 23 40 / .85) 62%, rgb(15 23 40 / .62)),
+    linear-gradient(180deg, rgb(15 23 40 / .35), transparent 28%);
+}
+.world-ready .contact::before {
+  background:
+    linear-gradient(97deg, rgb(15 23 40 / .98), rgb(15 23 40 / .91) 32%, rgb(15 23 40 / .49) 63%, transparent 97%),
+    linear-gradient(0deg, rgb(15 23 40 / .89), transparent 20%, transparent 76%, rgb(15 23 40 / .47));
+}
+.world-ready .contact-links {
+  margin-inline: -.85rem;
+  padding: .8rem .85rem .35rem;
+  background: linear-gradient(108deg, rgb(15 23 40 / .74), rgb(15 23 40 / .50));
+}
+.world-ready .method { position: relative; isolation: isolate; }
+.world-ready .method::before {
+  position: absolute;
+  z-index: -1;
+  inset: -1.1rem -2.2rem -2rem;
+  content: "";
+  background: linear-gradient(180deg, rgb(247 244 239 / .83) 4.3rem, transparent 9.8rem,
+    transparent 45%, rgb(247 244 239 / .93) 70%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 82%, transparent);
+}
+.method-terrain { display: none; }
+.world-ready .method-terrain {
+  display: block;
+  aspect-ratio: 920 / 560;
+  min-block-size: 7.5rem;
+  border-block-end: 1px solid var(--light-rule);
+  margin-block-end: 1rem;
+}
+
+/* Keep the feature and two case compositions. The images act as research
+   plates, while the active case is also located in the background. */
+.world-ready .project-visual {
+  border-block-end: 1px solid var(--dark-rule);
+}
+.world-ready .project-visual img:first-child {
+  mask-image: linear-gradient(105deg, transparent, black 15%, black 92%, transparent);
+}
+.world-ready .project-visual .network { opacity: .86; }
+.world-ready [data-intervention]:has(details[open]) .project-field { color: var(--lime); }
+.world-caveat { margin-block-start: .5rem; color: var(--mist); font-size: .81rem; }
+
+.world-ready #contact { min-block-size: 100svh; }
+[hidden] { display: none !important; }
+.header-controls { display: flex; align-items: center; justify-content: flex-end; gap: .72rem; }
+.scene-pause {
+  min-block-size: 2.75rem;
+  padding: .3rem .58rem;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  border-radius: 100vw;
+  background: var(--navy);
+  color: var(--warm-white);
+  font: 630 .78rem var(--read);
+  cursor: pointer;
+}
+.scene-pause:hover { border-color: var(--cyan); }
+
+
+/* A paper wash remains under the compact reading layout. Narrow viewports
+   share the same terrain, with the open method and contact areas revealing it. */
+@media (max-width: 43rem) {
+  .world-ready .home-stage::before {
+    background: linear-gradient(180deg, var(--navy) 4.1rem, rgb(15 23 40 / .89) 44%, rgb(15 23 40 / .59) 66%, transparent 85%, rgb(15 23 40 / .84));
+  }
+  .world-ready .contact::before {
+    background: linear-gradient(180deg, rgb(15 23 40 / .96) 13%, rgb(15 23 40 / .84) 32%, rgb(15 23 40 / .16) 52%, rgb(15 23 40 / .39) 58%, rgb(15 23 40 / .87) 89%);
+  }
+  .world-ready .contact-layout { row-gap: clamp(8rem, 24svh, 14rem); }
+  .world-ready .contact-invitation {
+    background: linear-gradient(90deg, rgb(15 23 40 / .4), transparent);
+  }
+  .world-ready .light-ground::before {
+    background: linear-gradient(165deg, rgb(247 244 239 / .99), rgb(247 244 239 / .88) 52%, rgb(247 244 239 / .89) 82%, rgb(221 230 222 / .92));
+  }
+  .world-ready .projects::before { background: linear-gradient(145deg, rgb(15 23 40 / .94), rgb(15 23 40 / .79), rgb(15 23 40 / .91)); }
+  .header-controls { gap: .2rem; }
+  .scene-pause { font-size: .72rem; padding-inline: .38rem; }
+  .small-nav summary { padding-inline: .6rem; }
+  .world-ready .contact-links { margin-inline: -.55rem; padding-inline: .55rem; }
+  .world-ready .method::before { inset-inline: -.7rem; }
+  .world-ready .about::before {
+    background: linear-gradient(180deg, rgb(247 244 239 / .97) 17%, rgb(247 244 239 / .81) 41%, rgb(247 244 239 / .60) 48%,
+      rgb(247 244 239 / .91) 62%, rgb(247 244 239 / .96) 86%);
+  }
+}
+
+@media (max-width: 21.5rem) {
+  .portfolio .site-header { padding-inline: .8rem; gap: .35rem; }
+  .small-nav summary svg { inline-size: 1rem; }
+  .scene-pause { padding-inline: .15rem; }
+  .portfolio .wordmark { font-size: 1rem; gap: .37rem; }
+}
+@media (forced-colors: active) {
+  .environment, .scene-pause { display: none; }
+  .world-ready .chapter { background: Canvas; color: CanvasText; }
+  .world-ready .chapter::before { display: none; }
+}
