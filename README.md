@@ -10,7 +10,7 @@ The previous public version is preserved on [backup/pre-luminous-live-testing](h
 
 ## Design documentation and homepage audit
 
-[DESIGN.md](DESIGN.md) records the original visual identity. The Luminous Intelligence live-testing version retains the six chapters and the existing résumé content. [audit/REPORT.md](audit/REPORT.md) contains the responsive and accessibility audit, severity-ranked findings, test limits and screenshot links. Open [audit/gallery.html](audit/gallery.html) for the six-chapter screenshot gallery. No production HTML, CSS, content or interaction was changed by this audit.
+[DESIGN.md](DESIGN.md) documents the Cascade World homepage on this branch. The earlier responsive and accessibility findings and screenshots are available in [the historical audit](audit/REPORT.md) and its [gallery](audit/gallery.html).
 
 Impeccable is installed as a project-local Codex skill. Its pinned source and installation details are in [.agents/skills/IMPECCABLE.md](.agents/skills/IMPECCABLE.md).
 

@@ -1,177 +1,196 @@
-(function(){
-  "use strict";
-  var doc=document.documentElement,main=document.getElementById('main');
-  var chapters=Array.from(main.querySelectorAll(':scope > .chapter'));
-  var navLinks=Array.from(document.querySelectorAll('.wide-nav a[href^="#"],.small-nav a[href^="#"],.chapter-rail a[href^="#"]'));
-  var menu=document.querySelector('.small-nav'),toggle=menu.querySelector('summary');
-  var year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
-  var headings=chapters.map(function(c){var h=c.querySelector('h1,h2');if(h)h.tabIndex=-1;return h;});
-  function focusChapter(i){if(headings[i])headings[i].focus({preventScroll:true});}
-  function closeMenu(){menu.open=false;}
-  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
-  var largeScreen=window.matchMedia('(min-width:821px) and (min-height:560px) and (pointer:fine)');
-  var mobileProgress=document.getElementById('mobile-progress');
-  var reduceMotion=window.matchMedia('(prefers-reduced-motion:reduce)');
-  var active=0,deck=false,lockUntil=0,accum=0,resizeQueued=false;
-  var chapterDuration=680;
-  function indexForHash(){
-    return chapters.findIndex(function(p){return '#'+p.id===window.location.hash;});
-  }
-  function nearestVisible(){
-    var nearest=0,dist=Infinity;
-    chapters.forEach(function(p,i){var d=Math.abs(p.getBoundingClientRect().top);if(d<dist){nearest=i;dist=d;}});
-    return nearest;
-  }
-  function markActive(i){
-    var previous=active;
-    active=Math.max(0,Math.min(i,chapters.length-1));
-    chapters.forEach(function(c,j){
-      c.classList.toggle('is-active',j===active);
-      c.inert=deck&&j!==active;
-    });
-    navLinks.forEach(function(a){
-      if(a.getAttribute('href')==='#'+chapters[active].id)a.setAttribute('aria-current','location');
-      else a.removeAttribute('aria-current');
-    });
-    document.body.dataset.ground=chapters[active].classList.contains('light-ground')?'light':'dark';
-    if(mobileProgress)mobileProgress.style.transform='scaleX('+((active+1)/chapters.length)+')';
-    if(active!==previous)document.dispatchEvent(new Event('portfolio:chapter-change'));
-  }
-  function positionDeck(){
-    main.style.transform='translate3d(0,-'+(active*100)+'svh,0)';
-  }
-  function configure(){
-    var next=largeScreen.matches&&!reduceMotion.matches;
-    if(next===deck){if(!deck)syncMobilePosition();return;}
-    if(next){
-      var requested=indexForHash();
-      var fromScroll=requested>=0?requested:nearestVisible();
-      deck=true;
-      doc.classList.add('cascade-enabled');
-      markActive(fromScroll);
-      positionDeck();
-      requestAnimationFrame(function(){if(deck)doc.classList.add('cascade-ready');});
-    }else{
-      var wasDeck=deck,prior=active;
-      deck=false;
-      doc.classList.remove('cascade-enabled','cascade-ready','cascade-jump');
-      main.style.removeProperty('transform');
-      markActive(prior);
-      if(wasDeck)requestAnimationFrame(function(){chapters[prior].scrollIntoView({behavior:'instant',block:'start'});});
+import { makeWorld } from './world.js';
+
+const root = document.documentElement;
+const main = document.querySelector('main');
+const chapters = [...main.querySelectorAll(':scope > .chapter')];
+const chapterStates = [
+  'Mountain headwaters', 'Terrain and watershed', 'Routes and foundations',
+  'Project intervention sites', 'Knowledge and energy networks', 'Solarpunk river district'
+];
+const header = document.querySelector('.site-header');
+const navLinks = [...header.querySelectorAll('nav a[href^="#"]')];
+const menu = header.querySelector('.small-nav');
+const motion = document.querySelector('#motion');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const forcedColors = matchMedia('(forced-colors: active)');
+const canvas = document.querySelector('#world');
+const legend = document.querySelector('#world-stage');
+const sites = document.querySelector('.sites');
+const tabs = [...sites.querySelectorAll('a')];
+const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+
+let world;
+let anchors;
+let selected = 0;
+let active = -1;
+let phase = NaN;
+let pendingFrame = 0;
+let paused = false;
+
+function ease(t) {
+  const bounded = Math.max(0, Math.min(t, 1));
+  return bounded * bounded * (3 - 2 * bounded);
+}
+
+function update() {
+  pendingFrame = 0;
+  const top = window.scrollY;
+  const viewport = document.documentElement.clientHeight;
+  let index = 0;
+  while (index < anchors.length - 1 && anchors[index + 1] <= top + 1) index++;
+  const next = anchors[index + 1];
+
+  const current = next === undefined || paused || reduced.matches
+    ? index
+    : index + ease(1 - (next - top) / (viewport * .59));
+
+  // The active link follows the heading approaching the reading area.
+  const visible = next !== undefined && next - top <= viewport * .15 ? index + 1 : index;
+  if (visible !== active) {
+    chapters[active]?.classList.remove('is-active');
+    active = visible;
+    chapters[active].classList.add('is-active');
+    for (const link of navLinks) {
+      if (link.hash === '#' + chapters[active].id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     }
-    accum=0;
+    legend.textContent = world ? chapterStates[active] : '';
   }
-  function go(i,hashMode,direction,moveFocus){
-    if(i<0||i>=chapters.length)return;
-    if(!deck)return;
-    var old=active;
-    var carryFocus=i!==old&&chapters[old].contains(document.activeElement);
-    var jump=Math.abs(i-old)>1;
-    var wasJump=doc.classList.contains('cascade-jump');
-    doc.classList.toggle('cascade-jump',jump);
-    if(wasJump&&!jump)main.getBoundingClientRect();
-    markActive(i);
-    if(i!==old||direction===0){
-      if(direction<0)chapters[i].scrollTop=Math.max(0,chapters[i].scrollHeight-chapters[i].clientHeight);
-      else chapters[i].scrollTop=0;
-    }
-    positionDeck();
-    lockUntil=performance.now()+(jump?160:chapterDuration);
-    accum=0;
-    var hash='#'+chapters[i].id;
-    if(hashMode==='push'&&location.hash!==hash)history.pushState(null,'',hash);
-    else if(hashMode==='replace')history.replaceState(null,'',hash);
-    if(moveFocus||carryFocus)focusChapter(i);
+
+  if (current !== phase) {
+    phase = current;
+    root.dataset.phase = current.toFixed(2);
+    root.style.setProperty('--progress', (current + 1) / chapters.length);
+    world?.render(current, selected);
   }
-  function innerScroll(delta){
-    var c=chapters[active],max=Math.max(0,c.scrollHeight-c.clientHeight);
-    if(delta>0&&c.scrollTop<max-3){c.scrollTop=Math.min(max,c.scrollTop+delta);return true;}
-    if(delta<0&&c.scrollTop>3){c.scrollTop=Math.max(0,c.scrollTop+delta);return true;}
-    return false;
+}
+
+function requestUpdate() {
+  if (!pendingFrame) pendingFrame = requestAnimationFrame(update);
+}
+
+function measure() {
+  anchors = chapters.map(section => section.getBoundingClientRect().top + window.scrollY);
+  phase = NaN;
+  requestUpdate();
+}
+
+function resize() {
+  world?.resize();
+  measure();
+}
+
+function scrollToChapter(section, focus) {
+  const top = section.getBoundingClientRect().top + window.scrollY;
+  window.scrollTo({ top, behavior: 'instant' });
+  if (focus) section.querySelector('h1, h2').focus({ preventScroll: true });
+  requestUpdate();
+}
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const section = chapters.find(item => link.hash === '#' + item.id);
+  if (!section) return;
+
+  event.preventDefault();
+  menu.open = false;
+  if (link.hash !== location.hash && !link.matches('.skip')) {
+    history.pushState(null, '', link.hash);
   }
-  window.addEventListener('wheel',function(e){
-    if(!deck||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;
-    if(e.target.closest('input,textarea,select,[contenteditable="true"]'))return;
-    var amount=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?window.innerHeight:1);
-    if(Math.abs(amount)<1)return;
-    e.preventDefault();
-    if(performance.now()<lockUntil)return;
-    if(innerScroll(amount)){accum=0;return;}
-    if((accum>0)!==(amount>0))accum=0;
-    accum+=amount;
-    if(Math.abs(accum)>=60)go(active+(amount>0?1:-1),'replace',amount>0?1:-1);
-  },{passive:false});
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'){var wasOpen=menu.open;closeMenu();if(wasOpen)toggle.focus({preventScroll:true});return;}
-    if(!deck||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
-    var target=e.target;
-    if(target.closest('input,textarea,select,button,a,summary,[contenteditable="true"]'))return;
-    var dir=(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' ')?1:(e.key==='ArrowUp'||e.key==='PageUp')?-1:0;
-    if(!dir)return;
-    e.preventDefault();
-    if(performance.now()<lockUntil)return;
-    if(!innerScroll(dir*300))go(active+dir,'replace',dir,true);
+  scrollToChapter(section, true);
+});
+
+addEventListener('popstate', () => {
+  const section = chapters.find(item => location.hash === '#' + item.id);
+  if (section || !location.hash) {
+    requestAnimationFrame(() => scrollToChapter(section || chapters[0], true));
+  }
+});
+
+menu.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !menu.open) return;
+  menu.open = false;
+  menu.querySelector('summary').focus();
+});
+
+function selectProject(index) {
+  selected = index;
+  tabs.forEach((tab, i) => {
+    const chosen = index === i;
+    tab.setAttribute('aria-selected', String(chosen));
+    tab.tabIndex = chosen ? 0 : -1;
+    panels[i].hidden = !chosen;
   });
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    a.addEventListener('click',function(e){
-      var index=chapters.findIndex(function(c){return '#'+c.id===a.getAttribute('href');});
-      if(index<0||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
-      if(a.classList.contains('skip')){
-        e.preventDefault();
-        if(deck)go(0,'push',0,true);
-        else{
-          chapters[0].scrollIntoView({behavior:'instant',block:'start'});
-          if(location.hash!=='#home')history.pushState(null,'','#home');
-          focusChapter(0);
-        }
-        return;
-      }
-      e.preventDefault();
-      if(deck)go(index,'push',0,true);
-      else{
-        chapters[index].scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth',block:'start'});
-        if(window.location.hash!=='#'+chapters[index].id)history.pushState(null,'','#'+chapters[index].id);
-        focusChapter(index);
-      }
-    });
+  measure();
+}
+
+sites.setAttribute('role', 'tablist');
+sites.setAttribute('aria-label', 'Project sites');
+tabs.forEach((tab, i) => {
+  tab.id = 'site-tab-' + (i + 1);
+  tab.setAttribute('role', 'tab');
+  tab.setAttribute('aria-controls', panels[i].id);
+  panels[i].setAttribute('role', 'tabpanel');
+  panels[i].setAttribute('aria-labelledby', tab.id);
+  panels[i].tabIndex = 0;
+
+  tab.addEventListener('click', event => {
+    event.preventDefault();
+    selectProject(i);
   });
-  window.addEventListener('popstate',function(){
-    var i=indexForHash();
-    if(i<0&&!window.location.hash)i=0;
-    if(i>=0){
-      if(deck)go(i,'none',0);
-      else chapters[i].scrollIntoView({behavior:'instant',block:'start'});
-      // Let browser history restore its state before restoring destination focus.
-      requestAnimationFrame(function(){focusChapter(i);});
-    }
+
+  tab.addEventListener('keydown', event => {
+    const next = {
+      ArrowRight: (i + 1) % tabs.length,
+      ArrowLeft: (i + tabs.length - 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+      ' ': i
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    selectProject(next);
+    tabs[next].focus();
   });
-  function refresh(){
-    if(resizeQueued)return;
-    resizeQueued=true;
-    requestAnimationFrame(function(){resizeQueued=false;configure();if(deck)positionDeck();});
-  }
-  window.addEventListener('resize',refresh,{passive:true});
-  if(largeScreen.addEventListener)largeScreen.addEventListener('change',refresh);
-  if(reduceMotion.addEventListener)reduceMotion.addEventListener('change',refresh);
-  var mobileScrollFrame=false;
-  function syncMobilePosition(){
-    if(deck)return;
-    var focus=window.innerHeight*.4,idx=-1;
-    chapters.some(function(chapter,i){
-      var rect=chapter.getBoundingClientRect();
-      if(rect.top<=focus&&rect.bottom>focus){idx=i;return true;}
-      return false;
-    });
-    markActive(idx>=0?idx:nearestVisible());
-  }
-  window.addEventListener('scroll',function(){
-    if(deck||mobileScrollFrame)return;
-    mobileScrollFrame=true;
-    requestAnimationFrame(function(){mobileScrollFrame=false;syncMobilePosition();});
-  },{passive:true});
-  var initial=indexForHash();
-  if(initial>=0)active=initial;
-  configure();
-  if(!deck)syncMobilePosition();
-  if(deck&&initial>=0)go(initial,'none',0);
-})();
+});
+
+function updateMotion() {
+  motion.hidden = !world || reduced.matches || forcedColors.matches;
+  motion.textContent = paused ? 'Resume scene' : 'Pause scene';
+  root.classList.toggle('motion-paused', paused);
+  requestUpdate();
+}
+
+motion.addEventListener('click', () => {
+  paused = !paused;
+  updateMotion();
+});
+reduced.addEventListener('change', updateMotion);
+forcedColors.addEventListener('change', () => {
+  phase = NaN;
+  updateMotion();
+});
+
+addEventListener('scroll', requestUpdate, { passive: true });
+addEventListener('resize', resize, { passive: true });
+const observer = new ResizeObserver(measure);
+for (const section of chapters) observer.observe(section);
+
+const initialPanel = panels.findIndex(panel => '#' + panel.id === location.hash);
+selectProject(Math.max(0, initialPanel));
+
+const year = document.querySelector('#year');
+year.textContent = new Date().getFullYear();
+resize();
+
+// Allow the document to paint and focus independently of the decorative canvas.
+requestAnimationFrame(() => {
+  world = makeWorld(canvas);
+  canvas.hidden = !world;
+  root.classList.toggle('world-ready', Boolean(world));
+  active = -1;
+  resize();
+  updateMotion();
+});
