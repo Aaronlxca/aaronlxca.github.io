@@ -10,12 +10,12 @@ const evidence = process.env.QA_OUTPUT_DIR
 const ids = ['home', 'about', 'experience', 'projects', 'resources', 'contact'];
 fs.mkdirSync(path.join(evidence, 'screenshots'), { recursive: true });
 
-async function settle(page) { await page.waitForTimeout(1100); }
+async function settle(page) { await page.waitForFunction(() => document.documentElement.dataset.phase !== undefined); }
 async function chapter(page, id) {
   const link = await chapterLink(page, id);
   await expect(link).toBeVisible();
   await link.click();
-  await settle(page);
+  await expect(page.locator('#' + id)).toHaveClass(/is-active/);
 }
 async function geometry(page) {
   return page.evaluate(() => ({
@@ -44,8 +44,7 @@ test('six chapters: navigation, screenshots, geometry, accessibility and disclos
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('/');
   await settle(page);
-  if(info.project.name==='desktop') await expect(page.locator('html')).toHaveClass(/cascade-enabled/);
-  else await expect(page.locator('html')).not.toHaveClass(/cascade-enabled/);
+  await expect(page.locator('html')).toHaveClass(/world-ready/);
   await expect(page.locator('main > section')).toHaveCount(6);
   const results = [];
   for (const [index, id] of ids.entries()) {
@@ -58,18 +57,15 @@ test('six chapters: navigation, screenshots, geometry, accessibility and disclos
       id: v.id, impact: v.impact, description: v.description,
       nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary }))
     })) });
-    if (info.project.name !== 'desktop') {
-      await page.locator(`#${id}`).screenshot({ path: path.join(evidence, `screenshots/${name}-complete.png`) });
-    } else {
-      const overflow = await page.locator(`#${id}`).evaluate(e => e.scrollHeight - e.clientHeight);
-      if (overflow > 3) {
-        await page.locator(`#${id}`).evaluate(e => { e.scrollTop = e.scrollHeight; });
-        await page.screenshot({ path: path.join(evidence, `screenshots/${name}-bottom.png`) });
-      }
-    }
+    await page.locator('#' + id).screenshot({ path: path.join(evidence, 'screenshots', name + '-complete.png') });
   }
   await chapter(page, 'projects');
-  const summary = page.locator('#projects summary').first();
+  await page.getByRole('tab', {name: /Venture assessment/}).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tab', {name: /Climate finance research/})).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tabpanel')).toContainText('Carbon-market research in Mexico');
+  await page.keyboard.press('Home');
+  const summary = page.getByRole('tabpanel').locator('summary');
   await summary.click();
   await expect(page.locator('#projects details').first()).toHaveAttribute('open', '');
   await page.screenshot({ path: path.join(evidence, `screenshots/${info.project.name}-projects-expanded.png`) });
@@ -96,11 +92,18 @@ test('desktop cascade, keyboard, history, reduced motion and breakpoint probes',
   await page.goto('/'); await settle(page);
   const probes = {};
   probes.initial = await geometry(page);
-  await page.mouse.wheel(0, 100); await page.waitForTimeout(320);
+  const firstBoundary = await page.locator('#about').evaluate(section => section.offsetTop);
+  await page.mouse.wheel(0, Math.round(firstBoundary - page.viewportSize().height * .33));
+  await expect.poll(async () => Number(await page.locator('html').getAttribute('data-phase'))).toBeGreaterThan(0.1);
+  expect(Number(await page.locator('html').getAttribute('data-phase'))).toBeLessThan(.9);
   await page.screenshot({ path: path.join(evidence, 'screenshots/desktop-transition-home-about.png') });
-  await settle(page);
   probes.wheel = await geometry(page);
-  await expect(page.locator('#about')).toHaveClass(/is-active/);
+  expect(probes.wheel.chapters[0].top).toBeLessThan(-20);
+  const motion = page.getByRole('button', {name: 'Pause scene'});
+  await motion.click();
+  await expect(page.locator('html')).toHaveAttribute('data-phase', '0.00');
+  await page.getByRole('button', {name: 'Resume scene'}).click();
+  await expect.poll(async () => Number(await page.locator('html').getAttribute('data-phase'))).toBeGreaterThan(0.1);
   await chapter(page, 'home');
   await page.keyboard.press('Tab');
   probes.focusAfterNavigationAndTab = await geometry(page);
@@ -112,16 +115,17 @@ test('desktop cascade, keyboard, history, reduced motion and breakpoint probes',
   probes.skipThenTab = await geometry(page);
   await expect(page.locator('#home .actions a').first()).toBeFocused();
   await page.goto('/'); await settle(page);
-  await page.keyboard.press('PageDown'); await settle(page);
+  await page.keyboard.press('PageDown');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(200);
+  await expect.poll(async () => Number(await page.locator('html').getAttribute('data-phase'))).toBeGreaterThan(0);
   probes.pageDown = await geometry(page);
-  await expect(page.locator('#about')).toHaveClass(/is-active/);
   await chapter(page, 'projects'); await chapter(page, 'contact');
   await page.goBack(); await settle(page);
   probes.history = await geometry(page);
   await expect(page.locator('#projects')).toHaveClass(/is-active/);
   await page.emulateMedia({ reducedMotion: 'reduce' }); await settle(page);
   probes.reduced = await geometry(page);
-  expect(probes.reduced.classes).not.toContain('cascade-enabled');
+  await expect(page.locator('#motion')).toBeHidden();
   await chapter(page, 'home');
   const before = await page.evaluate(() => scrollY);
   await page.locator('#home .actions a[href="#projects"]').click();
@@ -157,7 +161,7 @@ test('targeted audit diagnostics', async ({ page, context }, info) => {
   results.footerAxe = (await new AxeBuilder({page}).include('#about .section-footer').analyze()).violations;
   expect(results.footerAxe).toEqual([]);
   const overlap = await page.locator('#about').evaluate(section => {
-    const content = section.querySelector('.chapter-content').getBoundingClientRect();
+    const content = section.querySelector('.reading').getBoundingClientRect();
     const controls = section.querySelector('.section-footer').getBoundingClientRect();
     return { contentBottom: content.bottom, controlsTop: controls.top };
   });
@@ -195,7 +199,7 @@ test('targeted audit diagnostics', async ({ page, context }, info) => {
   await swipe.send('Input.dispatchTouchEvent', {type:'touchEnd',touchPoints:[]});
   await settle(page);
   results.nativeTouchSwipe=await geometry(page);
-  expect(results.nativeTouchSwipe.classes).not.toContain('cascade-enabled');
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(20);
   expect(results.nativeTouchSwipe.chapters[0].top).toBeLessThan(-20);
   await page.screenshot({path:path.join(evidence,'screenshots/mobile-dispatched-touch-swipe.png')});
   const tc=await context.browser().newContext({viewport:{width:1024,height:768},hasTouch:true,isMobile:true});
@@ -205,7 +209,12 @@ test('targeted audit diagnostics', async ({ page, context }, info) => {
   await tc.close();
   const nc=await context.browser().newContext({viewport:{width:390,height:844},javaScriptEnabled:false});
   const n=await nc.newPage(); await n.goto(info.project.use.baseURL+'/');
-  results.noJS={menuDisplay:await n.locator('.small-nav nav').evaluate(e=>getComputedStyle(e).display),chapterCount:await n.locator('.chapter').count()};
+  await expect(n.locator('.chapter')).toHaveCount(6);
+  await expect(n.locator('#projects .case:visible')).toHaveCount(3);
+  await n.locator('.small-nav summary').click();
+  await n.locator('.small-nav a[href="#projects"]').click();
+  await expect(n).toHaveURL(/#projects$/);
+  results.noJS = { chapterCount: 6, visibleProjectCases: 3 };
   await n.screenshot({path:path.join(evidence,'screenshots/mobile-no-javascript.png')});
   await nc.close();
   fs.writeFileSync(path.join(evidence,'targeted-diagnostics.json'),JSON.stringify(results,null,2));

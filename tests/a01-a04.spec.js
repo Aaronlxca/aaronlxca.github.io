@@ -4,14 +4,14 @@ const { chapterLink } = require('./portfolio-controls');
 const path = require('node:path');
 const evidence = process.env.QA_OUTPUT_DIR ? path.resolve(process.env.QA_OUTPUT_DIR) : path.resolve(__dirname, '../test-results/evidence');
 const ids = ['home', 'about', 'experience', 'projects', 'resources', 'contact'];
-const settle = page => page.waitForTimeout(1100);
+const settle = page => page.waitForFunction(() => document.querySelector(".chapter.is-active"));
 
 async function navigate(page, id) {
   const link = await chapterLink(page, id, { keyboard: true });
   await expect(link).toBeVisible();
   await link.focus();
   await page.keyboard.press('Enter');
-  await settle(page);
+  await expect(page.locator("#" + id)).toHaveClass(/is-active/);
 }
 
 async function focusedHeading(page,id) {
@@ -117,11 +117,16 @@ test('A01–A04: all chapters keep keyboard focus, separate footers, and AA labe
     expect(m.label.ratio, id + ' chapter label contrast').toBeGreaterThanOrEqual(4.5);
     if(id==='projects'){
       await navigate(page, id);
-      for(const summary of await page.locator('#projects summary').all()) await summary.click();
-      const expanded=await measurements(page,id);results.push({...expanded,state:'all disclosures expanded'});
-      expect(expanded.tools.top).toBeGreaterThanOrEqual(expanded.textBottom-.5);
-      await page.screenshot({path:path.join(evidence,'screenshots',`${info.project.name}-a04-all-projects-expanded.png`)});
-      for(const summary of await page.locator('#projects summary').all()) await summary.click();
+      for (const tabName of [/Venture assessment/, /Climate finance research/, /Independent study/]) {
+        const tab = page.getByRole('tab', {name: tabName});
+        await tab.click();
+        const summary = page.getByRole('tabpanel').locator('summary');
+        await summary.click();
+        const expanded = await measurements(page,id);
+        results.push({...expanded,state:await tab.innerText()});
+        expect(expanded.tools.top).toBeGreaterThanOrEqual(expanded.textBottom-.5);
+        await summary.click();
+      }
     }
   }
   await navigate(page,'home');
@@ -136,17 +141,13 @@ test('A01–A04: all chapters keep keyboard focus, separate footers, and AA labe
   await navigate(page,'projects');await page.goBack();await settle(page);
   await expect(page.locator('#home h1')).toBeFocused();
   await navigate(page,'about');
-  if(info.project.name==='desktop'){
-    await page.locator('#about').evaluate(e=>{e.scrollTop=e.scrollHeight;});
-    await navigate(page,'about');
-    expect(await page.locator('#about').evaluate(e=>e.scrollTop)).toBe(0);
-  }
   await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');await settle(page);
   await page.keyboard.press('Tab');await page.keyboard.press('Enter');await settle(page);
   await expect(page.locator('#home h1')).toBeFocused();
   await navigate(page,'about');
   await expect(page.locator('#about h2')).toBeFocused();
-  await expect(page.locator('html')).not.toHaveClass(/cascade-enabled/);
+  await expect(page.locator('html')).toHaveAttribute('data-phase', '1.00');
+  await expect(page.locator('#motion')).toBeHidden();
   fs.writeFileSync(path.join(evidence,`${info.project.name}-a01-a04.json`),JSON.stringify(results,null,2));
 });
 
