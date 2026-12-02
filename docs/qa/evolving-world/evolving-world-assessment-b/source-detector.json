@@ -1,0 +1,133 @@
+[
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "/workspace/aaronlxca.github.io/index.html",
+    "line": 0,
+    "snippet": "<section> \"chapter\": children flush against bg on all sides (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "/workspace/aaronlxca.github.io/index.html",
+    "line": 0,
+    "snippet": "<section> \"chapter\": children flush against bg on all sides (no inset)"
+  },
+  {
+    "antipattern": "cramped-padding",
+    "name": "Cramped padding",
+    "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "/workspace/aaronlxca.github.io/index.html",
+    "line": 0,
+    "snippet": "<section> \"chapter\": children flush against bg on all sides (no inset)"
+  },
+  {
+    "antipattern": "design-system-font",
+    "name": "Font outside DESIGN.md",
+    "description": "A font is used that is not declared in DESIGN.md typography. Use the documented type system or update DESIGN.md if this is an intentional brand addition.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "/workspace/aaronlxca.github.io/index.html",
+    "line": 0,
+    "snippet": "span \"aaron.lozano\" uses plus jakarta sans; not declared in DESIGN.md typography",
+    "ignoreValue": "plus jakarta sans"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/workspace/aaronlxca.github.io/index.html",
+    "line": 0,
+    "snippet": "text color rgb(83, 199, 232) on span \".\" is outside DESIGN.md colors",
+    "advisory": true,
+    "ignoreValue": "rgb(83, 199, 232)"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/workspace/aaronlxca.github.io/index.html",
+    "line": 0,
+    "snippet": "background rgb(183, 227, 106) on a \"Explore my work\" is outside DESIGN.md colors",
+    "advisory": true,
+    "ignoreValue": "rgb(183, 227, 106)"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/workspace/aaronlxca.github.io/index.html",
+    "line": 0,
+    "snippet": "text color rgb(35, 46, 56) on p \"My journey into finance began with curio\" is outside DESIGN.md colors",
+    "advisory": true,
+    "ignoreValue": "rgb(35, 46, 56)"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/workspace/aaronlxca.github.io/index.html",
+    "line": 0,
+    "snippet": "border-top rgba(78, 67, 157, 0.7) on a \"Explore full résumé\" is outside DESIGN.md colors",
+    "advisory": true,
+    "ignoreValue": "rgba(78, 67, 157, 0.7)"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/workspace/aaronlxca.github.io/index.html",
+    "line": 0,
+    "snippet": "text color rgb(42, 80, 221) on strong \"65\" is outside DESIGN.md colors",
+    "advisory": true,
+    "ignoreValue": "rgb(42, 80, 221)"
+  },
+  {
+    "antipattern": "overused-font",
+    "name": "Overused font",
+    "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/workspace/aaronlxca.github.io/index.html",
+    "line": 0,
+    "snippet": "Primary font: inter"
+  },
+  {
+    "antipattern": "overused-font",
+    "name": "Overused font",
+    "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/workspace/aaronlxca.github.io/index.html",
+    "line": 0,
+    "snippet": "Primary font: plus jakarta sans"
+  },
+  {
+    "antipattern": "radial-halo",
+    "name": "Radial-gradient background halo",
+    "description": "A chromatic radial-gradient wash — saturated at the center, fading to transparent — used as a decorative background glow on a dark page. Same tell as glowing shadows, drawn with a gradient instead of a shadow. Ground the surface with a solid or subtly shifted background instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "/workspace/aaronlxca.github.io/index.html",
+    "line": 0,
+    "snippet": "radial-gradient halo (#eab39b → transparent) on dark page"
+  }
+]

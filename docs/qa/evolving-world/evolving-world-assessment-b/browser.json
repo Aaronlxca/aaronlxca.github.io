@@ -1,0 +1,798 @@
+{
+  "desktop": {
+    "home": {
+      "chapter": "home",
+      "phase": "0.00",
+      "scrollY": 0,
+      "scrollWidth": 1440,
+      "viewportWidth": 1440,
+      "hash": "",
+      "active": "Skip to content\n  \n      \n        \n        aa",
+      "current": [
+        "#home",
+        "#home",
+        "#home"
+      ],
+      "canvas": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false
+    },
+    "domMutation": true,
+    "ambientChanges": true,
+    "pauseHoldsFrame": true,
+    "about": {
+      "chapter": "about",
+      "phase": "1.00",
+      "scrollY": 900,
+      "scrollWidth": 1440,
+      "viewportWidth": 1440,
+      "hash": "#about",
+      "active": "about-heading",
+      "current": [
+        "#about",
+        "#about",
+        "#about"
+      ],
+      "canvas": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false,
+      "methodChangesWorld": true
+    },
+    "experience": {
+      "chapter": "experience",
+      "phase": "2.00",
+      "scrollY": 2037,
+      "scrollWidth": 1440,
+      "viewportWidth": 1440,
+      "hash": "#experience",
+      "active": "experience-heading",
+      "current": [
+        "#experience",
+        "#experience",
+        "#experience"
+      ],
+      "canvas": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false
+    },
+    "projects": {
+      "chapter": "projects",
+      "phase": "3.00",
+      "scrollY": 2960,
+      "scrollWidth": 1440,
+      "viewportWidth": 1440,
+      "hash": "#projects",
+      "active": "projects-heading",
+      "current": [
+        "#projects",
+        "#projects",
+        "#projects"
+      ],
+      "canvas": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false,
+      "detailsChangesWorld": true,
+      "allProjectStatuses": [
+        "Professional project · Completed",
+        "Research contribution · Completed",
+        "Theoretical portfolio exercise · In progress"
+      ],
+      "caveatVisibleInDocument": true,
+      "caveatInitiallyBelowViewport": false
+    },
+    "resources": {
+      "chapter": "resources",
+      "phase": "4.00",
+      "scrollY": 4453,
+      "scrollWidth": 1440,
+      "viewportWidth": 1440,
+      "hash": "#resources",
+      "active": "resources-heading",
+      "current": [
+        "#resources",
+        "#resources",
+        "#resources"
+      ],
+      "canvas": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false
+    },
+    "contact": {
+      "chapter": "contact",
+      "phase": "5.00",
+      "scrollY": 5353,
+      "scrollWidth": 1440,
+      "viewportWidth": 1440,
+      "hash": "#contact",
+      "active": "contact-heading",
+      "current": [
+        "#contact",
+        "#contact",
+        "#contact"
+      ],
+      "canvas": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false,
+      "links": [
+        [
+          "LinkedIn",
+          "https://www.linkedin.com/in/aaronllc/"
+        ],
+        [
+          "GitHub",
+          "https://github.com/Aaronlxca"
+        ],
+        [
+          "Full résumé",
+          "resume.html"
+        ]
+      ]
+    },
+    "back": {
+      "chapter": "resources",
+      "phase": "4.00",
+      "scrollY": 4453,
+      "scrollWidth": 1440,
+      "viewportWidth": 1440,
+      "hash": "#resources",
+      "active": "resources-heading",
+      "current": [
+        "#resources",
+        "#resources",
+        "#resources"
+      ],
+      "canvas": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false
+    },
+    "forward": {
+      "chapter": "contact",
+      "phase": "5.00",
+      "scrollY": 5353,
+      "scrollWidth": 1440,
+      "viewportWidth": 1440,
+      "hash": "#contact",
+      "active": "contact-heading",
+      "current": [
+        "#contact",
+        "#contact",
+        "#contact"
+      ],
+      "canvas": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false
+    },
+    "interruptToAbout": {
+      "chapter": "about",
+      "phase": "1.00",
+      "scrollY": 900,
+      "scrollWidth": 1440,
+      "viewportWidth": 1440,
+      "hash": "#about",
+      "active": "about-heading",
+      "current": [
+        "#about",
+        "#about",
+        "#about"
+      ],
+      "canvas": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false
+    },
+    "keyboard": {
+      "y": 1622,
+      "phase": "1.34"
+    }
+  },
+  "mobile": {
+    "home": {
+      "chapter": "home",
+      "phase": "0.00",
+      "scrollY": 0,
+      "scrollWidth": 412,
+      "viewportWidth": 412,
+      "hash": "",
+      "active": "Skip to content\n  \n      \n        \n        aa",
+      "current": [
+        "#home",
+        "#home",
+        "#home"
+      ],
+      "canvas": [
+        0,
+        0,
+        412,
+        839
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false
+    },
+    "escape": {
+      "open": false,
+      "focused": true
+    },
+    "about": {
+      "chapter": "about",
+      "phase": "1.00",
+      "scrollY": 839,
+      "scrollWidth": 412,
+      "viewportWidth": 412,
+      "hash": "#about",
+      "active": "about-heading",
+      "current": [
+        "#about",
+        "#about",
+        "#about"
+      ],
+      "canvas": [
+        0,
+        0,
+        412,
+        839
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false
+    },
+    "swipeDelta": 460,
+    "projects": {
+      "chapter": "projects",
+      "phase": "3.00",
+      "scrollY": 4072,
+      "scrollWidth": 412,
+      "viewportWidth": 412,
+      "hash": "#projects",
+      "active": "projects-heading",
+      "current": [
+        "#projects",
+        "#projects",
+        "#projects"
+      ],
+      "canvas": [
+        0,
+        0,
+        412,
+        839
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false
+    },
+    "contact": {
+      "chapter": "contact",
+      "phase": "5.00",
+      "scrollY": 7134,
+      "scrollWidth": 412,
+      "viewportWidth": 412,
+      "hash": "#contact",
+      "active": "contact-heading",
+      "current": [
+        "#contact",
+        "#contact",
+        "#contact"
+      ],
+      "canvas": [
+        0,
+        0,
+        412,
+        839
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false
+    }
+  },
+  "reduced": {
+    "direct": {
+      "chapter": "contact",
+      "phase": "5.00",
+      "scrollY": 5272,
+      "scrollWidth": 1440,
+      "viewportWidth": 1440,
+      "hash": "#contact",
+      "active": "Skip to content\n  \n      \n        \n        aa",
+      "current": [
+        "#contact",
+        "#contact",
+        "#contact"
+      ],
+      "canvas": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false
+    },
+    "toggleHidden": true,
+    "doesNotAnimate": true,
+    "about": {
+      "chapter": "about",
+      "phase": "1.00",
+      "scrollY": 900,
+      "scrollWidth": 1440,
+      "viewportWidth": 1440,
+      "hash": "#about",
+      "active": "about-heading",
+      "current": [
+        "#about",
+        "#about",
+        "#about"
+      ],
+      "canvas": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false
+    }
+  },
+  "fallback": {
+    "contact": {
+      "chapter": "contact",
+      "phase": "5.00",
+      "scrollY": 5271,
+      "scrollWidth": 1440,
+      "viewportWidth": 1440,
+      "hash": "#contact",
+      "active": "Skip to content\n  \n      \n        \n        aa",
+      "current": [
+        "#contact",
+        "#contact",
+        "#contact"
+      ],
+      "canvas": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false
+    },
+    "toggleHidden": true
+  },
+  "narrow": {
+    "home": {
+      "chapter": "home",
+      "phase": "0.00",
+      "scrollY": 0,
+      "scrollWidth": 320,
+      "viewportWidth": 320,
+      "hash": "",
+      "active": "Skip to content\n  \n      \n        \n        aa",
+      "current": [
+        "#home",
+        "#home",
+        "#home"
+      ],
+      "canvas": [
+        0,
+        0,
+        320,
+        640
+      ],
+      "header": "rgb(15, 23, 40)",
+      "menu": false
+    },
+    "topGeometry": [
+      [
+        "aaron.lozano",
+        18.390625,
+        124.515625,
+        44,
+        142.90625
+      ],
+      [
+        "Pause scene",
+        152.5,
+        77.703125,
+        44,
+        230.203125
+      ],
+      [
+        "Menu",
+        233.390625,
+        86.59375,
+        44,
+        319.984375
+      ]
+    ]
+  },
+  "axe": [
+    {
+      "chapter": "home",
+      "violations": [],
+      "contrastIncomplete": [
+        [
+          ".wordmark > span"
+        ],
+        [
+          ".wide-nav > a[aria-current=\"location\"][href$=\"#home\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#about\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#experience\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#projects\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#resources\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#contact\"]"
+        ],
+        [
+          ".header-resume"
+        ],
+        [
+          ".identity"
+        ],
+        [
+          ".identity > strong"
+        ],
+        [
+          ".title-line:nth-child(1)"
+        ],
+        [
+          ".title-line:nth-child(2)"
+        ],
+        [
+          ".impact"
+        ],
+        [
+          ".reading > .lead"
+        ],
+        [
+          ".primary"
+        ],
+        [
+          ".secondary"
+        ],
+        [
+          ".disciplines"
+        ],
+        [
+          ".portrait-caption > span:nth-child(1)"
+        ],
+        [
+          ".portrait-caption > span:nth-child(2)"
+        ],
+        [
+          ".chapter-label"
+        ],
+        [
+          ".chapter-footer > p"
+        ],
+        [
+          "a[aria-label=\"Next chapter: About\"]"
+        ]
+      ]
+    },
+    {
+      "chapter": "about",
+      "violations": [],
+      "contrastIncomplete": [
+        [
+          ".wordmark > span"
+        ],
+        [
+          ".wide-nav > a[href$=\"#home\"]"
+        ],
+        [
+          ".wide-nav > a[aria-current=\"location\"][href$=\"#about\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#experience\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#projects\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#resources\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#contact\"]"
+        ],
+        [
+          ".header-resume"
+        ],
+        [
+          "#about-heading"
+        ],
+        [
+          ".biography-opening > .lead"
+        ],
+        [
+          "#method-heading"
+        ],
+        [
+          "label[for=\"terrain-break\"]"
+        ],
+        [
+          "label[for=\"terrain-connect\"]"
+        ],
+        [
+          "label[for=\"terrain-act\"]"
+        ],
+        [
+          "li:nth-child(1) > h4"
+        ],
+        [
+          "#method-break-copy"
+        ],
+        [
+          "li:nth-child(2) > h4"
+        ],
+        [
+          "#method-connect-copy"
+        ],
+        [
+          "li:nth-child(3) > h4"
+        ],
+        [
+          "#method-act-copy"
+        ],
+        [
+          ".lead:nth-child(1)"
+        ],
+        [
+          ".lead:nth-child(1) > strong"
+        ],
+        [
+          ".biography-continuation > .lead:nth-child(2)"
+        ],
+        [
+          ".biography-continuation > .lead:nth-child(3)"
+        ],
+        [
+          "#about > .section-shell > .section-footer > span"
+        ],
+        [
+          "a[aria-label=\"Next chapter: Experience\"]"
+        ]
+      ]
+    },
+    {
+      "chapter": "projects",
+      "violations": [],
+      "contrastIncomplete": [
+        [
+          ".wordmark > span"
+        ],
+        [
+          ".wide-nav > a[href$=\"#home\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#about\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#experience\"]"
+        ],
+        [
+          ".wide-nav > a[aria-current=\"location\"][href$=\"#projects\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#resources\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#contact\"]"
+        ],
+        [
+          ".header-resume"
+        ],
+        [
+          "#projects-heading"
+        ],
+        [
+          ".projects-lead > div > .section-lead"
+        ],
+        [
+          ".world-caveat"
+        ],
+        [
+          ".project-feature > .project-copy > .project-field"
+        ],
+        [
+          ".project-feature > .project-copy > .project-field > span[aria-hidden=\"true\"]"
+        ],
+        [
+          ".project-feature > .project-copy > h3"
+        ],
+        [
+          ".project-feature > .project-copy > .status"
+        ],
+        [
+          ".project-feature > .project-copy > p:nth-child(4)"
+        ],
+        [
+          ".project-feature > .project-copy > details > summary"
+        ],
+        [
+          "#workflow-heading"
+        ],
+        [
+          "li:nth-child(1) > b"
+        ],
+        [
+          "ol[aria-label=\"Navigator assessment stages\"] > li:nth-child(1) > span"
+        ],
+        [
+          "li:nth-child(2) > b"
+        ],
+        [
+          "ol[aria-label=\"Navigator assessment stages\"] > li:nth-child(2) > span"
+        ],
+        [
+          "li:nth-child(3) > b"
+        ],
+        [
+          "ol[aria-label=\"Navigator assessment stages\"] > li:nth-child(3) > span"
+        ],
+        [
+          ".watershed > figcaption"
+        ],
+        [
+          ".project-carbon > .project-copy > .project-field"
+        ],
+        [
+          ".project-carbon > .project-copy > .project-field > span[aria-hidden=\"true\"]"
+        ],
+        [
+          ".project-carbon > .project-copy > h3"
+        ],
+        [
+          ".project-carbon > .project-copy > .status"
+        ],
+        [
+          ".project-carbon > .project-copy > p:nth-child(4)"
+        ],
+        [
+          ".project-carbon > .project-copy > details > summary"
+        ],
+        [
+          ".solar > figcaption"
+        ],
+        [
+          ".project-solar > .project-copy > .project-field"
+        ],
+        [
+          ".project-solar > .project-copy > .project-field > span[aria-hidden=\"true\"]"
+        ],
+        [
+          ".project-solar > .project-copy > h3"
+        ],
+        [
+          ".project-solar > .project-copy > .status"
+        ],
+        [
+          ".project-solar > .project-copy > p:nth-child(4)"
+        ],
+        [
+          ".project-solar > .project-copy > details > summary"
+        ],
+        [
+          ".projects-note"
+        ],
+        [
+          "#projects > .section-shell > .section-footer > span"
+        ],
+        [
+          "a[aria-label=\"Next chapter: Resources\"]"
+        ]
+      ]
+    },
+    {
+      "chapter": "contact",
+      "violations": [],
+      "contrastIncomplete": [
+        [
+          ".wordmark > span"
+        ],
+        [
+          ".wide-nav > a[href$=\"#home\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#about\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#experience\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#projects\"]"
+        ],
+        [
+          ".wide-nav > a[href$=\"#resources\"]"
+        ],
+        [
+          ".wide-nav > a[aria-current=\"location\"][href$=\"#contact\"]"
+        ],
+        [
+          ".header-resume"
+        ],
+        [
+          "#contact-heading"
+        ],
+        [
+          ".accent"
+        ],
+        [
+          ".contact-invitation > .section-lead"
+        ],
+        [
+          ".contact-disciplines"
+        ],
+        [
+          ".contact-links > h3"
+        ],
+        [
+          ".contact-links > p"
+        ],
+        [
+          ".connect-link[target=\"_blank\"][rel=\"noopener noreferrer\"]:nth-child(3) > span"
+        ],
+        [
+          "a[href$=\"Aaronlxca\"] > span"
+        ],
+        [
+          ".connect-link[href$=\"resume.html\"] > span"
+        ],
+        [
+          "#contact > .section-shell > .section-footer > span"
+        ],
+        [
+          "#year"
+        ]
+      ]
+    }
+  ],
+  "errors": []
+}

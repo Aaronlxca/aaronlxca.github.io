@@ -1,0 +1,236 @@
+[
+  {
+    "id": "home",
+    "content": {
+      "top": 173.109375,
+      "bottom": 712.5,
+      "left": 43,
+      "right": 725,
+      "height": 539.390625
+    },
+    "tools": {
+      "top": 929.890625,
+      "bottom": 992,
+      "left": 43,
+      "right": 725,
+      "height": 62.109375
+    },
+    "textBottom": 621.640625,
+    "viewportWidth": 768,
+    "documentWidth": 768,
+    "chapter": {
+      "top": 0,
+      "bottom": 992,
+      "left": 0,
+      "right": 768,
+      "height": 992
+    },
+    "scrollHeight": 992,
+    "clientHeight": 992,
+    "label": {
+      "color": "rgb(221, 230, 222)",
+      "opacity": 1,
+      "ratio": 13.649456519824971
+    }
+  },
+  {
+    "id": "about",
+    "content": {
+      "top": 127.03125,
+      "bottom": 1223.546875,
+      "left": 43,
+      "right": 725,
+      "height": 1096.515625
+    },
+    "tools": {
+      "top": 1284.984375,
+      "bottom": 1345.78125,
+      "left": 43,
+      "right": 725,
+      "height": 60.796875
+    },
+    "textBottom": 1219.640625,
+    "viewportWidth": 768,
+    "documentWidth": 768,
+    "chapter": {
+      "top": 0,
+      "bottom": 1345.78125,
+      "left": 0,
+      "right": 768,
+      "height": 1345.78125
+    },
+    "scrollHeight": 1346,
+    "clientHeight": 1346,
+    "label": {
+      "color": "color(srgb 0.135373 0.181176 0.220235)",
+      "opacity": 1,
+      "ratio": 11.920422554131218
+    }
+  },
+  {
+    "id": "experience",
+    "content": {
+      "top": 126.8125,
+      "bottom": 910.984375,
+      "left": 43,
+      "right": 725,
+      "height": 784.171875
+    },
+    "tools": {
+      "top": 972.421875,
+      "bottom": 1033.21875,
+      "left": 43,
+      "right": 725,
+      "height": 60.796875
+    },
+    "textBottom": 889.03125,
+    "viewportWidth": 768,
+    "documentWidth": 768,
+    "chapter": {
+      "top": -0.21875,
+      "bottom": 1033.21875,
+      "left": 0,
+      "right": 768,
+      "height": 1033.4375
+    },
+    "scrollHeight": 1033,
+    "clientHeight": 1033,
+    "label": {
+      "color": "color(srgb 0.135373 0.181176 0.220235)",
+      "opacity": 1,
+      "ratio": 11.3621343785719
+    }
+  },
+  {
+    "id": "projects",
+    "content": {
+      "top": 107.796875,
+      "bottom": 1258.765625,
+      "left": 43,
+      "right": 725,
+      "height": 1150.96875
+    },
+    "tools": {
+      "top": 1320.203125,
+      "bottom": 1381,
+      "left": 43,
+      "right": 725,
+      "height": 60.796875
+    },
+    "textBottom": 1255.796875,
+    "viewportWidth": 768,
+    "documentWidth": 768,
+    "chapter": {
+      "top": 0.21875,
+      "bottom": 1381,
+      "left": 0,
+      "right": 768,
+      "height": 1380.78125
+    },
+    "scrollHeight": 1381,
+    "clientHeight": 1381,
+    "label": {
+      "color": "rgb(221, 230, 222)",
+      "opacity": 1,
+      "ratio": 12.123192254770794
+    }
+  },
+  {
+    "id": "projects",
+    "content": {
+      "top": -609.203125,
+      "bottom": 876.234375,
+      "left": 43,
+      "right": 725,
+      "height": 1485.4375
+    },
+    "tools": {
+      "top": 937.671875,
+      "bottom": 998.46875,
+      "left": 43,
+      "right": 725,
+      "height": 60.796875
+    },
+    "textBottom": 873.265625,
+    "viewportWidth": 768,
+    "documentWidth": 768,
+    "chapter": {
+      "top": -716.78125,
+      "bottom": 998.46875,
+      "left": 0,
+      "right": 768,
+      "height": 1715.25
+    },
+    "scrollHeight": 1715,
+    "clientHeight": 1715,
+    "state": "all disclosures expanded"
+  },
+  {
+    "id": "resources",
+    "content": {
+      "top": 127.03125,
+      "bottom": 672.40625,
+      "left": 43,
+      "right": 725,
+      "height": 545.375
+    },
+    "tools": {
+      "top": 733.84375,
+      "bottom": 794.640625,
+      "left": 43,
+      "right": 725,
+      "height": 60.796875
+    },
+    "textBottom": 672.40625,
+    "viewportWidth": 768,
+    "documentWidth": 768,
+    "chapter": {
+      "top": 0,
+      "bottom": 794.640625,
+      "left": 0,
+      "right": 768,
+      "height": 794.640625
+    },
+    "scrollHeight": 795,
+    "clientHeight": 795,
+    "label": {
+      "color": "color(srgb 0.135373 0.181176 0.220235)",
+      "opacity": 1,
+      "ratio": 11.162356080992874
+    }
+  },
+  {
+    "id": "contact",
+    "content": {
+      "top": 126.671875,
+      "bottom": 901.40625,
+      "left": 43,
+      "right": 725,
+      "height": 774.734375
+    },
+    "tools": {
+      "top": 962.84375,
+      "bottom": 1023.640625,
+      "left": 43,
+      "right": 725,
+      "height": 60.796875
+    },
+    "textBottom": 711.296875,
+    "viewportWidth": 768,
+    "documentWidth": 768,
+    "chapter": {
+      "top": -0.359375,
+      "bottom": 1023.640625,
+      "left": 0,
+      "right": 768,
+      "height": 1024
+    },
+    "scrollHeight": 1024,
+    "clientHeight": 1024,
+    "label": {
+      "color": "rgb(221, 230, 222)",
+      "opacity": 1,
+      "ratio": 12.133511355849095
+    }
+  }
+]

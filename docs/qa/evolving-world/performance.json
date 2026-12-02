@@ -1,0 +1,24 @@
+[
+  {
+    "device": "desktop",
+    "width": 1440,
+    "height": 900,
+    "observedFrames": 68,
+    "medianFrameMs": 16.8,
+    "p95FrameMs": 50,
+    "longTasksOver50ms": 1,
+    "maxLongTaskMs": 50,
+    "phase": "5.00"
+  },
+  {
+    "device": "mobile",
+    "width": 390,
+    "height": 844,
+    "observedFrames": 115,
+    "medianFrameMs": 16.7,
+    "p95FrameMs": 16.8,
+    "longTasksOver50ms": 0,
+    "maxLongTaskMs": 0,
+    "phase": "5.00"
+  }
+]
