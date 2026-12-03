@@ -6,6 +6,7 @@ const menu = document.querySelector('.small-nav');
 const motion = document.querySelector('#scene-pause');
 const environment = document.querySelector('.environment');
 const progress = document.querySelector('#mobile-progress');
+const mobileChapter = document.querySelector('.mobile-chapter');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const forcedColors = matchMedia('(forced-colors: active)');
 const widePointer = matchMedia('(min-width: 68rem) and (pointer: fine)');
@@ -43,6 +44,7 @@ function setActive(index) {
   chapters[active]?.classList.remove('is-active');
   active = index;
   const chapter = chapters[active];
+  mobileChapter.textContent = chapter.id[0].toUpperCase() + chapter.id.slice(1);
   chapter.classList.add('is-active');
   document.body.dataset.ground = chapter.classList.contains('light-ground') ? 'light' : 'dark';
   for (const link of navLinks) {
@@ -78,7 +80,7 @@ function update(time) {
   if (world && widePointer.matches && !paused && !reduced.matches && !forcedColors.matches) {
     for (const [i, chapter] of chapters.entries()) {
       const approach = (anchors[i] - top) / viewport;
-      const drift = Math.max(-1, Math.min(1, approach));
+      const drift = Math.sign(approach) * ease(Math.abs(approach));
       chapter.style.setProperty('--chapter-offset', (drift * 34).toFixed(1) + 'px');
     }
   }

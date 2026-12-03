@@ -163,6 +163,30 @@ export function addValleyLandmarks({ plane, line, ground, height, river, riverWi
     }
   }
 
+  // Rows of thin angular glass panels provide a more legible civic roof
+  // than a featureless cap. Light façades and shaded glazing retain their materials.
+  for (const [z,side,size] of [[45,1,1],[36,-1,.87],[15,1,.78]]) {
+    const x=river(z)+side*(riverWidth(z)+3.6);
+    const base=height(x,z)+.35;
+    shadow(x+.8,z+1.1,3.8*size,2.3*size,4.15);
+    const east=x+2.8*size, west=x-2.8*size;
+    const near=z+2.2*size, far=z-2.2*size;
+    const ridge=base+2.6*size, eave=base+1.8*size;
+    const roof = [[west,eave,near],[east,eave,near],[east,ridge,far],[west,ridge,far]];
+    plane(roof,mix(paper,mist,.33),4.19);
+    plane([[west,base,near],[east,base,near],roof[1],roof[0]],mix(mix(cyan,navy,.46),apricot,.38),4.24);
+    for(let k=0;k<=6;k++){
+      const px=west+(east-west)*k/6;
+      line([[px,base,near+.06],[px,eave,near+.06]],paper,.9,4.26);
+    }
+    for (let k=1;k<5;k++) {
+      const start=west+(east-west)*(k-.42)/5;
+      const end=start+size*.74;
+      plane([[start,eave+.08,near-.25],[end,eave+.08,near-.25],
+        [end,ridge-.03,far+.45],[start,ridge-.03,far+.45]],mix(mix(cobalt,navy,.30),cyan,.27),4.26);
+    }
+  }
+
   // Soft broken lines read as spill and reflections along the stepped reach.
   for (let i=0;i<68;i++){
     const z=-48+random(i+762)*151;
@@ -171,7 +195,7 @@ export function addValleyLandmarks({ plane, line, ground, height, river, riverWi
     const span=.23+random(i+447)*1.22;
     const y=-.225;
     const curve=[[x-span,y,z+.5],[x-span*.15,y,z+.19],[x+span*.34,y,z+.15],[x+span,y,z-.18]];
-    const sheen=mix(cyan,mist,i%6===0 ? .74 : .26);
+    const sheen=mix(cyan,mist,i%6===0 ? .85 : .38);
     line(curve,sheen,.54+random(i+639)*.66,-.62,.16+random(i+155)*.37);
   }
 }

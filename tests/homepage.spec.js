@@ -68,6 +68,14 @@ test('six chapters: navigation, screenshots, geometry, accessibility and disclos
     }
   }
   await chapter(page, 'projects');
+  const clippedTitles = await page.locator('#projects article h3').evaluateAll(titles => titles
+    .filter(title => {
+      const bounds = title.getBoundingClientRect();
+      const card = title.closest('article').getBoundingClientRect();
+      return bounds.left < card.left - 1 || bounds.right > card.right + 1;
+    })
+    .map(title => title.textContent));
+  expect(clippedTitles).toEqual([]);
   const summary = page.locator('#projects summary').first();
   await summary.click();
   await expect(page.locator('#projects details').first()).toHaveAttribute('open', '');

@@ -2,11 +2,17 @@ import { addValleyLandmarks } from './valley-landmarks.js';
 
 // The mesh, river and buildings share one coordinate system. Chapter progress
 // brings in successive features while the camera stays in the same valley.
-export function makeWorld(canvas, lightCanvas) {
+export function makeWorld(canvas, lightCanvas, settings) {
   const paint = canvas.getContext('2d', { alpha: false });
   if (!paint) return null;
   const light = lightCanvas.getContext('2d');
-  const skyPlate = document.querySelector('.home-stage .sky');
+  const skyPlate = settings ? settings.skyPlate : document.querySelector('.home-stage .sky');
+  const getViewport = settings?.viewport ?? (() => ({
+    width: document.documentElement.clientWidth,
+    height: canvas.clientHeight || window.innerHeight,
+    ratio: devicePixelRatio
+  }));
+  const makeTexture = settings?.createCanvas ?? (() => document.createElement('canvas'));
   let ambientOn = false;
   let ambientFrame = 0;
   let ambientPhase = 0;
@@ -15,9 +21,10 @@ export function makeWorld(canvas, lightCanvas) {
 
   let width, heightPx, dpr, compact;
   function resize() {
-    width = document.documentElement.clientWidth;
-    heightPx = canvas.clientHeight || window.innerHeight;
-    dpr = Math.min(devicePixelRatio, 1);
+    const viewport = getViewport();
+    width = viewport.width;
+    heightPx = viewport.height;
+    dpr = Math.min(viewport.ratio, 1);
     compact = width <= 660;
     skyCache = null;
     canvas.width = Math.round(width * dpr);
@@ -64,7 +71,7 @@ export function makeWorld(canvas, lightCanvas) {
 
   const terrainMaterial = {
     forestShade: mix(navy, sage, .25),
-    forestLit: mix(sage,lime,.38),
+    forestLit: mix(sage,lime,.34),
     mineral: mix(mix(mist, apricot, .24), sage, .24),
     distance: mix(mix(navy, cobalt, .30), mist, .18)
   };
@@ -104,7 +111,7 @@ export function makeWorld(canvas, lightCanvas) {
     const rock = mix(forestShade, mineral, .32 + shader * .55);
     const exposure = clamp(slope * 1.23 + (y-35) / 86 + (zest-.5)*.22, 0, .84);
     const groundColor = mix(mix(green, rock, exposure), mix(navy,sage,.54), lush*.25);
-    const haze = .62 * clamp((-a[2] - 2) / 104);
+    const haze = .72 * clamp((-a[2] + 3) / 109);
     terrain.push({ points, land: true, fill: rgb(mix(groundColor,distance,haze)) });
   }
   for (let v = 0; v < grid.length - 1; v++) {
@@ -453,7 +460,7 @@ export function makeWorld(canvas, lightCanvas) {
     context.closePath();
   }
   function hazeTexture() {
-    const texture = document.createElement('canvas');
+    const texture = makeTexture();
     texture.width = 420;
     texture.height = 224;
     const ctx = texture.getContext('2d');
@@ -470,36 +477,39 @@ export function makeWorld(canvas, lightCanvas) {
       const curl=v*4 + u*2.2 + .68*noise(u*4,v*3);
       const density=.54*noise(u*8,curl)+.29*noise(u*17,curl*1.7)+.17*noise(u*62,curl*4.5);
       const k=(y*w+x)*4;
-      const glow=mix(apricot,cyan,smooth((u-.55)/.41));
+      const glow=mix(mix(apricot,paper,.24),cyan,smooth((u-.55)/.41));
       const color=mix(violet,glow,clamp((u-.37)*1.42));
       pixels.data[k]=color[0]; pixels.data[k+1]=color[1]; pixels.data[k+2]=color[2];
-      pixels.data[k+3]=Math.round(bank*clamp((density-.28)*1.82)*132);
+      pixels.data[k+3]=Math.round(bank*clamp((density-.28)*1.82)*150);
     }
     ctx.putImageData(pixels,0,0);
     return texture;
   }
 
   function sky(phase) {
-    const g = paint.createLinearGradient(0, 0, width*.16, heightPx);
-    g.addColorStop(0, rgb(mix(navy,cobalt,.17)));
-    g.addColorStop(.48, rgb(mix(mix(navy,cobalt,.52), violet, .22)));
-    g.addColorStop(.74, rgb(mix(navy,cyan,.48)));
+    const daylight = .27 + .20 * Math.sin((phase + .4) * .55);
+    const warmth = smooth((phase-3.65)/1.35);
+    const horizon = mix(mix(cyan, mist, .48), apricot, warmth*.54);
+    const g = paint.createLinearGradient(0, 0, width*.14, heightPx);
+    g.addColorStop(0, rgb(mix(navy,cobalt,daylight + .09)));
+    g.addColorStop(.45, rgb(mix(mix(navy,cobalt,.51), violet, .26 + warmth*.16)));
+    g.addColorStop(.72, rgb(mix(mix(navy,cobalt,.20), horizon, .76)));
     g.addColorStop(1, rgb(navy));
     paint.fillStyle = g;
     paint.fillRect(0,0,width,heightPx);
 
-    if (skyPlate?.complete && skyPlate.naturalWidth) {
-      paint.globalAlpha=.86;
+    if (skyPlate && (skyPlate.naturalWidth || skyPlate.width) && skyPlate.complete !== false) {
+      paint.globalAlpha=.58;
       paint.drawImage(skyPlate,0,0,width,heightPx*.89);
       paint.globalAlpha=1;
     }
     skyCache ??= hazeTexture();
     paint.drawImage(skyCache,0,0,width,heightPx*.86);
     const centerX=width*(compact ? .70 : .83);
-    const centerY=heightPx*(compact ? .53 : .49);
+    const centerY=heightPx*(compact ? .47 : .44);
     const radius=width*.51;
     const glow=paint.createRadialGradient(centerX,centerY,0,centerX,centerY,radius);
-    glow.addColorStop(0,rgba(phase > 4 ? apricot : cyan, .24));
+    glow.addColorStop(0,rgba(mix(cyan,apricot,warmth), .29));
     glow.addColorStop(.44,rgba(violet,.14));
     glow.addColorStop(1,rgba(navy,0));
     paint.fillStyle=glow;
@@ -666,7 +676,7 @@ export function makeWorld(canvas, lightCanvas) {
     light.fillStyle = glow;
     light.fillRect(centerX-radius,centerY-radius,radius*2,radius*2);
 
-    light.lineWidth = 1.15;
+    light.lineWidth = 1.2;
     for (const [i,points] of waterTraces.entries()) {
       const sparkle = Math.max(0, Math.sin(time/570 - i*.73)) ** 3;
       light.strokeStyle = rgba(i%4===0 ? mist : cyan, sparkle*.48);

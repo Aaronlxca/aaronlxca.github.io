@@ -1,0 +1,42 @@
+[
+  {
+    "variant": "main-thread",
+    "width": 1440,
+    "height": 900,
+    "ratio": 1,
+    "paintedFrames": 32,
+    "wallTimeMs": 3024,
+    "mainThreadFrameP95Ms": 150.1,
+    "mainThreadLongTasks": 13
+  },
+  {
+    "variant": "worker",
+    "width": 1440,
+    "height": 900,
+    "ratio": 1,
+    "paintedFrames": 32,
+    "wallTimeMs": 2519,
+    "mainThreadFrameP95Ms": 33.4,
+    "mainThreadLongTasks": 0
+  },
+  {
+    "variant": "main-thread",
+    "width": 390,
+    "height": 844,
+    "ratio": 1,
+    "paintedFrames": 32,
+    "wallTimeMs": 1061,
+    "mainThreadFrameP95Ms": 50.1,
+    "mainThreadLongTasks": 1
+  },
+  {
+    "variant": "worker",
+    "width": 390,
+    "height": 844,
+    "ratio": 1,
+    "paintedFrames": 32,
+    "wallTimeMs": 1203,
+    "mainThreadFrameP95Ms": 33.3,
+    "mainThreadLongTasks": 0
+  }
+]
