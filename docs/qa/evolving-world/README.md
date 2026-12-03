@@ -1,5 +1,7 @@
 # Evolving World visual review evidence
 
+[Transparent interface and environmental art refinement](transparent-refinement/README.md)
+
 Start with the [final report](REVIEW.md), [foreground comparison](foreground-comparison.jpg), or [environment overview](environment-states.jpg). The archive preserves the existing review files. Use **Download raw file** on a GitHub file page to save the original.
 
 ## Main review

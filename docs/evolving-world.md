@@ -4,13 +4,13 @@ The foreground comes from commit [489b79d](https://github.com/Aaronlxca/aaronlxc
 
 ## Foreground
 
-The header, desktop chapter rail, typography, portrait placeholder, career timeline, venture counts, resource index, contact links, and separate résumé use the existing Luminous design. About's three native radio options now highlight features of the valley. The Projects feature, evidence panel, two research illustrations, and the native disclosures retain the portfolio's actual work and attribution. Opening a disclosure highlights its matching conceptual site in the valley. The artwork depicts a future landscape.
+The header, desktop chapter rail, typography, portrait placeholder, career timeline, venture counts, resource index, contact links, and separate résumé use the existing Luminous design. About's three native radio options now highlight features of the valley. The Projects layout pairs an original Navigator map with the existing evidence panel and case copy. The carbon-market and solar illustrations use different card proportions and retain their existing disclosures and attribution. Opening a disclosure highlights its matching conceptual site in the valley. The artwork depicts a future landscape.
 
 ## Rendering and motion
 
-The renderer uses Canvas 2D and draws one mesh in a shared coordinate system. A nearer perspective and modest change in camera angle and target reveal the riverbanks without replacing the view. A separate canvas draws low-frequency atmospheric lighting and river glints. Chapter-local CSS washes protect the foreground. The HTML works with the original static backdrops if the module or graphics context is unavailable. Forced colors hides the decorative renderer.
+The renderer uses Canvas 2D and draws one mesh in a shared coordinate system. A nearer perspective and modest change in camera angle and target reveal the riverbanks without replacing the view. A separate canvas draws low-frequency atmospheric lighting and river glints. The chapter containers are transparent. Each reading group has its own feathered scrim, while timelines, metrics, projects, references and contact links have distinct local surfaces. The HTML works with the original static backdrops if the module or graphics context is unavailable. Forced colors hides the decorative renderer.
 
-The document scrolls natively on desktop and touch. Chapter links use interruptible, native smooth scrolling. Scroll position controls the build-out in both directions, and direct links initialize the corresponding state. Pause scene disables ongoing ambient motion and presents discrete chapter states. Reduced-motion preferences take the same static path.
+The document scrolls natively on desktop and touch. On wide screens with a fine pointer, chapter controls start a cancelable cascade that advances both the scrolling foreground and the valley, with a small independent drift in the foreground. Wheel, touch or another chapter control can interrupt the transition. The narrow-screen path uses native scrolling. Direct links initialize the intended state. Pause scene disables ongoing ambient motion and presents discrete chapter states. Reduced-motion preferences take the same static path.
 
 | Chapter | What accumulates in the same valley |
 |---|---|

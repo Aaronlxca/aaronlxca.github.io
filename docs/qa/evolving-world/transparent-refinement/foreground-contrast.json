@@ -1,0 +1,614 @@
+[
+  {
+    "device": "desktop",
+    "id": "home",
+    "selector": "#home-heading",
+    "sample": [
+      {
+        "ratio": 12.46,
+        "required": 3,
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "ratio": 11.87,
+        "required": 3,
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "ratio": 6.72,
+        "required": 3,
+        "color": "rgb(83, 199, 232)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "home",
+    "selector": "#home .lead",
+    "sample": [
+      {
+        "ratio": 10.67,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "home",
+    "selector": "#home .primary",
+    "sample": [
+      {
+        "ratio": 12.11,
+        "required": 4.5,
+        "color": "rgb(15, 23, 40)",
+        "background": "rgb(183, 227, 106)",
+        "method": "solid computed fill"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "about",
+    "selector": "#about-heading",
+    "sample": [
+      {
+        "ratio": 11.01,
+        "required": 3,
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "ratio": 9.25,
+        "required": 3,
+        "color": "rgb(183, 227, 106)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "about",
+    "selector": "#about .biography-opening .lead",
+    "sample": [
+      {
+        "ratio": 10.2,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "about",
+    "selector": "#about .method-steps li:first-child p",
+    "sample": [
+      {
+        "ratio": 10.86,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "experience",
+    "selector": "#experience-heading",
+    "sample": [
+      {
+        "ratio": 12.82,
+        "required": 3,
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "ratio": 9.42,
+        "required": 3,
+        "color": "rgb(183, 227, 106)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "experience",
+    "selector": "#experience .section-lead",
+    "sample": [
+      {
+        "ratio": 10.76,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "experience",
+    "selector": "#experience .timeline .role",
+    "sample": [
+      {
+        "ratio": 13.57,
+        "required": 4.5,
+        "color": "rgb(247, 244, 239)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "experience",
+    "selector": "#experience .venture-counts li:first-child span",
+    "sample": [
+      {
+        "ratio": 11.25,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "projects",
+    "selector": "#projects-heading",
+    "sample": [
+      {
+        "ratio": 12.82,
+        "required": 3,
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "ratio": 9.42,
+        "required": 3,
+        "color": "rgb(183, 227, 106)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "projects",
+    "selector": "#projects .section-lead",
+    "sample": [
+      {
+        "ratio": 10.7,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "projects",
+    "selector": "#projects .project-feature .status",
+    "sample": [
+      {
+        "ratio": 9.7,
+        "required": 4.5,
+        "color": "rgb(183, 227, 106)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "projects",
+    "selector": "#projects .project-carbon .status",
+    "sample": [
+      {
+        "ratio": 12,
+        "required": 4.5,
+        "color": "rgb(183, 227, 106)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "projects",
+    "selector": "#projects .project-solar .status",
+    "sample": [
+      {
+        "ratio": 10.81,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "resources",
+    "selector": "#resources-heading",
+    "sample": [
+      {
+        "ratio": 12.82,
+        "required": 3,
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "ratio": 9.42,
+        "required": 3,
+        "color": "rgb(183, 227, 106)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "resources",
+    "selector": "#resources .section-lead",
+    "sample": [
+      {
+        "ratio": 10.35,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "resources",
+    "selector": "#resources .resource p",
+    "sample": [
+      {
+        "ratio": 11.36,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "resources",
+    "selector": "#resources .planned-resource p",
+    "sample": [
+      {
+        "ratio": 13.66,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "contact",
+    "selector": "#contact-heading",
+    "sample": [
+      {
+        "ratio": 11.52,
+        "required": 3,
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "ratio": 12.58,
+        "required": 3,
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "ratio": 8.83,
+        "required": 3,
+        "color": "rgb(183, 227, 106)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "contact",
+    "selector": "#contact .section-lead",
+    "sample": [
+      {
+        "ratio": 10.2,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "id": "contact",
+    "selector": "#contact .connect-link span",
+    "sample": [
+      {
+        "ratio": 14.17,
+        "required": 4.5,
+        "color": "rgb(247, 244, 239)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "home",
+    "selector": "#home-heading",
+    "sample": [
+      {
+        "ratio": 14.38,
+        "required": 3,
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "ratio": 13.04,
+        "required": 3,
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "ratio": 7.06,
+        "required": 3,
+        "color": "rgb(83, 199, 232)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "home",
+    "selector": "#home .lead",
+    "sample": [
+      {
+        "ratio": 10.11,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "home",
+    "selector": "#home .primary",
+    "sample": [
+      {
+        "ratio": 12.11,
+        "required": 4.5,
+        "color": "rgb(15, 23, 40)",
+        "background": "rgb(183, 227, 106)",
+        "method": "solid computed fill"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "about",
+    "selector": "#about-heading",
+    "sample": [
+      {
+        "ratio": 14.38,
+        "required": 3,
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "ratio": 10.84,
+        "required": 3,
+        "color": "rgb(183, 227, 106)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "about",
+    "selector": "#about .biography-opening .lead",
+    "sample": [
+      {
+        "ratio": 10.11,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "about",
+    "selector": "#about .method-steps li:first-child p",
+    "sample": [
+      {
+        "ratio": 12.23,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "experience",
+    "selector": "#experience-heading",
+    "sample": [
+      {
+        "ratio": 14.11,
+        "required": 3,
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "ratio": 11.15,
+        "required": 3,
+        "color": "rgb(183, 227, 106)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "experience",
+    "selector": "#experience .section-lead",
+    "sample": [
+      {
+        "ratio": 10.74,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "experience",
+    "selector": "#experience .timeline .role",
+    "sample": [
+      {
+        "ratio": 15.16,
+        "required": 4.5,
+        "color": "rgb(247, 244, 239)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "experience",
+    "selector": "#experience .venture-counts li:first-child span",
+    "sample": [
+      {
+        "ratio": 12.61,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "projects",
+    "selector": "#projects-heading",
+    "sample": [
+      {
+        "ratio": 14.58,
+        "required": 3,
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "ratio": 11.04,
+        "required": 3,
+        "color": "rgb(183, 227, 106)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "projects",
+    "selector": "#projects .section-lead",
+    "sample": [
+      {
+        "ratio": 10.78,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "projects",
+    "selector": "#projects .project-feature .status",
+    "sample": [
+      {
+        "ratio": 9.42,
+        "required": 4.5,
+        "color": "rgb(183, 227, 106)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "projects",
+    "selector": "#projects .project-carbon .status",
+    "sample": [
+      {
+        "ratio": 11.43,
+        "required": 4.5,
+        "color": "rgb(183, 227, 106)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "projects",
+    "selector": "#projects .project-solar .status",
+    "sample": [
+      {
+        "ratio": 8.97,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "resources",
+    "selector": "#resources-heading",
+    "sample": [
+      {
+        "ratio": 14.11,
+        "required": 3,
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "ratio": 10.27,
+        "required": 3,
+        "color": "rgb(183, 227, 106)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "resources",
+    "selector": "#resources .section-lead",
+    "sample": [
+      {
+        "ratio": 10.78,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "resources",
+    "selector": "#resources .resource p",
+    "sample": [
+      {
+        "ratio": 11.31,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "resources",
+    "selector": "#resources .planned-resource p",
+    "sample": [
+      {
+        "ratio": 12.44,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "contact",
+    "selector": "#contact-heading",
+    "sample": [
+      {
+        "ratio": 13.14,
+        "required": 3,
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "ratio": 15.37,
+        "required": 3,
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "ratio": 10.11,
+        "required": 3,
+        "color": "rgb(183, 227, 106)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "contact",
+    "selector": "#contact .section-lead",
+    "sample": [
+      {
+        "ratio": 10.57,
+        "required": 4.5,
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  {
+    "device": "mobile",
+    "id": "contact",
+    "selector": "#contact .connect-link span",
+    "sample": [
+      {
+        "ratio": 13.92,
+        "required": 4.5,
+        "color": "rgb(247, 244, 239)"
+      }
+    ]
+  }
+]

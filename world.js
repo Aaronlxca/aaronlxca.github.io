@@ -1,13 +1,17 @@
+import { addValleyLandmarks } from './valley-landmarks.js';
+
 // The mesh, river and buildings share one coordinate system. Chapter progress
 // brings in successive features while the camera stays in the same valley.
 export function makeWorld(canvas, lightCanvas) {
   const paint = canvas.getContext('2d', { alpha: false });
   if (!paint) return null;
   const light = lightCanvas.getContext('2d');
+  const skyPlate = document.querySelector('.home-stage .sky');
   let ambientOn = false;
   let ambientFrame = 0;
   let ambientPhase = 0;
   let waterTraces = [];
+  let skyCache;
 
   let width, heightPx, dpr, compact;
   function resize() {
@@ -15,6 +19,7 @@ export function makeWorld(canvas, lightCanvas) {
     heightPx = canvas.clientHeight || window.innerHeight;
     dpr = Math.min(devicePixelRatio, 1);
     compact = width <= 660;
+    skyCache = null;
     canvas.width = Math.round(width * dpr);
     lightCanvas.width = Math.round(width * .6);
     canvas.height = Math.round(heightPx * dpr);
@@ -36,7 +41,7 @@ export function makeWorld(canvas, lightCanvas) {
   const wave = (x, z) => Math.sin(x * .127 + z * .076) * Math.cos(z * .176 - x * .065);
   const random = i => Math.abs(Math.sin(i * 29.1867 + 12.873) * 43758.5453) % 1;
   const river = z => 5 * Math.sin(z * .073 + .1) + 3 * Math.sin(z * .145);
-  const riverWidth = z => 5.45 + 1.25 * Math.sin(z * .074);
+  const riverWidth = z => 5.45 + 1.19 * Math.sin(z * .074) + 2.05 * smooth((z-37)/62);
   const peaks = [
     [-45, 41, 45, 21, 28], [-79, 20, 47, 29, 34], [-53, -13, 52, 17, 21],
     [-82, -54, 69, 22, 31], [-43, -66, 63, 17, 24], [-18, -83, 49, 12, 26],
@@ -47,19 +52,19 @@ export function makeWorld(canvas, lightCanvas) {
   function height(x, z) {
     const r = Math.abs(x - river(z));
     const shore = clamp((r - riverWidth(z)) / 10);
-    const upland = smooth((r - 18) / 34);
+    const upland = smooth((r - 17) / 33);
     let mass = 0;
     for (const [px, pz, h, sx, sz] of peaks) {
       const l = ((x - px) / sx) ** 2 + ((z - pz) / sz) ** 2;
       mass = Math.max(mass, h * Math.exp(-l));
     }
-    return -1.15 + shore * 4.1 + upland * (mass * .86 + 2.4 + 4.1 * wave(x, z) + 1.9 * wave(x * 3, z * 2));
+    return -1.15 + shore * 4.1 + upland * (mass * .84 + 2.5 + 7.1 * wave(x, z) + 2.8 * wave(x * 2.4, z * 1.9));
   }
   const ground = (x, z, lift = 0) => [x, height(x, z) + lift, z];
 
   const terrainMaterial = {
-    forestShade: mix(navy, sage, .33),
-    forestLit: mix(mix(sage,lime,.15), mist, .09),
+    forestShade: mix(navy, sage, .25),
+    forestLit: mix(sage,lime,.38),
     mineral: mix(mix(mist, apricot, .24), sage, .24),
     distance: mix(mix(navy, cobalt, .30), mist, .18)
   };
@@ -94,12 +99,13 @@ export function makeWorld(canvas, lightCanvas) {
     const zest = random(i);
     const shader = clamp(sun * .95 + (zest - .5) * .15);
     const {forestShade, forestLit, mineral, distance} = terrainMaterial;
-    const green = mix(forestShade, forestLit, .14 + shader * .80);
+    const canopyColor = mix(forestShade, forestLit, .14 + shader * .80);
+    const green = canopyColor.map((channel,index) => Math.round(channel*[.71,.91,.74][index]));
     const rock = mix(forestShade, mineral, .32 + shader * .55);
-    const exposure = clamp(slope * 1.3 + (y-27) / 77 + (zest-.5)*.16, 0, .88);
+    const exposure = clamp(slope * 1.23 + (y-35) / 86 + (zest-.5)*.22, 0, .84);
     const groundColor = mix(mix(green, rock, exposure), mix(navy,sage,.54), lush*.25);
-    const haze = .56 * clamp((-a[2] - 8) / 101);
-    terrain.push({ points, land: true, color: mix(groundColor,distance,haze) });
+    const haze = .62 * clamp((-a[2] - 2) / 104);
+    terrain.push({ points, land: true, fill: rgb(mix(groundColor,distance,haze)) });
   }
   for (let v = 0; v < grid.length - 1; v++) {
     for (let u = 0; u < grid[v].length - 1; u++) {
@@ -119,10 +125,12 @@ export function makeWorld(canvas, lightCanvas) {
   const mesh = [];
   const strokes = [];
   function plane(points, color, time, alpha = 1) {
-    mesh.push({ points, color, time, alpha });
+    mesh.push({ points, color, fill: rgb(color), time, alpha });
   }
   function line(points, color, width, time, alpha = 1, dash = []) {
-    strokes.push({ points, color, width, time, alpha, dash });
+    for (let i = 1; i < points.length; i++) {
+      strokes.push({ points: [points[i-1],points[i]], color, fill: rgb(color), width, time, alpha, dash });
+    }
   }
   function sampledPath(start, end, count, lift, path) {
     return Array.from({ length: count + 1 }, (_, i) => {
@@ -149,10 +157,10 @@ export function makeWorld(canvas, lightCanvas) {
       const bank = (t, i) => river(t) + riverWidth(t) * (i / 2 - 1) * 1.14;
       const a = water(bank(z, band), z), b = water(bank(z, band + 1), z);
       const c = water(bank(next, band), next), d = water(bank(next, band + 1), next);
-      const tint = .20 + Math.sin(z * .095) * .07 + (band === 1 || band === 2 ? .16 : 0);
+      const tint = .32 + Math.sin(z * .095 + band*.7) * .14 + (band === 1 || band === 2 ? .21 : 0);
       const color = mix(mix(navy, cobalt, .34), cyan, .13 + tint);
       plane([a,b,c], color, -.9);
-      plane([b,d,c], mix(color, cyan, .046), -.9);
+      plane([b,d,c], mix(color, mix(cyan,mist,.41), .14), -.9);
     }
   }
 
@@ -194,10 +202,17 @@ export function makeWorld(canvas, lightCanvas) {
   }
   function bridge(z, width, time) {
     const span = 16.7;
-    const y = 3.55;
     const x = river(z);
+    const y = Math.max(3.55, (height(x-span,z) + height(x+span,z))*.5 + .28);
     plane(flatRect(x, z, span, width, y), mix(sage, mist, .64), time);
     plane([[x-span,y,z+width],[x+span,y,z+width],[x+span,y-.8,z+width],[x-span,y-.8,z+width]], mix(navy, violet, .45), time);
+    line([[x-span,y+.045,z],[x+span,y+.045,z]], mix(navy,paper,.47),1.15,time+.02,.82,[3,3]);
+    for (const pier of [-.73,.73]) {
+      const xx=x+span*pier;
+      const bottom=height(xx,z)-.25;
+      plane([[xx-.58,bottom,z+width],[xx+.61,bottom,z+width],[xx+.35,y,z+width],[xx-.35,y,z+width]],
+        mix(sage,mist,.54),time+.04);
+    }
     for (const sign of [-1,1]) {
       const zz = z + sign * width;
       line([[x-span,y+.3,zz],[x+span,y+.3,zz]], mist, 1.2, time + .04, .9);
@@ -255,13 +270,9 @@ export function makeWorld(canvas, lightCanvas) {
       [x+r,y,z+r-chamfer],[x+r-chamfer,y,z+r],[x-r+chamfer,y,z+r],[x-r,y,z+r-chamfer]];
   }
   const structures = [
-    [-16,-42,5.4,17], [-27,-17,6.5,26], [-16,-23,4.8,13],
-    [-21,9,5.8,11], [-34,18,6.9,17], [-22,31,6.5,15],
-    [-22,56,5.8,13], [-27,71,7.1,11],
-    [19,-52,5.3,21], [18,-32,5.2,15], [30,-26,6.7,33], [24,-10,7,40],
-    [17,5,4.6,20], [30,8,7.8,31],
-    [21,18,5.5,11], [35,25,5.2,19], [19,61,5.5,10], [31,67,7.3,9],
-    [39,-51,4.9,13]
+    [-27,-23,6.5,18], [-16,-16,4.8,12], [-33,13,5.8,14], [-27,75,5.1,13],
+    [19,-52,5.3,17], [18,-32,5.2,15], [24,-10,6.2,25],
+    [17,5,4.6,17], [30,13,6.3,22], [34,29,4.8,13]
   ];
   const gardens = [[-12,28],[-10,53],[12,-52],[10,-5],[11,16],[25,56],[-32,30],[-12,-30],[23,28],[40,20]];
   for (const [x,z] of gardens) {
@@ -408,6 +419,8 @@ export function makeWorld(canvas, lightCanvas) {
     }
   }
 
+  addValleyLandmarks({ plane, line, ground, height, river, riverWidth, random, mix, colors: palette });
+
   function projection(phase) {
     const angle = .205 + .018 * phase;
     const tilt = .24 + .009 * phase;
@@ -415,8 +428,8 @@ export function makeWorld(canvas, lightCanvas) {
     const survey = Math.max(0, 1 - Math.abs(phase - 1));
     const city = smooth(phase - 4);
     const origin = compact
-      ? [width * .53, heightPx * (.755 - survey * .14 - city * .068)]
-      : [width * (.666 + survey * .025), heightPx * (.67 - survey * .13 + city * .02)];
+      ? [width * .53, heightPx * (.70 - survey * .082 - city * .033)]
+      : [width * (.615 + survey * .018 + city*.029), heightPx * (.65 - survey * .074 + city * .012)];
     const scale = compact ? Math.max(width / 109, heightPx / 252) : Math.max(width * .81, heightPx * 1.04) / 164;
     const sa = Math.sin(angle), ca = Math.cos(angle);
     const st = Math.sin(tilt), ct = Math.cos(tilt);
@@ -439,24 +452,58 @@ export function makeWorld(canvas, lightCanvas) {
     for (let i = 1; i < vertices.length; i++) context.lineTo(vertices[i][0], vertices[i][1]);
     context.closePath();
   }
+  function hazeTexture() {
+    const texture = document.createElement('canvas');
+    texture.width = 420;
+    texture.height = 224;
+    const ctx = texture.getContext('2d');
+    const { width: w, height: h } = texture;
+    const pixels = ctx.createImageData(w,h);
+    const noise = (x,y) => {
+      const ix=Math.floor(x), iy=Math.floor(y), u=smooth(x-ix), v=smooth(y-iy);
+      const key=ix+iy*113;
+      return lerp(lerp(random(key),random(key+1),u),lerp(random(key+113),random(key+114),u),v);
+    };
+    for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+      const u=x/w, v=y/h;
+      const bank=Math.exp(-((v-.58+u*.27)**2)/.055);
+      const curl=v*4 + u*2.2 + .68*noise(u*4,v*3);
+      const density=.54*noise(u*8,curl)+.29*noise(u*17,curl*1.7)+.17*noise(u*62,curl*4.5);
+      const k=(y*w+x)*4;
+      const glow=mix(apricot,cyan,smooth((u-.55)/.41));
+      const color=mix(violet,glow,clamp((u-.37)*1.42));
+      pixels.data[k]=color[0]; pixels.data[k+1]=color[1]; pixels.data[k+2]=color[2];
+      pixels.data[k+3]=Math.round(bank*clamp((density-.28)*1.82)*132);
+    }
+    ctx.putImageData(pixels,0,0);
+    return texture;
+  }
+
   function sky(phase) {
-    const g = paint.createLinearGradient(0, 0, width * .17, heightPx);
-    const high = navy;
-    const low = mix(mix(navy,cobalt,.44), violet, .23);
-    g.addColorStop(0, rgb(high));
-    g.addColorStop(.50, rgb(low));
-    g.addColorStop(1, rgb(high));
+    const g = paint.createLinearGradient(0, 0, width*.16, heightPx);
+    g.addColorStop(0, rgb(mix(navy,cobalt,.17)));
+    g.addColorStop(.48, rgb(mix(mix(navy,cobalt,.52), violet, .22)));
+    g.addColorStop(.74, rgb(mix(navy,cyan,.48)));
+    g.addColorStop(1, rgb(navy));
     paint.fillStyle = g;
     paint.fillRect(0,0,width,heightPx);
-    const centerX = width * (compact ? .67 : .82);
-    const centerY = heightPx * (compact ? .51 : .42);
-    const radius = Math.max(width * .63,heightPx * .56);
-    const glow = paint.createRadialGradient(centerX,centerY,0,centerX,centerY,radius);
-    glow.addColorStop(0, rgba(mix(violet,apricot,.12 + phase*.062), .52 + .047 * phase));
-    glow.addColorStop(.44, rgba(cyan, .21));
-    glow.addColorStop(1, rgba(navy,0));
-    paint.fillStyle = glow;
-    paint.fillRect(0,0,width,heightPx);
+
+    if (skyPlate?.complete && skyPlate.naturalWidth) {
+      paint.globalAlpha=.86;
+      paint.drawImage(skyPlate,0,0,width,heightPx*.89);
+      paint.globalAlpha=1;
+    }
+    skyCache ??= hazeTexture();
+    paint.drawImage(skyCache,0,0,width,heightPx*.86);
+    const centerX=width*(compact ? .70 : .83);
+    const centerY=heightPx*(compact ? .53 : .49);
+    const radius=width*.51;
+    const glow=paint.createRadialGradient(centerX,centerY,0,centerX,centerY,radius);
+    glow.addColorStop(0,rgba(phase > 4 ? apricot : cyan, .24));
+    glow.addColorStop(.44,rgba(violet,.14));
+    glow.addColorStop(1,rgba(navy,0));
+    paint.fillStyle=glow;
+    paint.fillRect(centerX-radius,centerY-radius,radius*2,radius*2);
   }
 
   function riverPavilion() {
@@ -489,31 +536,34 @@ export function makeWorld(canvas, lightCanvas) {
       return cache.get(point);
     }
     const rendered = [];
-    function queue(face, opacity, color) {
+    function queue(face, opacity) {
       const vertices = face.points.map(projected);
-      if (vertices.every(p => p[0] < -3) || vertices.every(p => p[0] > width + 3) ||
-          vertices.every(p => p[1] < -3) || vertices.every(p => p[1] > heightPx + 3)) return;
-      const depth = vertices.reduce((total,p) => total+p[2],0) / vertices.length;
-      rendered.push({ vertices, opacity, color, depth, stroke: face.width, dash: face.dash, land: face.land });
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, depth = 0;
+      for (const [x,y,z] of vertices) {
+        minX = Math.min(minX,x); maxX = Math.max(maxX,x);
+        minY = Math.min(minY,y); maxY = Math.max(maxY,y);
+        depth += z;
+      }
+      if (maxX < -3 || minX > width+3 || maxY < -3 || minY > heightPx+3) return;
+      rendered.push({
+        vertices, opacity, color: face.color, fill: face.fill, depth: depth / vertices.length,
+        stroke: face.width, dash: face.dash, land: face.land
+      });
     }
     paint.setTransform(dpr,0,0,dpr,0,0);
     sky(phase);
-    for (const face of terrain) queue(face, 1, face.color);
+    for (const face of terrain) queue(face, 1);
     for (const face of mesh) {
       const opacity = face.alpha * smooth((phase - face.time) / .51);
-      if (opacity > .002) queue(face, opacity, face.color);
+      if (opacity > .002) queue(face, opacity);
     }
     for (const stroke of strokes) {
       const opacity = stroke.alpha * smooth((phase - stroke.time) / .48);
-      if (opacity <= .001) continue;
-      // Segmenting long routes gives the ridges a chance to obscure them.
-      for (let i = 1; i < stroke.points.length; i++) {
-        queue({ ...stroke, points: [stroke.points[i-1],stroke.points[i]] }, opacity, stroke.color);
-      }
+      if (opacity > .001) queue(stroke, opacity);
     }
     rendered.sort((a,b) => a.depth-b.depth);
     for (const item of rendered) {
-      const fill = item.opacity === 1 ? rgb(item.color) : rgba(item.color, item.opacity);
+      const fill = item.opacity === 1 ? item.fill : rgba(item.color, item.opacity);
       if (item.stroke) {
         paint.strokeStyle = fill;
         paint.lineWidth = item.stroke;
@@ -586,8 +636,8 @@ export function makeWorld(canvas, lightCanvas) {
     }
     ambientPhase = phase;
     // The light pass uses projected points from this exact camera.
-    waterTraces = Array.from({length: 24}, (_, i) => {
-      const z = 30 + i*3.2;
+    waterTraces = Array.from({length: 32}, (_, i) => {
+      const z = 21 + i*2.8;
       return [-1,0,1].map(side => project(water(river(z) + side * riverWidth(z)*.45,z)));
     }).filter(points => points[1][1] > heightPx * .64 && points[1][1] < heightPx * .99);
 
@@ -616,10 +666,10 @@ export function makeWorld(canvas, lightCanvas) {
     light.fillStyle = glow;
     light.fillRect(centerX-radius,centerY-radius,radius*2,radius*2);
 
-    light.lineWidth = .85;
+    light.lineWidth = 1.15;
     for (const [i,points] of waterTraces.entries()) {
       const sparkle = Math.max(0, Math.sin(time/570 - i*.73)) ** 3;
-      light.strokeStyle = rgba(cyan, sparkle*.21);
+      light.strokeStyle = rgba(i%4===0 ? mist : cyan, sparkle*.48);
       const [left,mid,right] = points;
       const amount = (Math.sin(time/980 + i) + 1) * .5;
       const x = lerp(left[0],mid[0],amount), y = lerp(left[1],mid[1],amount);

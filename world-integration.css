@@ -1,158 +1,281 @@
-/* The original foreground keeps its own composition. These layers only
-   control how the persistent scene shows through it. */
+/* The valley is a permanent layer. Reading surfaces belong to content, and
+   their edges leave the river, hillsides and city open to view. */
 html { scroll-padding-block-start: var(--header-height); }
 .chapter { scroll-margin-block-start: calc(0px - var(--header-height)); }
 .chapter :is(a, button, summary) { scroll-margin-block: .72rem; }
-
-.environment {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.environment canvas {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-}
-
+.environment { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.environment canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
 #main { position: relative; }
-.world-ready .chapter { background: none; }
+
+.world-ready {
+  --reading-panel: rgb(15 23 40 / .87);
+  --raised-panel: linear-gradient(132deg, rgb(15 23 40 / .90), rgb(15 23 40 / .79));
+  --land-line: rgb(221 230 222 / .38);
+}
+.world-ready .chapter { background: none; color: var(--warm-white); }
 .world-ready .art::before,
 .world-ready :is(.art img, .foreground-light, .about-land, .career-planes, .resources-land, .project-atmosphere, .contact-scene) {
   display: none;
 }
+.world-ready .art::after { background: none; }
+.world-ready .portrait-arc { z-index: 5; opacity: .53; }
+.world-ready .chapter :is(.lead, .section-lead, .section-footer) { color: var(--mist); }
+.world-ready .section-page h2 .emphasis { color: var(--lime); }
+.world-ready .section-page :is(.next, strong, .role) { color: var(--warm-white); }
+.world-ready .section-page :is(a, summary, h2):focus-visible,
+.world-ready .method-choice input:focus-visible + label { outline-color: var(--lime); }
+.world-ready .chapter-rail a::before { border-color: var(--mist); box-shadow: 0 0 0 1px var(--navy); }
+.world-ready .chapter-rail a[aria-current]::before { background: var(--lime); border-color: var(--lime); outline-color: var(--lime); }
+.world-ready .site-header {
+  background: linear-gradient(180deg, rgb(15 23 40 / .98), rgb(15 23 40 / .84));
+}
+.world-ready .wide-nav a[aria-current], .world-ready .small-nav a[aria-current] { color: var(--lime); }
+.world-ready .wide-nav a[aria-current]::after { background: var(--lime); }
 
-.world-ready .chapter::before {
+/* Feathered ink stays within the footprint of these type groups. */
+.world-ready :is(.reading, .career-intro, .contact-invitation, .resources-intro, .projects-lead, .biography, .method > h3) {
+  position: relative;
+  isolation: isolate;
+}
+.world-ready :is(.reading, .career-intro, .contact-invitation, .resources-intro, .projects-lead, .biography, .method > h3)::before {
+  content: "";
   position: absolute;
   z-index: -1;
-  content: "";
-  inset: 0;
+  inset: -2.15rem -3.25rem;
+  background: rgb(15 23 40 / .81);
+  mask-image: linear-gradient(90deg, transparent, black 3.25rem, black calc(100% - 3.25rem), transparent),
+              linear-gradient(180deg, transparent, black 2.15rem, black calc(100% - 2.15rem), transparent);
+  mask-composite: intersect;
   pointer-events: none;
 }
-.world-ready .art::after { background: none; }
-.world-ready .portrait-arc { z-index: 5; opacity: .68; }
+.world-ready .reading { padding-block-end: 0; align-self: center; }
+.world-ready .home { padding-block-end: .5rem; }
+.world-ready :is(.chapter-footer, .section-footer) { border-color: var(--land-line); }
+.world-ready :is(.chapter-footer, .section-footer) > :is(span, p, a) {
+  background: var(--reading-panel);
+  border-radius: .28rem;
+  padding-inline: .45rem;
+  color: var(--warm-white);
+}
+.world-ready :is(.chapter-footer, .section-footer) > :is(span, p) { padding-block: .28rem; }
+.world-ready .next svg { color: var(--lime); }
 
-.world-ready .home-stage::before {
-  background:
-    linear-gradient(96deg, var(--navy) 0%, rgb(15 23 40 / .95) 23%, rgb(15 23 40 / .78) 43%, transparent 78%),
-    linear-gradient(0deg, rgb(15 23 40 / .88), transparent 24%);
+.world-ready .about-layout {
+  grid-template-areas: "opening ." "continuation method";
+  grid-template-rows: auto auto;
+  gap: clamp(1.5rem, 4vh, 2.8rem) clamp(2rem, 7vw, 8rem);
+  align-items: start;
 }
-
-.world-ready .light-ground::before {
-  background: linear-gradient(102deg, rgb(247 244 239 / .98) 5%, rgb(247 244 239 / .91) 42%, rgb(247 244 239 / .76) 73%, rgb(221 230 222 / .43));
+.world-ready .biography .lead { max-inline-size: 61ch; }
+.world-ready .biography-opening { margin-block-end: .5rem; }
+.world-ready .method { align-self: start; }
+.world-ready .method-switch {
+  background: var(--reading-panel);
+  border-color: var(--land-line);
+  border-radius: .65rem .65rem 0 0;
+  margin-block: .68rem .85rem;
 }
-.world-ready .about::before {
-  background: linear-gradient(102deg, rgb(247 244 239 / .98) 9%, rgb(247 244 239 / .94) 43%, rgb(247 244 239 / .61) 57%, rgb(247 244 239 / .30) 71%, rgb(221 230 222 / .13));
-}
-.world-ready .experience::before {
-  background: linear-gradient(97deg, rgb(247 244 239 / .97), rgb(247 244 239 / .87) 47%, rgb(247 244 239 / .82) 85%);
-}
-.world-ready .resources::before {
-  background: linear-gradient(117deg, rgb(247 244 239 / .98), rgb(247 244 239 / .87) 57%, rgb(221 230 222 / .66));
-}
-
-.world-ready .projects::before {
-  background:
-    linear-gradient(100deg, rgb(15 23 40 / .97), rgb(15 23 40 / .85) 62%, rgb(15 23 40 / .62)),
-    linear-gradient(180deg, rgb(15 23 40 / .35), transparent 28%);
-}
-.world-ready .contact::before {
-  background:
-    linear-gradient(97deg, rgb(15 23 40 / .98), rgb(15 23 40 / .91) 32%, rgb(15 23 40 / .49) 63%, transparent 97%),
-    linear-gradient(0deg, rgb(15 23 40 / .89), transparent 20%, transparent 76%, rgb(15 23 40 / .47));
-}
-.world-ready .contact-links {
-  margin-inline: -.85rem;
-  padding: .8rem .85rem .35rem;
-  background: linear-gradient(108deg, rgb(15 23 40 / .74), rgb(15 23 40 / .50));
-}
-.world-ready .method { position: relative; isolation: isolate; }
-.world-ready .method::before {
-  position: absolute;
-  z-index: -1;
-  inset: -1.1rem -2.2rem -2rem;
-  content: "";
-  background: linear-gradient(180deg, rgb(247 244 239 / .83) 4.3rem, transparent 9.8rem,
-    transparent 45%, rgb(247 244 239 / .93) 70%, transparent);
-  mask-image: linear-gradient(90deg, transparent, black 8%, black 82%, transparent);
-}
+.world-ready .method-choice label { color: var(--mist); }
+.world-ready .method-choice input:checked + label { color: var(--lime); }
+.world-ready .method-choice label::after { background: var(--lime); }
 .method-terrain { display: none; }
-.world-ready .method-terrain {
+.world-ready .method-steps {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: .6rem;
+  padding: 0;
+}
+.world-ready .method-steps li {
+  padding: .78rem .75rem .84rem;
+  background: var(--raised-panel);
+  border: 1px solid var(--land-line);
+  border-radius: .66rem;
+}
+.world-ready .method-steps li::before { display: none; }
+.world-ready .method-steps h4 { color: var(--warm-white); font-size: .98rem; }
+.world-ready .method-steps p { color: var(--mist); font-size: .84rem; }
+.world-ready .method:has(#terrain-break:checked) li:nth-child(1),
+.world-ready .method:has(#terrain-connect:checked) li:nth-child(2),
+.world-ready .method:has(#terrain-act:checked) li:nth-child(3) { border-color: var(--lime); }
+
+.world-ready .experience .chapter-content {
+  display: grid;
+  grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr);
+  grid-template-areas: "intro counts" "jobs .";
+  gap: 2rem clamp(3rem,8vw,10rem);
+  align-items: start;
+}
+.world-ready .career-layout { display: contents; }
+.world-ready .career-intro { grid-area: intro; max-inline-size: 42rem; }
+.world-ready .career-intro .action { border-color: var(--lime); color: var(--navy); background: var(--lime); }
+.world-ready .career-intro .action:hover { background: var(--warm-white); }
+.world-ready .timeline { grid-area: jobs; max-inline-size: 44rem; display: grid; gap: .58rem; }
+.world-ready .timeline li {
+  padding: .78rem 1rem;
+  background: var(--reading-panel);
+  border: 1px solid var(--land-line);
+  border-radius: .45rem;
+}
+.world-ready .timeline li::before { background: var(--lime); border-color: var(--navy); }
+.world-ready .timeline p { color: var(--mist); }
+.world-ready .exp-date { color: var(--lime); }
+.world-ready .venture-evidence {
+  grid-area: counts;
   display: block;
-  aspect-ratio: 920 / 560;
-  min-block-size: 7.5rem;
-  border-block-end: 1px solid var(--light-rule);
-  margin-block-end: 1rem;
+  inline-size: min(100%,27rem);
+  margin: 0;
+  padding: 1.1rem 1.2rem;
+  background: var(--raised-panel);
+  border: 1px solid var(--land-line);
+  border-radius: .9rem;
+}
+.world-ready .venture-evidence figcaption { margin-block-end: .7rem; }
+.world-ready .venture-evidence figcaption > span { color: var(--cyan); }
+.world-ready .venture-evidence h3 { max-inline-size: none; }
+.world-ready .venture-counts { grid-template-columns: 1fr; gap: .18rem; }
+.world-ready .venture-counts li { grid-template-columns: 3.55rem 1fr; align-items: center; border-color: var(--land-line); padding-block: .55rem; }
+.world-ready .venture-counts strong { font-size: 2.15rem; color: var(--lime) !important; }
+.world-ready .venture-counts span { color: var(--mist); max-inline-size: none; }
+
+.world-ready .projects-lead { max-inline-size: 42rem; display: block; }
+.world-ready .projects-lead .section-lead { margin-block-start: .8rem; }
+.world-caveat { margin-block-start: .55rem; color: var(--mist); font-size: .81rem; }
+.world-ready [data-intervention] {
+  overflow: clip;
+  background: var(--raised-panel);
+  border: 1px solid var(--land-line);
+  border-radius: .95rem;
+}
+.world-ready .project-feature {
+  inline-size: min(79%, 66rem);
+  grid-template-columns: minmax(0,1fr) minmax(0,1.12fr);
+  gap: 0;
+  align-items: stretch;
+  padding: 0;
+}
+.world-ready .project-feature .project-copy { grid-column: 2; grid-row: 1; align-self: center; }
+.world-ready .project-copy { padding: clamp(.92rem,2.05vw,1.75rem); }
+.world-ready .project-feature .workflow {
+  grid-column: 1;
+  grid-row: 1;
+  align-content: end;
+  border: 0;
+  min-block-size: 16rem;
+  background: linear-gradient(0deg, var(--navy), rgb(15 23 40 / .82) 52%, transparent 78%),
+              url("assets/navigator-interventions.svg") center / cover no-repeat;
+}
+.world-ready .project-continuations { gap: clamp(1.2rem, 4vw, 4rem); align-items: start; }
+.world-ready .project-continuations article { padding: 0; }
+.world-ready .project-continuations .project-carbon {
+  display: grid;
+  grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr);
+}
+.world-ready .project-carbon .project-copy { grid-column: 1; grid-row: 1; }
+.world-ready .project-carbon .project-visual { grid-column: 2; grid-row: 1; }
+.world-ready .project-solar { margin-block-start: clamp(2rem, 8vh, 7rem); }
+.world-ready .project-visual { margin: 0; min-block-size: 9rem; }
+.world-ready .project-visual img:first-child { width: 100%; height: 100%; object-fit: cover; mask-image: none; }
+.world-ready .project-solar .project-visual { aspect-ratio: 2.45; }
+.world-ready .project-visual .network { opacity: .82; height: 100%; object-fit: cover; }
+.world-ready .project-visual figcaption { inset-inline: .5rem auto; max-inline-size: calc(100% - 1rem); }
+.world-ready [data-intervention]:has(details[open]) { border-color: var(--lime); }
+.world-ready .projects-note {
+  inline-size: fit-content;
+  padding: .5rem .65rem;
+  border-radius: .4rem;
+  background: var(--reading-panel);
 }
 
-/* Keep the feature and two case compositions. The images act as research
-   plates, while the active case is also located in the background. */
-.world-ready .project-visual {
-  border-block-end: 1px solid var(--dark-rule);
+.world-ready .resources-layout {
+  max-inline-size: 41rem;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+  grid-template-areas: "intro" "links" "planned";
+  gap: 1.1rem;
 }
-.world-ready .project-visual img:first-child {
-  mask-image: linear-gradient(105deg, transparent, black 15%, black 92%, transparent);
+.world-ready .external-references > h3 { inline-size: fit-content; margin-bottom: .68rem; padding: .28rem .55rem; background: var(--reading-panel); border-radius: .35rem; }
+.world-ready :is(.resource, .planned-resource) {
+  margin-block-start: .6rem;
+  padding: .78rem 1rem;
+  background: var(--reading-panel);
+  border: 1px solid var(--land-line);
+  border-radius: .68rem;
 }
-.world-ready .project-visual .network { opacity: .86; }
-.world-ready [data-intervention]:has(details[open]) .project-field { color: var(--lime); }
-.world-caveat { margin-block-start: .5rem; color: var(--mist); font-size: .81rem; }
+.world-ready .resource:hover { border-color: var(--lime); }
+.world-ready .planned-resource { background: rgb(15 23 40 / .88); border-style: dashed; }
+.world-ready :is(.resource, .planned-resource) .label { color: var(--cyan); }
+.world-ready .planned-resource :is(.label, .resource-link) { color: var(--mist); }
+.world-ready :is(.resource, .planned-resource) p { color: var(--mist); }
 
 .world-ready #contact { min-block-size: 100svh; }
+.world-ready .contact-layout {
+  grid-template-columns: minmax(0, 40rem);
+  gap: 1.15rem;
+  align-content: center;
+  padding-block: clamp(1rem,5vh,4rem);
+}
+.world-ready .contact-invitation .accent { color: var(--lime); }
+.world-ready .contact-links { max-inline-size: 28rem; }
+.world-ready .contact-links > :is(h3,p) { position: relative; isolation: isolate; }
+.world-ready .contact-links > :is(h3,p)::before {
+  content: ""; position: absolute; z-index: -1; inset: -.25rem -.65rem;
+  background: var(--reading-panel); border-radius: .32rem;
+}
+.world-ready .connect-link {
+  margin-block-start: .46rem;
+  padding-inline: .9rem;
+  border: 1px solid var(--land-line);
+  border-radius: 2rem;
+  background: var(--reading-panel);
+}
+.world-ready .connect-link:hover { border-color: var(--lime); }
+.world-ready .connect-link:last-child { border-color: var(--land-line); }
+
 [hidden] { display: none !important; }
 .header-controls { display: flex; align-items: center; justify-content: flex-end; gap: .72rem; }
 .scene-pause {
-  min-block-size: 2.75rem;
-  padding: .3rem .58rem;
-  border: 1px solid transparent;
-  white-space: nowrap;
-  border-radius: 100vw;
-  background: var(--navy);
-  color: var(--warm-white);
-  font: 630 .78rem var(--read);
-  cursor: pointer;
+  min-block-size: 2.75rem; padding: .3rem .58rem; border: 1px solid transparent;
+  white-space: nowrap; border-radius: 100vw; background: var(--navy); color: var(--warm-white);
+  font: 630 .78rem var(--read); cursor: pointer;
 }
 .scene-pause:hover { border-color: var(--cyan); }
-
-
-/* A paper wash remains under the compact reading layout. Narrow viewports
-   share the same terrain, with the open method and contact areas revealing it. */
+@media (min-width: 68rem) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .world-ready .section-shell > .chapter-content {
+    translate: 0 var(--chapter-offset, 0px);
+  }
+  .world-ready .section-shell > .chapter-content:focus-within { translate: none; }
+}
+@media (max-width: 59rem) {
+  .world-ready .method-steps { grid-template-columns: 1fr; }
+  .world-ready .project-feature { inline-size: min(100%, 59rem); }
+  .world-ready .project-continuations .project-carbon { display: block; }
+  .world-ready .project-carbon .project-visual { aspect-ratio: 1.8; }
+}
 @media (max-width: 43rem) {
-  .world-ready .home-stage::before {
-    background: linear-gradient(180deg, var(--navy) 4.1rem, rgb(15 23 40 / .89) 44%, rgb(15 23 40 / .59) 66%, transparent 85%, rgb(15 23 40 / .84));
+  .world-ready .reading { align-self: start; margin-block-end: clamp(8rem, 25svh, 15rem); }
+  .world-ready .about-layout { grid-template-areas: "opening" "method" "continuation"; grid-template-columns: minmax(0,1fr); }
+  .world-ready .about-layout .method { margin-block-start: clamp(5rem,20svh,10rem); }
+  .world-ready .experience .chapter-content {
+    grid-template-areas: "intro" "counts" "jobs"; grid-template-columns: minmax(0,1fr);
+    gap: 1.2rem;
   }
-  .world-ready .contact::before {
-    background: linear-gradient(180deg, rgb(15 23 40 / .96) 13%, rgb(15 23 40 / .84) 32%, rgb(15 23 40 / .16) 52%, rgb(15 23 40 / .39) 58%, rgb(15 23 40 / .87) 89%);
-  }
-  .world-ready .contact-layout { row-gap: clamp(8rem, 24svh, 14rem); }
-  .world-ready .contact-invitation {
-    background: linear-gradient(90deg, rgb(15 23 40 / .4), transparent);
-  }
-  .world-ready .light-ground::before {
-    background: linear-gradient(165deg, rgb(247 244 239 / .99), rgb(247 244 239 / .88) 52%, rgb(247 244 239 / .89) 82%, rgb(221 230 222 / .92));
-  }
-  .world-ready .projects::before { background: linear-gradient(145deg, rgb(15 23 40 / .94), rgb(15 23 40 / .79), rgb(15 23 40 / .91)); }
+  .world-ready .career-intro { margin-block-end: min(17svh, 8rem); }
+  .world-ready .project-feature { grid-template-columns: minmax(0,1fr); }
+  .world-ready .project-feature .workflow { grid-area: 1 / 1; min-block-size: 13rem; }
+  .world-ready .project-feature .project-copy { grid-area: 2 / 1; }
+  .world-ready .project-solar { margin-block-start: .6rem; }
+  .world-ready .resources-layout { gap: .95rem; }
+  .world-ready .contact-layout { row-gap: clamp(8rem,24svh,14rem); }
   .header-controls { gap: .2rem; }
   .scene-pause { font-size: .72rem; padding-inline: .38rem; }
   .small-nav summary { padding-inline: .6rem; }
-  .world-ready .contact-links { margin-inline: -.55rem; padding-inline: .55rem; }
-  .world-ready .method::before { inset-inline: -.7rem; }
-  .world-ready .about::before {
-    background: linear-gradient(180deg, rgb(247 244 239 / .97) 17%, rgb(247 244 239 / .81) 41%, rgb(247 244 239 / .60) 48%,
-      rgb(247 244 239 / .91) 62%, rgb(247 244 239 / .96) 86%);
-  }
 }
-
 @media (max-width: 21.5rem) {
   .portfolio .site-header { padding-inline: .8rem; gap: .35rem; }
   .small-nav summary svg { inline-size: 1rem; }
   .scene-pause { padding-inline: .15rem; }
   .portfolio .wordmark { font-size: 1rem; gap: .37rem; }
 }
-@media (forced-colors: active) {
-  .environment, .scene-pause { display: none; }
-  .world-ready .chapter { background: Canvas; color: CanvasText; }
-  .world-ready .chapter::before { display: none; }
-}
+@media (forced-colors: active) { .environment, .scene-pause { display: none; } }
+.world-ready .chapter { overflow-x: clip; }
+.scene-paused .section-shell > .chapter-content { translate: none; }

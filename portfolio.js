@@ -8,6 +8,7 @@ const environment = document.querySelector('.environment');
 const progress = document.querySelector('#mobile-progress');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const forcedColors = matchMedia('(forced-colors: active)');
+const widePointer = matchMedia('(min-width: 68rem) and (pointer: fine)');
 
 let world;
 let anchors = [];
@@ -19,6 +20,7 @@ let paused = false;
 let method = 0;
 let intervention = -1;
 let selectedChapter = null;
+let cascade = null;
 let startupChapter = chapterFor(location.hash);
 
 function ease(t) {
@@ -51,6 +53,14 @@ function setActive(index) {
 
 function update(time) {
   pendingFrame = 0;
+  if (cascade) {
+    cascade.started ??= time;
+    const t = Math.min(1, (time - cascade.started) / cascade.duration);
+    const destination = Math.min(root.scrollHeight - root.clientHeight, anchors[cascade.index]);
+    // A brief hold near the departing chapter gives way to a softer landing.
+    window.scrollTo({ top: cascade.from + (destination - cascade.from) * ease(t), behavior: 'instant' });
+    if (t === 1) cascade = null;
+  }
   const top = window.scrollY;
   const viewport = document.documentElement.clientHeight;
   let index = 0;
@@ -65,6 +75,13 @@ function update(time) {
     selectedChapter = null;
   }
   setActive(near);
+  if (world && widePointer.matches && !paused && !reduced.matches && !forcedColors.matches) {
+    for (const [i, chapter] of chapters.entries()) {
+      const approach = (anchors[i] - top) / viewport;
+      const drift = Math.max(-1, Math.min(1, approach));
+      chapter.style.setProperty('--chapter-offset', (drift * 34).toFixed(1) + 'px');
+    }
+  }
 
   const nextPhase = paused || reduced.matches
     ? near
@@ -77,7 +94,7 @@ function update(time) {
     lastPaint = time;
   }
   if (world && !paused && !reduced.matches && !forcedColors.matches) world.animate(time);
-  if (phase !== nextPhase || (world && !paused && !reduced.matches && !forcedColors.matches)) requestUpdate();
+  if (cascade || phase !== nextPhase || (world && !paused && !reduced.matches && !forcedColors.matches)) requestUpdate();
 }
 
 function chapterFor(hash) {
@@ -88,7 +105,16 @@ function navigate(chapter, smooth) {
   const top = chapter.getBoundingClientRect().top + window.scrollY;
   startupChapter = null;
   selectedChapter = chapter;
-  window.scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' });
+  cascade = null;
+  if (smooth && world && widePointer.matches && !forcedColors.matches) {
+    cascade = {
+      index: chapters.indexOf(chapter),
+      from: window.scrollY,
+      duration: Math.min(960, 570 + Math.abs(top - window.scrollY) / 8)
+    };
+  } else {
+    window.scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' });
+  }
   requestUpdate();
 }
 
@@ -111,15 +137,19 @@ addEventListener('popstate', () => {
   if (chapter) requestAnimationFrame(() => navigate(chapter, false));
 });
 addEventListener('scroll', requestUpdate, { passive: true });
+function interruptCascade() {
+  cascade = null;
+  startupChapter = selectedChapter = null;
+}
 for (const type of ['wheel', 'touchstart', 'pointerdown']) {
-  addEventListener(type, () => { startupChapter = selectedChapter = null; }, { passive: true });
+  addEventListener(type, interruptCascade, { passive: true });
 }
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu.open) {
     menu.open = false;
     menu.querySelector('summary').focus();
   }
-  if (['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].includes(event.key)) startupChapter = selectedChapter = null;
+  if (['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].includes(event.key)) interruptCascade();
 });
 
 function syncMotion() {
@@ -129,6 +159,10 @@ function syncMotion() {
   environment.hidden = !world || forcedColors.matches;
   root.classList.toggle('world-ready', !environment.hidden);
   world?.setAmbient(!paused && !reduced.matches && !forcedColors.matches);
+  if (cascade && (paused || reduced.matches || forcedColors.matches)) {
+    const chapter = chapters[cascade.index];
+    navigate(chapter, false);
+  }
   phase = NaN;
   requestUpdate();
 }
@@ -139,6 +173,9 @@ motion.addEventListener('click', () => {
 });
 reduced.addEventListener('change', syncMotion);
 forcedColors.addEventListener('change', syncMotion);
+widePointer.addEventListener('change', () => {
+  if (cascade && !widePointer.matches) navigate(chapters[cascade.index], false);
+});
 document.addEventListener('visibilitychange', requestUpdate);
 document.querySelectorAll('[name="terrain-step"]').forEach((choice, index) => {
   choice.addEventListener('change', () => {
