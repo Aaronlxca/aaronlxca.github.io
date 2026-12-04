@@ -1,0 +1,1819 @@
+{
+  "initial": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "classes": "world-ready",
+    "documentWidth": 1440,
+    "focused": "<body class=\"portfolio\" data-ground=\"dark\">\n  <div class=\"environment\" aria-hidden=\"true\">\n    <canvas id=\"world\" width=\"1440\" height=\"900\"></canvas>\n    <canvas id=\"world-light\" width=\"1440\" height=\"900\"></canvas>\n  </div>\n  <a class=\"skip\" href=\"#home\">Skip to content</a>\n  <header class=\"site-hea",
+    "chapters": [
+      {
+        "id": "home",
+        "top": 0,
+        "bottom": 900,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 168.109375,
+        "contentBottom": 805.453125,
+        "footerTop": 837.890625,
+        "footerBottom": 900,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "about",
+        "top": 900,
+        "bottom": 2036.578125,
+        "height": 1136.578125,
+        "scrollHeight": 1137,
+        "clientHeight": 1137,
+        "scrollTop": 0,
+        "contentTop": 1027.59375,
+        "contentBottom": 1921.78125,
+        "footerTop": 1975.78125,
+        "footerBottom": 2036.578125,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "experience",
+        "top": 2036.578125,
+        "bottom": 2960,
+        "height": 923.421875,
+        "scrollHeight": 923,
+        "clientHeight": 923,
+        "scrollTop": 0,
+        "contentTop": 2164.171875,
+        "contentBottom": 2845.203125,
+        "footerTop": 2899.203125,
+        "footerBottom": 2960,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "projects",
+        "top": 2960,
+        "bottom": 4400.515625,
+        "height": 1440.515625,
+        "scrollHeight": 1441,
+        "clientHeight": 1441,
+        "scrollTop": 0,
+        "contentTop": 3070.5,
+        "contentBottom": 4285.71875,
+        "footerTop": 4339.71875,
+        "footerBottom": 4400.515625,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "resources",
+        "top": 4400.515625,
+        "bottom": 5300.515625,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 4528.109375,
+        "contentBottom": 5185.71875,
+        "footerTop": 5239.71875,
+        "footerBottom": 5300.515625,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "contact",
+        "top": 5300.515625,
+        "bottom": 6200.515625,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 5428.109375,
+        "contentBottom": 6085.71875,
+        "footerTop": 6139.71875,
+        "footerBottom": 6200.515625,
+        "inert": false,
+        "visible": false
+      }
+    ],
+    "type": [
+      {
+        "text": "Using business & technology for social & environmental impact.",
+        "font": "\"Plus Jakarta Sans\", Inter, sans-serif",
+        "size": "72.72px",
+        "weight": "790",
+        "lineHeight": "73.8108px",
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "text": "I work across finance, business strategy and technology—evaluating opp",
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16.56px",
+        "weight": "400",
+        "lineHeight": "26.8272px",
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  "wheel": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "classes": "world-ready",
+    "documentWidth": 1440,
+    "focused": "<body class=\"portfolio\" data-ground=\"light\">\n  <div class=\"environment\" aria-hidden=\"true\">\n    <canvas id=\"world\" width=\"1440\" height=\"900\"></canvas>\n    <canvas id=\"world-light\" width=\"1440\" height=\"900\"></canvas>\n  </div>\n  <a class=\"skip\" href=\"#home\">Skip to content</a>\n  <header class=\"site-he",
+    "chapters": [
+      {
+        "id": "home",
+        "top": -612,
+        "bottom": 288,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": -443.890625,
+        "contentBottom": 193.453125,
+        "footerTop": 225.890625,
+        "footerBottom": 288,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "about",
+        "top": 288,
+        "bottom": 1424.578125,
+        "height": 1136.578125,
+        "scrollHeight": 1137,
+        "clientHeight": 1137,
+        "scrollTop": 0,
+        "contentTop": 415.59375,
+        "contentBottom": 1309.78125,
+        "footerTop": 1363.78125,
+        "footerBottom": 1424.578125,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "experience",
+        "top": 1424.578125,
+        "bottom": 2348,
+        "height": 923.421875,
+        "scrollHeight": 923,
+        "clientHeight": 923,
+        "scrollTop": 0,
+        "contentTop": 1552.171875,
+        "contentBottom": 2233.203125,
+        "footerTop": 2287.203125,
+        "footerBottom": 2348,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "projects",
+        "top": 2348,
+        "bottom": 3788.515625,
+        "height": 1440.515625,
+        "scrollHeight": 1441,
+        "clientHeight": 1441,
+        "scrollTop": 0,
+        "contentTop": 2458.5,
+        "contentBottom": 3673.71875,
+        "footerTop": 3727.71875,
+        "footerBottom": 3788.515625,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "resources",
+        "top": 3788.515625,
+        "bottom": 4688.515625,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 3916.109375,
+        "contentBottom": 4573.71875,
+        "footerTop": 4627.71875,
+        "footerBottom": 4688.515625,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "contact",
+        "top": 4688.515625,
+        "bottom": 5588.515625,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 4816.109375,
+        "contentBottom": 5473.71875,
+        "footerTop": 5527.71875,
+        "footerBottom": 5588.515625,
+        "inert": false,
+        "visible": false
+      }
+    ],
+    "type": [
+      {
+        "text": "I like figuring out how things fit together.",
+        "font": "\"Plus Jakarta Sans\", Inter, sans-serif",
+        "size": "60.48px",
+        "weight": "775",
+        "lineHeight": "62.8992px",
+        "color": "rgb(15, 23, 40)"
+      },
+      {
+        "text": "My journey into finance began with curiosity. While exploring entrepre",
+        "font": "Inter, system-ui, sans-serif",
+        "size": "17.2px",
+        "weight": "400",
+        "lineHeight": "28.724px",
+        "color": "color(srgb 0.135373 0.181176 0.220235)"
+      },
+      {
+        "text": "My perspective changed while developing La Camelia, a university ventu",
+        "font": "Inter, system-ui, sans-serif",
+        "size": "17.2px",
+        "weight": "400",
+        "lineHeight": "28.724px",
+        "color": "color(srgb 0.135373 0.181176 0.220235)"
+      },
+      {
+        "text": "Today, I approach problems as interconnected systems. I enjoy breaking",
+        "font": "Inter, system-ui, sans-serif",
+        "size": "17.2px",
+        "weight": "400",
+        "lineHeight": "28.724px",
+        "color": "color(srgb 0.135373 0.181176 0.220235)"
+      },
+      {
+        "text": "I'm particularly interested in where finance and technology can create",
+        "font": "Inter, system-ui, sans-serif",
+        "size": "17.2px",
+        "weight": "400",
+        "lineHeight": "28.724px",
+        "color": "color(srgb 0.135373 0.181176 0.220235)"
+      }
+    ]
+  },
+  "focusAfterNavigationAndTab": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "classes": "world-ready",
+    "documentWidth": 1440,
+    "focused": "<a class=\"action primary\" href=\"#projects\">Explore my work <svg viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M3.5 10h13m-5-5 5 5-5 5\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></a>",
+    "chapters": [
+      {
+        "id": "home",
+        "top": 0,
+        "bottom": 900,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 168.109375,
+        "contentBottom": 805.453125,
+        "footerTop": 837.890625,
+        "footerBottom": 900,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "about",
+        "top": 900,
+        "bottom": 2036.578125,
+        "height": 1136.578125,
+        "scrollHeight": 1137,
+        "clientHeight": 1137,
+        "scrollTop": 0,
+        "contentTop": 1027.59375,
+        "contentBottom": 1921.78125,
+        "footerTop": 1975.78125,
+        "footerBottom": 2036.578125,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "experience",
+        "top": 2036.578125,
+        "bottom": 2960,
+        "height": 923.421875,
+        "scrollHeight": 923,
+        "clientHeight": 923,
+        "scrollTop": 0,
+        "contentTop": 2164.171875,
+        "contentBottom": 2845.203125,
+        "footerTop": 2899.203125,
+        "footerBottom": 2960,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "projects",
+        "top": 2960,
+        "bottom": 4400.515625,
+        "height": 1440.515625,
+        "scrollHeight": 1441,
+        "clientHeight": 1441,
+        "scrollTop": 0,
+        "contentTop": 3070.5,
+        "contentBottom": 4285.71875,
+        "footerTop": 4339.71875,
+        "footerBottom": 4400.515625,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "resources",
+        "top": 4400.515625,
+        "bottom": 5300.515625,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 4528.109375,
+        "contentBottom": 5185.71875,
+        "footerTop": 5239.71875,
+        "footerBottom": 5300.515625,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "contact",
+        "top": 5300.515625,
+        "bottom": 6200.515625,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 5428.109375,
+        "contentBottom": 6085.71875,
+        "footerTop": 6139.71875,
+        "footerBottom": 6200.515625,
+        "inert": false,
+        "visible": false
+      }
+    ],
+    "type": [
+      {
+        "text": "Using business & technology for social & environmental impact.",
+        "font": "\"Plus Jakarta Sans\", Inter, sans-serif",
+        "size": "72.72px",
+        "weight": "790",
+        "lineHeight": "73.8108px",
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "text": "I work across finance, business strategy and technology—evaluating opp",
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16.56px",
+        "weight": "400",
+        "lineHeight": "26.8272px",
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  "skipThenTab": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "classes": "world-ready",
+    "documentWidth": 1440,
+    "focused": "<a class=\"action primary\" href=\"#projects\">Explore my work <svg viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M3.5 10h13m-5-5 5 5-5 5\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></a>",
+    "chapters": [
+      {
+        "id": "home",
+        "top": 0,
+        "bottom": 900,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 168.109375,
+        "contentBottom": 805.453125,
+        "footerTop": 837.890625,
+        "footerBottom": 900,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "about",
+        "top": 900,
+        "bottom": 2036.578125,
+        "height": 1136.578125,
+        "scrollHeight": 1137,
+        "clientHeight": 1137,
+        "scrollTop": 0,
+        "contentTop": 1027.59375,
+        "contentBottom": 1921.78125,
+        "footerTop": 1975.78125,
+        "footerBottom": 2036.578125,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "experience",
+        "top": 2036.578125,
+        "bottom": 2960,
+        "height": 923.421875,
+        "scrollHeight": 923,
+        "clientHeight": 923,
+        "scrollTop": 0,
+        "contentTop": 2164.171875,
+        "contentBottom": 2845.203125,
+        "footerTop": 2899.203125,
+        "footerBottom": 2960,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "projects",
+        "top": 2960,
+        "bottom": 4400.515625,
+        "height": 1440.515625,
+        "scrollHeight": 1441,
+        "clientHeight": 1441,
+        "scrollTop": 0,
+        "contentTop": 3070.5,
+        "contentBottom": 4285.71875,
+        "footerTop": 4339.71875,
+        "footerBottom": 4400.515625,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "resources",
+        "top": 4400.515625,
+        "bottom": 5300.515625,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 4528.109375,
+        "contentBottom": 5185.71875,
+        "footerTop": 5239.71875,
+        "footerBottom": 5300.515625,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "contact",
+        "top": 5300.515625,
+        "bottom": 6200.515625,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 5428.109375,
+        "contentBottom": 6085.71875,
+        "footerTop": 6139.71875,
+        "footerBottom": 6200.515625,
+        "inert": false,
+        "visible": false
+      }
+    ],
+    "type": [
+      {
+        "text": "Using business & technology for social & environmental impact.",
+        "font": "\"Plus Jakarta Sans\", Inter, sans-serif",
+        "size": "72.72px",
+        "weight": "790",
+        "lineHeight": "73.8108px",
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "text": "I work across finance, business strategy and technology—evaluating opp",
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16.56px",
+        "weight": "400",
+        "lineHeight": "26.8272px",
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  },
+  "pageDown": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "classes": "world-ready",
+    "documentWidth": 1440,
+    "focused": "<body class=\"portfolio\" data-ground=\"light\">\n  <div class=\"environment\" aria-hidden=\"true\">\n    <canvas id=\"world\" width=\"1440\" height=\"900\"></canvas>\n    <canvas id=\"world-light\" width=\"1440\" height=\"900\"></canvas>\n  </div>\n  <a class=\"skip\" href=\"#home\">Skip to content</a>\n  <header class=\"site-he",
+    "chapters": [
+      {
+        "id": "home",
+        "top": -722,
+        "bottom": 178,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": -553.890625,
+        "contentBottom": 83.453125,
+        "footerTop": 115.890625,
+        "footerBottom": 178,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "about",
+        "top": 178,
+        "bottom": 1314.578125,
+        "height": 1136.578125,
+        "scrollHeight": 1137,
+        "clientHeight": 1137,
+        "scrollTop": 0,
+        "contentTop": 305.59375,
+        "contentBottom": 1199.78125,
+        "footerTop": 1253.78125,
+        "footerBottom": 1314.578125,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "experience",
+        "top": 1314.578125,
+        "bottom": 2238,
+        "height": 923.421875,
+        "scrollHeight": 923,
+        "clientHeight": 923,
+        "scrollTop": 0,
+        "contentTop": 1442.171875,
+        "contentBottom": 2123.203125,
+        "footerTop": 2177.203125,
+        "footerBottom": 2238,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "projects",
+        "top": 2238,
+        "bottom": 3678.515625,
+        "height": 1440.515625,
+        "scrollHeight": 1441,
+        "clientHeight": 1441,
+        "scrollTop": 0,
+        "contentTop": 2348.5,
+        "contentBottom": 3563.71875,
+        "footerTop": 3617.71875,
+        "footerBottom": 3678.515625,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "resources",
+        "top": 3678.515625,
+        "bottom": 4578.515625,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 3806.109375,
+        "contentBottom": 4463.71875,
+        "footerTop": 4517.71875,
+        "footerBottom": 4578.515625,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "contact",
+        "top": 4578.515625,
+        "bottom": 5478.515625,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 4706.109375,
+        "contentBottom": 5363.71875,
+        "footerTop": 5417.71875,
+        "footerBottom": 5478.515625,
+        "inert": false,
+        "visible": false
+      }
+    ],
+    "type": [
+      {
+        "text": "I like figuring out how things fit together.",
+        "font": "\"Plus Jakarta Sans\", Inter, sans-serif",
+        "size": "60.48px",
+        "weight": "775",
+        "lineHeight": "62.8992px",
+        "color": "rgb(15, 23, 40)"
+      },
+      {
+        "text": "My journey into finance began with curiosity. While exploring entrepre",
+        "font": "Inter, system-ui, sans-serif",
+        "size": "17.2px",
+        "weight": "400",
+        "lineHeight": "28.724px",
+        "color": "color(srgb 0.135373 0.181176 0.220235)"
+      },
+      {
+        "text": "My perspective changed while developing La Camelia, a university ventu",
+        "font": "Inter, system-ui, sans-serif",
+        "size": "17.2px",
+        "weight": "400",
+        "lineHeight": "28.724px",
+        "color": "color(srgb 0.135373 0.181176 0.220235)"
+      },
+      {
+        "text": "Today, I approach problems as interconnected systems. I enjoy breaking",
+        "font": "Inter, system-ui, sans-serif",
+        "size": "17.2px",
+        "weight": "400",
+        "lineHeight": "28.724px",
+        "color": "color(srgb 0.135373 0.181176 0.220235)"
+      },
+      {
+        "text": "I'm particularly interested in where finance and technology can create",
+        "font": "Inter, system-ui, sans-serif",
+        "size": "17.2px",
+        "weight": "400",
+        "lineHeight": "28.724px",
+        "color": "color(srgb 0.135373 0.181176 0.220235)"
+      }
+    ]
+  },
+  "history": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "classes": "world-ready",
+    "documentWidth": 1440,
+    "focused": "<h2 id=\"projects-heading\" tabindex=\"-1\">Ideas into action.<br>Evidence into impact.</h2>",
+    "chapters": [
+      {
+        "id": "home",
+        "top": -2960,
+        "bottom": -2060,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": -2791.890625,
+        "contentBottom": -2154.546875,
+        "footerTop": -2122.109375,
+        "footerBottom": -2060,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "about",
+        "top": -2060,
+        "bottom": -923.421875,
+        "height": 1136.578125,
+        "scrollHeight": 1137,
+        "clientHeight": 1137,
+        "scrollTop": 0,
+        "contentTop": -1932.40625,
+        "contentBottom": -1038.21875,
+        "footerTop": -984.21875,
+        "footerBottom": -923.421875,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "experience",
+        "top": -923.421875,
+        "bottom": 0,
+        "height": 923.421875,
+        "scrollHeight": 923,
+        "clientHeight": 923,
+        "scrollTop": 0,
+        "contentTop": -795.828125,
+        "contentBottom": -114.796875,
+        "footerTop": -60.796875,
+        "footerBottom": 0,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "projects",
+        "top": 0,
+        "bottom": 1440.515625,
+        "height": 1440.515625,
+        "scrollHeight": 1441,
+        "clientHeight": 1441,
+        "scrollTop": 0,
+        "contentTop": 110.5,
+        "contentBottom": 1325.71875,
+        "footerTop": 1379.71875,
+        "footerBottom": 1440.515625,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "resources",
+        "top": 1440.515625,
+        "bottom": 2340.515625,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 1568.109375,
+        "contentBottom": 2225.71875,
+        "footerTop": 2279.71875,
+        "footerBottom": 2340.515625,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "contact",
+        "top": 2340.515625,
+        "bottom": 3240.515625,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 2468.109375,
+        "contentBottom": 3125.71875,
+        "footerTop": 3179.71875,
+        "footerBottom": 3240.515625,
+        "inert": false,
+        "visible": false
+      }
+    ],
+    "type": [
+      {
+        "text": "Ideas into action.Evidence into impact.",
+        "font": "\"Plus Jakarta Sans\", Inter, sans-serif",
+        "size": "60.48px",
+        "weight": "775",
+        "lineHeight": "62.8992px",
+        "color": "rgb(247, 244, 239)"
+      }
+    ]
+  },
+  "reduced": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "classes": "world-ready",
+    "documentWidth": 1440,
+    "focused": "<h2 id=\"projects-heading\" tabindex=\"-1\">Ideas into action.<br>Evidence into impact.</h2>",
+    "chapters": [
+      {
+        "id": "home",
+        "top": -2960,
+        "bottom": -2060,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": -2791.890625,
+        "contentBottom": -2154.546875,
+        "footerTop": -2122.109375,
+        "footerBottom": -2060,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "about",
+        "top": -2060,
+        "bottom": -923.421875,
+        "height": 1136.578125,
+        "scrollHeight": 1137,
+        "clientHeight": 1137,
+        "scrollTop": 0,
+        "contentTop": -1932.40625,
+        "contentBottom": -1038.21875,
+        "footerTop": -984.21875,
+        "footerBottom": -923.421875,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "experience",
+        "top": -923.421875,
+        "bottom": 0,
+        "height": 923.421875,
+        "scrollHeight": 923,
+        "clientHeight": 923,
+        "scrollTop": 0,
+        "contentTop": -795.828125,
+        "contentBottom": -114.796875,
+        "footerTop": -60.796875,
+        "footerBottom": 0,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "projects",
+        "top": 0,
+        "bottom": 1440.515625,
+        "height": 1440.515625,
+        "scrollHeight": 1441,
+        "clientHeight": 1441,
+        "scrollTop": 0,
+        "contentTop": 110.5,
+        "contentBottom": 1325.71875,
+        "footerTop": 1379.71875,
+        "footerBottom": 1440.515625,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "resources",
+        "top": 1440.515625,
+        "bottom": 2340.515625,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 1568.109375,
+        "contentBottom": 2225.71875,
+        "footerTop": 2279.71875,
+        "footerBottom": 2340.515625,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "contact",
+        "top": 2340.515625,
+        "bottom": 3240.515625,
+        "height": 900,
+        "scrollHeight": 900,
+        "clientHeight": 900,
+        "scrollTop": 0,
+        "contentTop": 2468.109375,
+        "contentBottom": 3125.71875,
+        "footerTop": 3179.71875,
+        "footerBottom": 3240.515625,
+        "inert": false,
+        "visible": false
+      }
+    ],
+    "type": [
+      {
+        "text": "Ideas into action.Evidence into impact.",
+        "font": "\"Plus Jakarta Sans\", Inter, sans-serif",
+        "size": "60.48px",
+        "weight": "775",
+        "lineHeight": "62.8992px",
+        "color": "rgb(247, 244, 239)"
+      }
+    ]
+  },
+  "reducedAfter100ms": {
+    "before": 0,
+    "scrollY": 2960,
+    "target": 2960
+  },
+  "sizes": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "classes": "world-ready",
+      "documentWidth": 1280,
+      "focused": "<h2 id=\"about-heading\" tabindex=\"-1\">I like figuring out how things fit together.</h2>",
+      "chapters": [
+        {
+          "id": "home",
+          "top": -751,
+          "bottom": -0.0625,
+          "height": 750.9375,
+          "scrollHeight": 751,
+          "clientHeight": 751,
+          "scrollTop": 0,
+          "contentTop": -627.734375,
+          "contentBottom": -62.171875,
+          "footerTop": -62.171875,
+          "footerBottom": -0.0625,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "about",
+          "top": -0.0625,
+          "bottom": 1018.078125,
+          "height": 1018.140625,
+          "scrollHeight": 1018,
+          "clientHeight": 1018,
+          "scrollTop": 0,
+          "contentTop": 116.734375,
+          "contentBottom": 914.09375,
+          "footerTop": 957.28125,
+          "footerBottom": 1018.078125,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "experience",
+          "top": 1018.078125,
+          "bottom": 1898.671875,
+          "height": 880.59375,
+          "scrollHeight": 881,
+          "clientHeight": 881,
+          "scrollTop": 0,
+          "contentTop": 1134.875,
+          "contentBottom": 1794.6875,
+          "footerTop": 1837.875,
+          "footerBottom": 1898.671875,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "projects",
+          "top": 1898.671875,
+          "bottom": 3231.671875,
+          "height": 1333,
+          "scrollHeight": 1333,
+          "clientHeight": 1333,
+          "scrollTop": 0,
+          "contentTop": 2001.78125,
+          "contentBottom": 3127.6875,
+          "footerTop": 3170.875,
+          "footerBottom": 3231.671875,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "resources",
+          "top": 3231.671875,
+          "bottom": 3951.671875,
+          "height": 720,
+          "scrollHeight": 720,
+          "clientHeight": 720,
+          "scrollTop": 0,
+          "contentTop": 3348.46875,
+          "contentBottom": 3847.6875,
+          "footerTop": 3890.875,
+          "footerBottom": 3951.671875,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "contact",
+          "top": 3951.671875,
+          "bottom": 4671.671875,
+          "height": 720,
+          "scrollHeight": 720,
+          "clientHeight": 720,
+          "scrollTop": 0,
+          "contentTop": 4068.46875,
+          "contentBottom": 4567.6875,
+          "footerTop": 4610.875,
+          "footerBottom": 4671.671875,
+          "inert": false,
+          "visible": false
+        }
+      ],
+      "type": [
+        {
+          "text": "I like figuring out how things fit together.",
+          "font": "\"Plus Jakarta Sans\", Inter, sans-serif",
+          "size": "53.76px",
+          "weight": "775",
+          "lineHeight": "55.9104px",
+          "color": "rgb(15, 23, 40)"
+        },
+        {
+          "text": "My journey into finance began with curiosity. While exploring entrepre",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        },
+        {
+          "text": "My perspective changed while developing La Camelia, a university ventu",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        },
+        {
+          "text": "Today, I approach problems as interconnected systems. I enjoy breaking",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        },
+        {
+          "text": "I'm particularly interested in where finance and technology can create",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "classes": "world-ready",
+      "documentWidth": 1024,
+      "focused": "<h2 id=\"about-heading\" tabindex=\"-1\">I like figuring out how things fit together.</h2>",
+      "chapters": [
+        {
+          "id": "home",
+          "top": -768,
+          "bottom": 0,
+          "height": 768,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollTop": 0,
+          "contentTop": -613.78125,
+          "contentBottom": -84.015625,
+          "footerTop": -62.109375,
+          "footerBottom": 0,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "about",
+          "top": 0,
+          "bottom": 1057.125,
+          "height": 1057.125,
+          "scrollHeight": 1057,
+          "clientHeight": 1057,
+          "scrollTop": 0,
+          "contentTop": 119.671875,
+          "contentBottom": 950.25,
+          "footerTop": 996.328125,
+          "footerBottom": 1057.125,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "experience",
+          "top": 1057.125,
+          "bottom": 2038.484375,
+          "height": 981.359375,
+          "scrollHeight": 981,
+          "clientHeight": 981,
+          "scrollTop": 0,
+          "contentTop": 1176.796875,
+          "contentBottom": 1931.609375,
+          "footerTop": 1977.6875,
+          "footerBottom": 2038.484375,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "projects",
+          "top": 2038.484375,
+          "bottom": 3352.515625,
+          "height": 1314.03125,
+          "scrollHeight": 1314,
+          "clientHeight": 1314,
+          "scrollTop": 0,
+          "contentTop": 2143.5625,
+          "contentBottom": 3245.640625,
+          "footerTop": 3291.71875,
+          "footerBottom": 3352.515625,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "resources",
+          "top": 3352.515625,
+          "bottom": 4120.515625,
+          "height": 768,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollTop": 0,
+          "contentTop": 3472.1875,
+          "contentBottom": 4013.640625,
+          "footerTop": 4059.71875,
+          "footerBottom": 4120.515625,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "contact",
+          "top": 4120.515625,
+          "bottom": 4888.515625,
+          "height": 768,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollTop": 0,
+          "contentTop": 4240.1875,
+          "contentBottom": 4781.640625,
+          "footerTop": 4827.71875,
+          "footerBottom": 4888.515625,
+          "inert": false,
+          "visible": false
+        }
+      ],
+      "type": [
+        {
+          "text": "I like figuring out how things fit together.",
+          "font": "\"Plus Jakarta Sans\", Inter, sans-serif",
+          "size": "43.008px",
+          "weight": "775",
+          "lineHeight": "44.7283px",
+          "color": "rgb(15, 23, 40)"
+        },
+        {
+          "text": "My journey into finance began with curiosity. While exploring entrepre",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        },
+        {
+          "text": "My perspective changed while developing La Camelia, a university ventu",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        },
+        {
+          "text": "Today, I approach problems as interconnected systems. I enjoy breaking",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        },
+        {
+          "text": "I'm particularly interested in where finance and technology can create",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 821,
+        "height": 900
+      },
+      "classes": "world-ready",
+      "documentWidth": 821,
+      "focused": "<h2 id=\"about-heading\" tabindex=\"-1\">I like figuring out how things fit together.</h2>",
+      "chapters": [
+        {
+          "id": "home",
+          "top": -900,
+          "bottom": 0,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollTop": 0,
+          "contentTop": -739.90625,
+          "contentBottom": -216.5,
+          "footerTop": -62.109375,
+          "footerBottom": 0,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "about",
+          "top": 0,
+          "bottom": 1306.90625,
+          "height": 1306.90625,
+          "scrollHeight": 1307,
+          "clientHeight": 1307,
+          "scrollTop": 0,
+          "contentTop": 119.59375,
+          "contentBottom": 1192.109375,
+          "footerTop": 1246.109375,
+          "footerBottom": 1306.90625,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "experience",
+          "top": 1306.90625,
+          "bottom": 2300.6875,
+          "height": 993.78125,
+          "scrollHeight": 994,
+          "clientHeight": 994,
+          "scrollTop": 0,
+          "contentTop": 1426.5,
+          "contentBottom": 2185.890625,
+          "footerTop": 2239.890625,
+          "footerBottom": 2300.6875,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "projects",
+          "top": 2300.6875,
+          "bottom": 3641.640625,
+          "height": 1340.953125,
+          "scrollHeight": 1341,
+          "clientHeight": 1341,
+          "scrollTop": 0,
+          "contentTop": 2403.1875,
+          "contentBottom": 3526.84375,
+          "footerTop": 3580.84375,
+          "footerBottom": 3641.640625,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "resources",
+          "top": 3641.640625,
+          "bottom": 4429.203125,
+          "height": 787.5625,
+          "scrollHeight": 788,
+          "clientHeight": 788,
+          "scrollTop": 0,
+          "contentTop": 3761.234375,
+          "contentBottom": 4314.40625,
+          "footerTop": 4368.40625,
+          "footerBottom": 4429.203125,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "contact",
+          "top": 4429.203125,
+          "bottom": 5329.203125,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollTop": 0,
+          "contentTop": 4548.796875,
+          "contentBottom": 5214.40625,
+          "footerTop": 5268.40625,
+          "footerBottom": 5329.203125,
+          "inert": false,
+          "visible": false
+        }
+      ],
+      "type": [
+        {
+          "text": "I like figuring out how things fit together.",
+          "font": "\"Plus Jakarta Sans\", Inter, sans-serif",
+          "size": "47.618px",
+          "weight": "775",
+          "lineHeight": "49.5227px",
+          "color": "rgb(15, 23, 40)"
+        },
+        {
+          "text": "My journey into finance began with curiosity. While exploring entrepre",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        },
+        {
+          "text": "My perspective changed while developing La Camelia, a university ventu",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        },
+        {
+          "text": "Today, I approach problems as interconnected systems. I enjoy breaking",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        },
+        {
+          "text": "I'm particularly interested in where finance and technology can create",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 820,
+        "height": 900
+      },
+      "classes": "world-ready",
+      "documentWidth": 820,
+      "focused": "<h2 id=\"about-heading\" tabindex=\"-1\">I like figuring out how things fit together.</h2>",
+      "chapters": [
+        {
+          "id": "home",
+          "top": -900,
+          "bottom": 0,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollTop": 0,
+          "contentTop": -739.90625,
+          "contentBottom": -216.640625,
+          "footerTop": -62.109375,
+          "footerBottom": 0,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "about",
+          "top": 0,
+          "bottom": 1306.71875,
+          "height": 1306.71875,
+          "scrollHeight": 1307,
+          "clientHeight": 1307,
+          "scrollTop": 0,
+          "contentTop": 119.59375,
+          "contentBottom": 1191.921875,
+          "footerTop": 1245.921875,
+          "footerBottom": 1306.71875,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "experience",
+          "top": 1306.71875,
+          "bottom": 2300.46875,
+          "height": 993.75,
+          "scrollHeight": 994,
+          "clientHeight": 994,
+          "scrollTop": 0,
+          "contentTop": 1426.3125,
+          "contentBottom": 2185.671875,
+          "footerTop": 2239.671875,
+          "footerBottom": 2300.46875,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "projects",
+          "top": 2300.46875,
+          "bottom": 3641.234375,
+          "height": 1340.765625,
+          "scrollHeight": 1341,
+          "clientHeight": 1341,
+          "scrollTop": 0,
+          "contentTop": 2402.96875,
+          "contentBottom": 3526.4375,
+          "footerTop": 3580.4375,
+          "footerBottom": 3641.234375,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "resources",
+          "top": 3641.234375,
+          "bottom": 4428.546875,
+          "height": 787.3125,
+          "scrollHeight": 787,
+          "clientHeight": 787,
+          "scrollTop": 0,
+          "contentTop": 3760.828125,
+          "contentBottom": 4313.75,
+          "footerTop": 4367.75,
+          "footerBottom": 4428.546875,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "contact",
+          "top": 4428.546875,
+          "bottom": 5328.546875,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollTop": 0,
+          "contentTop": 4548.140625,
+          "contentBottom": 5213.75,
+          "footerTop": 5267.75,
+          "footerBottom": 5328.546875,
+          "inert": false,
+          "visible": false
+        }
+      ],
+      "type": [
+        {
+          "text": "I like figuring out how things fit together.",
+          "font": "\"Plus Jakarta Sans\", Inter, sans-serif",
+          "size": "47.56px",
+          "weight": "775",
+          "lineHeight": "49.4624px",
+          "color": "rgb(15, 23, 40)"
+        },
+        {
+          "text": "My journey into finance began with curiosity. While exploring entrepre",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        },
+        {
+          "text": "My perspective changed while developing La Camelia, a university ventu",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        },
+        {
+          "text": "Today, I approach problems as interconnected systems. I enjoy breaking",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        },
+        {
+          "text": "I'm particularly interested in where finance and technology can create",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "classes": "world-ready",
+      "documentWidth": 320,
+      "focused": "<h2 id=\"about-heading\" tabindex=\"-1\">I like figuring out how things fit together.</h2>",
+      "chapters": [
+        {
+          "id": "home",
+          "top": -922,
+          "bottom": -0.046875,
+          "height": 921.953125,
+          "scrollHeight": 922,
+          "clientHeight": 922,
+          "scrollTop": 0,
+          "contentTop": -827.609375,
+          "contentBottom": -97.359375,
+          "footerTop": -97.359375,
+          "footerBottom": -0.046875,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "about",
+          "top": -0.046875,
+          "bottom": 2206.96875,
+          "height": 2207.015625,
+          "scrollHeight": 2207,
+          "clientHeight": 2207,
+          "scrollTop": 0,
+          "contentTop": 101.546875,
+          "contentBottom": 2106.171875,
+          "footerTop": 2146.171875,
+          "footerBottom": 2206.96875,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "experience",
+          "top": 2206.96875,
+          "bottom": 3812.640625,
+          "height": 1605.671875,
+          "scrollHeight": 1606,
+          "clientHeight": 1606,
+          "scrollTop": 0,
+          "contentTop": 2308.5625,
+          "contentBottom": 3711.84375,
+          "footerTop": 3751.84375,
+          "footerBottom": 3812.640625,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "projects",
+          "top": 3812.640625,
+          "bottom": 5995.421875,
+          "height": 2182.78125,
+          "scrollHeight": 2183,
+          "clientHeight": 2183,
+          "scrollTop": 0,
+          "contentTop": 3902.234375,
+          "contentBottom": 5894.625,
+          "footerTop": 5934.625,
+          "footerBottom": 5995.421875,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "resources",
+          "top": 5995.421875,
+          "bottom": 7098,
+          "height": 1102.578125,
+          "scrollHeight": 1103,
+          "clientHeight": 1103,
+          "scrollTop": 0,
+          "contentTop": 6097.015625,
+          "contentBottom": 6997.203125,
+          "footerTop": 7037.203125,
+          "footerBottom": 7098,
+          "inert": false,
+          "visible": false
+        },
+        {
+          "id": "contact",
+          "top": 7098,
+          "bottom": 8215.265625,
+          "height": 1117.265625,
+          "scrollHeight": 1117,
+          "clientHeight": 1117,
+          "scrollTop": 0,
+          "contentTop": 7199.59375,
+          "contentBottom": 8114.46875,
+          "footerTop": 8154.46875,
+          "footerBottom": 8215.265625,
+          "inert": false,
+          "visible": false
+        }
+      ],
+      "type": [
+        {
+          "text": "I like figuring out how things fit together.",
+          "font": "\"Plus Jakarta Sans\", Inter, sans-serif",
+          "size": "37.28px",
+          "weight": "775",
+          "lineHeight": "38.7712px",
+          "color": "rgb(15, 23, 40)"
+        },
+        {
+          "text": "My journey into finance began with curiosity. While exploring entrepre",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        },
+        {
+          "text": "My perspective changed while developing La Camelia, a university ventu",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        },
+        {
+          "text": "Today, I approach problems as interconnected systems. I enjoy breaking",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        },
+        {
+          "text": "I'm particularly interested in where finance and technology can create",
+          "font": "Inter, system-ui, sans-serif",
+          "size": "15.52px",
+          "weight": "400",
+          "lineHeight": "25.9184px",
+          "color": "color(srgb 0.135373 0.181176 0.220235)"
+        }
+      ]
+    }
+  ],
+  "zoomEquivalent200": {
+    "viewport": {
+      "width": 720,
+      "height": 450
+    },
+    "classes": "world-ready",
+    "documentWidth": 720,
+    "focused": "<h2 id=\"contact-heading\" tabindex=\"-1\">Good work begins<br>with a <span class=\"accent\">conversation.</span></h2>",
+    "chapters": [
+      {
+        "id": "home",
+        "top": -5079,
+        "bottom": -4434.796875,
+        "height": 644.203125,
+        "scrollHeight": 644,
+        "clientHeight": 644,
+        "scrollTop": 0,
+        "contentTop": -4953.40625,
+        "contentBottom": -4496.90625,
+        "footerTop": -4496.90625,
+        "footerBottom": -4434.796875,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "about",
+        "top": -4434.796875,
+        "bottom": -3066.203125,
+        "height": 1368.59375,
+        "scrollHeight": 1369,
+        "clientHeight": 1369,
+        "scrollTop": 0,
+        "contentTop": -4334,
+        "contentBottom": -3165.390625,
+        "footerTop": -3127,
+        "footerBottom": -3066.203125,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "experience",
+        "top": -3066.203125,
+        "bottom": -2018.09375,
+        "height": 1048.109375,
+        "scrollHeight": 1048,
+        "clientHeight": 1048,
+        "scrollTop": 0,
+        "contentTop": -2965.40625,
+        "contentBottom": -2117.28125,
+        "footerTop": -2078.890625,
+        "footerBottom": -2018.09375,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "projects",
+        "top": -2018.09375,
+        "bottom": -717.78125,
+        "height": 1300.3125,
+        "scrollHeight": 1300,
+        "clientHeight": 1300,
+        "scrollTop": 0,
+        "contentTop": -1930.09375,
+        "contentBottom": -816.96875,
+        "footerTop": -778.578125,
+        "footerBottom": -717.78125,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "resources",
+        "top": -717.78125,
+        "bottom": -0.203125,
+        "height": 717.578125,
+        "scrollHeight": 718,
+        "clientHeight": 718,
+        "scrollTop": 0,
+        "contentTop": -616.984375,
+        "contentBottom": -99.390625,
+        "footerTop": -61,
+        "footerBottom": -0.203125,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "contact",
+        "top": -0.203125,
+        "bottom": 688.171875,
+        "height": 688.375,
+        "scrollHeight": 688,
+        "clientHeight": 688,
+        "scrollTop": 0,
+        "contentTop": 100.59375,
+        "contentBottom": 588.984375,
+        "footerTop": 627.375,
+        "footerBottom": 688.171875,
+        "inert": false,
+        "visible": false
+      }
+    ],
+    "type": [
+      {
+        "text": "Good work beginswith a conversation.",
+        "font": "\"Plus Jakarta Sans\", Inter, sans-serif",
+        "size": "41.76px",
+        "weight": "775",
+        "lineHeight": "43.4304px",
+        "color": "rgb(247, 244, 239)"
+      }
+    ]
+  },
+  "touchSwipe": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "classes": "world-ready",
+    "documentWidth": 390,
+    "focused": "<body class=\"portfolio\" data-ground=\"dark\">\n  <div class=\"environment\" aria-hidden=\"true\">\n    <canvas id=\"world\" width=\"390\" height=\"844\"></canvas>\n    <canvas id=\"world-light\" width=\"390\" height=\"844\"></canvas>\n  </div>\n  <a class=\"skip\" href=\"#home\">Skip to content</a>\n  <header class=\"site-heade",
+    "chapters": [
+      {
+        "id": "home",
+        "top": 0,
+        "bottom": 844,
+        "height": 844,
+        "scrollHeight": 844,
+        "clientHeight": 844,
+        "scrollTop": 0,
+        "contentTop": 105.25,
+        "contentBottom": 683.4375,
+        "footerTop": 764.453125,
+        "footerBottom": 844,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "about",
+        "top": 844,
+        "bottom": 2846.296875,
+        "height": 2002.296875,
+        "scrollHeight": 2002,
+        "clientHeight": 2002,
+        "scrollTop": 0,
+        "contentTop": 945.59375,
+        "contentBottom": 2745.5,
+        "footerTop": 2785.5,
+        "footerBottom": 2846.296875,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "experience",
+        "top": 2846.296875,
+        "bottom": 4260.078125,
+        "height": 1413.78125,
+        "scrollHeight": 1414,
+        "clientHeight": 1414,
+        "scrollTop": 0,
+        "contentTop": 2947.890625,
+        "contentBottom": 4159.28125,
+        "footerTop": 4199.28125,
+        "footerBottom": 4260.078125,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "projects",
+        "top": 4260.078125,
+        "bottom": 6340.046875,
+        "height": 2079.96875,
+        "scrollHeight": 2080,
+        "clientHeight": 2080,
+        "scrollTop": 0,
+        "contentTop": 4349.671875,
+        "contentBottom": 6239.25,
+        "footerTop": 6279.25,
+        "footerBottom": 6340.046875,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "resources",
+        "top": 6340.046875,
+        "bottom": 7397.921875,
+        "height": 1057.875,
+        "scrollHeight": 1058,
+        "clientHeight": 1058,
+        "scrollTop": 0,
+        "contentTop": 6441.640625,
+        "contentBottom": 7297.125,
+        "footerTop": 7337.125,
+        "footerBottom": 7397.921875,
+        "inert": false,
+        "visible": false
+      },
+      {
+        "id": "contact",
+        "top": 7397.921875,
+        "bottom": 8514.765625,
+        "height": 1116.84375,
+        "scrollHeight": 1117,
+        "clientHeight": 1117,
+        "scrollTop": 0,
+        "contentTop": 7499.515625,
+        "contentBottom": 8413.96875,
+        "footerTop": 8453.96875,
+        "footerBottom": 8514.765625,
+        "inert": false,
+        "visible": false
+      }
+    ],
+    "type": [
+      {
+        "text": "Using business & technology for social & environmental impact.",
+        "font": "\"Plus Jakarta Sans\", Inter, sans-serif",
+        "size": "32.76px",
+        "weight": "790",
+        "lineHeight": "33.2514px",
+        "color": "rgb(247, 244, 239)"
+      },
+      {
+        "text": "I work across finance, business strategy and technology—evaluating opp",
+        "font": "Inter, system-ui, sans-serif",
+        "size": "15.2px",
+        "weight": "400",
+        "lineHeight": "23.712px",
+        "color": "rgb(221, 230, 222)"
+      }
+    ]
+  }
+}

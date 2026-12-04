@@ -1,0 +1,87 @@
+# Luminous Intelligence spatial composition
+
+[Review report](REPORT.md) · [Desktop before and after](desktop-comparison.jpg) · [Mobile before and after](mobile-comparison.jpg) · [Projects gallery](projects-gallery.jpg) · [Navigation and materials](color-examples.jpg)
+
+| Chapter | Desktop | Complete desktop | Tablet | Mobile | Environment |
+|---|---|---|---|---|---|
+| Home | [PNG](current-desktop-home.png) | [PNG](complete-desktop-home.png) | [PNG](current-tablet-home.png) | [PNG](current-mobile-home.png) | [PNG](environment-home.png) |
+| About | [PNG](current-desktop-about.png) | [PNG](complete-desktop-about.png) | [PNG](current-tablet-about.png) | [PNG](current-mobile-about.png) | [PNG](environment-about.png) |
+| Experience | [PNG](current-desktop-experience.png) | [PNG](complete-desktop-experience.png) | [PNG](current-tablet-experience.png) | [PNG](current-mobile-experience.png) | [PNG](environment-experience.png) |
+| Projects | [PNG](current-desktop-projects.png) | [PNG](complete-desktop-projects.png) | [PNG](current-tablet-projects.png) | [PNG](current-mobile-projects.png) | [PNG](environment-projects.png) |
+| Resources | [PNG](current-desktop-resources.png) | [PNG](complete-desktop-resources.png) | [PNG](current-tablet-resources.png) | [PNG](current-mobile-resources.png) | [PNG](environment-resources.png) |
+| Contact | [PNG](current-desktop-contact.png) | [PNG](complete-desktop-contact.png) | [PNG](current-tablet-contact.png) | [PNG](current-mobile-contact.png) | [PNG](environment-contact.png) |
+
+[Six environmental states](environment-states.jpg) · [City at 2400 × 1500](detail-contact.png) · [City close-up](city-close-up.png)
+
+[Forward and backward cascade](cascade.mp4) · [Ambient scene](ambient.mp4) · [Foreground contrast](foreground-contrast.json) · [Frame times](performance.json) · [Worker prototype](worker-comparison.json)
+
+## All evidence files
+
+- [REPORT.md](REPORT.md)
+- [ambient.mp4](ambient.mp4)
+- [breakpoint-footer-matrix.json](breakpoint-footer-matrix.json)
+- [cascade.mp4](cascade.mp4)
+- [city-close-up.png](city-close-up.png)
+- [color-examples.jpg](color-examples.jpg)
+- [complete-desktop-about.png](complete-desktop-about.png)
+- [complete-desktop-contact.png](complete-desktop-contact.png)
+- [complete-desktop-experience.png](complete-desktop-experience.png)
+- [complete-desktop-home.png](complete-desktop-home.png)
+- [complete-desktop-projects.png](complete-desktop-projects.png)
+- [complete-desktop-resources.png](complete-desktop-resources.png)
+- [composition-checks.json](composition-checks.json)
+- [current-desktop-about.png](current-desktop-about.png)
+- [current-desktop-contact.png](current-desktop-contact.png)
+- [current-desktop-experience.png](current-desktop-experience.png)
+- [current-desktop-home.png](current-desktop-home.png)
+- [current-desktop-projects.png](current-desktop-projects.png)
+- [current-desktop-resources.png](current-desktop-resources.png)
+- [current-mobile-about.png](current-mobile-about.png)
+- [current-mobile-contact.png](current-mobile-contact.png)
+- [current-mobile-experience.png](current-mobile-experience.png)
+- [current-mobile-home.png](current-mobile-home.png)
+- [current-mobile-projects.png](current-mobile-projects.png)
+- [current-mobile-resources.png](current-mobile-resources.png)
+- [current-tablet-about.png](current-tablet-about.png)
+- [current-tablet-contact.png](current-tablet-contact.png)
+- [current-tablet-experience.png](current-tablet-experience.png)
+- [current-tablet-home.png](current-tablet-home.png)
+- [current-tablet-projects.png](current-tablet-projects.png)
+- [current-tablet-resources.png](current-tablet-resources.png)
+- [desktop-a01-a04.json](desktop-a01-a04.json)
+- [desktop-chapters.jpg](desktop-chapters.jpg)
+- [desktop-comparison.jpg](desktop-comparison.jpg)
+- [desktop-results.json](desktop-results.json)
+- [detail-contact.png](detail-contact.png)
+- [detail-home.png](detail-home.png)
+- [detail-projects.png](detail-projects.png)
+- [environment-about.png](environment-about.png)
+- [environment-contact.png](environment-contact.png)
+- [environment-experience.png](environment-experience.png)
+- [environment-home.png](environment-home.png)
+- [environment-projects.png](environment-projects.png)
+- [environment-resources.png](environment-resources.png)
+- [environment-states.jpg](environment-states.jpg)
+- [foreground-contrast.json](foreground-contrast.json)
+- [independent-browser-review.md](independent-browser-review.md)
+- [interaction-probes.json](interaction-probes.json)
+- [mobile-a01-a04.json](mobile-a01-a04.json)
+- [mobile-chapters.jpg](mobile-chapters.jpg)
+- [mobile-comparison.jpg](mobile-comparison.jpg)
+- [mobile-results.json](mobile-results.json)
+- [performance.json](performance.json)
+- [projects-desktop-cases.png](projects-desktop-cases.png)
+- [projects-gallery.jpg](projects-gallery.jpg)
+- [projects-mobile-cases.png](projects-mobile-cases.png)
+- [projects-mobile-solar.png](projects-mobile-solar.png)
+- [resume-navigation.png](resume-navigation.png)
+- [spatial-assessment-b-detector-desktop.json](spatial-assessment-b-detector-desktop.json)
+- [spatial-assessment-b-detector-mobile-fixed.json](spatial-assessment-b-detector-mobile-fixed.json)
+- [spatial-assessment-b-detector-mobile.json](spatial-assessment-b-detector-mobile.json)
+- [spatial-assessment-b-detector-source.json](spatial-assessment-b-detector-source.json)
+- [tablet-a01-a04.json](tablet-a01-a04.json)
+- [tablet-chapters.jpg](tablet-chapters.jpg)
+- [tablet-results.json](tablet-results.json)
+- [targeted-diagnostics.json](targeted-diagnostics.json)
+- [worker-benchmark.cjs](worker-benchmark.cjs)
+- [worker-comparison.json](worker-comparison.json)

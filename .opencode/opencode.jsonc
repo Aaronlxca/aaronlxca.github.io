@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Luminous Intelligence — native OpenCode orchestration (Phase 0, approved 2026-12-03).
+  // Governing plan: docs/orchestration/MASTER-DIRECTIVE.md — decision register: docs/orchestration/DECISIONS.md.
+  // Agents are defined in .opencode/agents/*.md; phase commands in .opencode/commands/*.md.
+  "default_agent": "orchestrator",
+  "permissions": [
+    // Read-only repository inspection is always allowed.
+    { "action": "shell", "resource": "git status", "effect": "allow" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git show *", "effect": "allow" },
+    { "action": "shell", "resource": "git branch *", "effect": "allow" },
+    { "action": "shell", "resource": "git config --get *", "effect": "allow" },
+    // Development-branch synchronization requires explicit human approval per batch.
+    { "action": "shell", "resource": "git add *", "effect": "ask" },
+    { "action": "shell", "resource": "git commit *", "effect": "ask" },
+    { "action": "shell", "resource": "git checkout *", "effect": "ask" },
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "gh *", "effect": "ask" },
+    // Potentially chargeable generation services require approval.
+    { "action": "generate_image", "resource": "*", "effect": "ask" },
+    { "action": "generate_video", "resource": "*", "effect": "ask" },
+    // Repository skills (Impeccable, Modern Web Guidance, Vercel guidelines) are natively
+    // discovered under .agents/skills/ and are loadable without prompting.
+    { "action": "skill", "resource": "*", "effect": "allow" },
+    // Ask before accessing files outside the project workspace.
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    // Production protection — the last matching rule wins, so these stay at the end.
+    { "action": "shell", "resource": "git checkout main", "effect": "deny" },
+    { "action": "shell", "resource": "git checkout main *", "effect": "deny" },
+    { "action": "shell", "resource": "git merge *", "effect": "deny" },
+    { "action": "shell", "resource": "git push origin main", "effect": "deny" },
+    { "action": "shell", "resource": "git push origin main *", "effect": "deny" },
+    { "action": "shell", "resource": "git push origin master", "effect": "deny" },
+    { "action": "shell", "resource": "git push origin master *", "effect": "deny" },
+    { "action": "shell", "resource": "git push --all *", "effect": "deny" },
+    { "action": "shell", "resource": "git push --mirror *", "effect": "deny" }
+  ]
+}

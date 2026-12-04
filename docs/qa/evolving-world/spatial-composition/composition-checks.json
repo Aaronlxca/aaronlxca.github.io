@@ -1,0 +1,232 @@
+{
+  "desktop": [
+    {
+      "id": "home",
+      "chapterHeight": 900,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Home",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "about",
+      "chapterHeight": 991,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "About",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "experience",
+      "chapterHeight": 924,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Experience",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "projects",
+      "hasThreeProjectTitlesOnScreen": true,
+      "chapterHeight": 1086,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Projects",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "resources",
+      "chapterHeight": 1021,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Resources",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "contact",
+      "contactOpening": 30,
+      "chapterHeight": 900,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Contact",
+      "primaryFill": "rgb(38, 72, 184)"
+    }
+  ],
+  "laptop": [
+    {
+      "id": "home",
+      "chapterHeight": 720,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Home",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "about",
+      "chapterHeight": 1049,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "About",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "experience",
+      "chapterHeight": 1000,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Experience",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "projects",
+      "hasThreeProjectTitlesOnScreen": false,
+      "chapterHeight": 1128,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Projects",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "resources",
+      "chapterHeight": 952,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Resources",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "contact",
+      "contactOpening": 21,
+      "chapterHeight": 807,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Contact",
+      "primaryFill": "rgb(38, 72, 184)"
+    }
+  ],
+  "tablet": [
+    {
+      "id": "home",
+      "chapterHeight": 1050,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Home",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "about",
+      "chapterHeight": 1258,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "About",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "experience",
+      "chapterHeight": 1232,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Experience",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "projects",
+      "hasThreeProjectTitlesOnScreen": true,
+      "chapterHeight": 1412,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Projects",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "resources",
+      "chapterHeight": 1050,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Resources",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "contact",
+      "contactOpening": 18,
+      "chapterHeight": 1050,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Contact",
+      "primaryFill": "rgb(38, 72, 184)"
+    }
+  ],
+  "mobile": [
+    {
+      "id": "home",
+      "chapterHeight": 1140,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Home",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "about",
+      "chapterHeight": 2158,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "About",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "experience",
+      "chapterHeight": 1856,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Experience",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "projects",
+      "hasThreeProjectTitlesOnScreen": false,
+      "chapterHeight": 2124,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Projects",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "resources",
+      "chapterHeight": 1167,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Resources",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "contact",
+      "contactOpening": 208,
+      "chapterHeight": 1107,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Contact",
+      "primaryFill": "rgb(38, 72, 184)"
+    }
+  ],
+  "narrow": [
+    {
+      "id": "home",
+      "chapterHeight": 1150,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Home",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "about",
+      "chapterHeight": 2534,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "About",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "experience",
+      "chapterHeight": 2040,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Experience",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "projects",
+      "hasThreeProjectTitlesOnScreen": false,
+      "chapterHeight": 2161,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Projects",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "resources",
+      "chapterHeight": 1293,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Resources",
+      "primaryFill": "rgb(38, 72, 184)"
+    },
+    {
+      "id": "contact",
+      "contactOpening": 142,
+      "chapterHeight": 1110,
+      "navigation": "linear-gradient(105deg, rgb(16, 38, 79), color(srgb 0.0622745 0.141961 0.291451))",
+      "activeChapter": "Contact",
+      "primaryFill": "rgb(38, 72, 184)"
+    }
+  ]
+}

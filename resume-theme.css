@@ -98,3 +98,8 @@ h2 { letter-spacing: -.037em; }
   .stat { border: 1px solid var(--line); padding: 9px; }
   h1 { font-size: 27pt; }
 }
+
+/* Keep the résumé in the same navigation system as the portfolio. */
+.top, .top nav { background-color: var(--navigation-blue); }
+.top nav a { color: var(--warm-white); }
+.top button { border-color: rgb(247 244 239 / .64); }
