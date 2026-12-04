@@ -68,7 +68,7 @@ Approval of an earlier phase never implies approval of a later one.
 | Phase | Status | Notes |
 |---|---|---|
 | 0 — Orchestration and environment readiness | **In validation** | Config created; Node 22 + dependencies + Chromium installed; see validation log below |
-| 1 — Design brief | **Draft complete — presented for owner approval (2026-12-03)** | Impeccable shape brief written to docs/design/phase-1-brief/BRIEF.md by design-planner; open decisions 1–6 presented to the owner; approval boundary #2 active — no Phase 2 work begun. |
+| 1 — Design brief | **Draft complete — presented for owner approval (2026-12-03)** | Revised project strategy amendment applied to BRIEF.md; awaiting owner confirmation. Impeccable shape brief written to docs/design/phase-1-brief/BRIEF.md by design-planner; open decisions 1–6 presented to the owner; approval boundary #2 active — no Phase 2 work begun. |
 | 2–11 | Not started | Sequenced by MASTER-DIRECTIVE.md §17 |
 
 ### Phase 0 validation log
@@ -88,5 +88,17 @@ Validated 2026-12-03 by the Phase 0 executing session:
 ## Phase 1 draft log (2026-12-03)
 
 - **Phase 1 design brief:** written by design-planner to `docs/design/phase-1-brief/BRIEF.md` (Impeccable shape). Open decisions 1–6 presented to the owner; **approval boundary #2 active — no Phase 2 work begun**. This is a draft commit presented for owner approval, not a phase approval.
+## Phase 1 amendment log (2026-12-03)
+
+- **Decision (2026-12-03, owner-directed): Projects chapter is a forward-looking, extensible platform — not a predominantly retrospective employment collection.**
+  - The Sustainable Investments Navigator is retained as verified historical professional evidence (Experience chapter, a historical case study, or a secondary previous-work collection) and is **no longer the permanent Projects flagship**; no ongoing involvement implied. This supersedes MASTER-DIRECTIVE.md §14.4's "dominant flagship project" framing, per source hierarchy §2.4 item 1 (explicit current user decision). The directive file remains the verbatim retained reference and is not edited.
+  - Revised chapter distinction: **Experience** = employment history and previous contributions; **Projects** = current capabilities, independent initiatives, intellectual development, future direction; **Resources** = external references and selected educational material; publications/research may appear in Projects or Resources by purpose, avoiding duplication.
+  - Gallery requirements: extensible, modular, bento-inspired; supports categories, changing features, variable proportions, completed + in-progress work, interactive apps, external links, downloadable artifacts, publications, case studies, historical work; curated initial selection with a secondary experience for additional work; no fixed project count or identical cards. Never invent descriptions, release dates, results, links, screenshots, or completion statuses — the listed future projects (Onalli, financial models, web applications, analytical tools, research/publications, a potential public THE BRIEF, other initiatives) are **scope examples only, not confirmations**.
+  - Approval status: BRIEF.md revised accordingly (status "DRAFT — pending owner approval (revised)"); the revised project strategy is presented to the owner for confirmation; approval boundary #2 remains active.
+  - Dependencies: BRIEF.md project-strategy sections; downstream phases 2–11 once approved. Limitations: none of the listed future projects is confirmed as real or complete; directive §14.4 text unchanged (precedence applied at decision level, not by editing the reference).
+- **Phase 1 register note updated:** "Revised project strategy amendment applied to BRIEF.md; awaiting owner confirmation."
+
+## Phase 1 draft log (2026-12-03)
+
 - **Decision (2026-12-03): design-planner shell allowlist strengthened with read-only git.** `git status/diff/log/show` added to `.opencode/agents/design-planner.md` for original-artistic-authority inspection (commit `489b79dc`). Additive only — no existing permission was removed or weakened. Status: recorded by repo-manager; owner approval pending for the commit itself.
 
