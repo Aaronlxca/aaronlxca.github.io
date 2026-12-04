@@ -118,3 +118,11 @@ Validated 2026-12-03 by the Phase 0 executing session:
 - **Config note (dated 2026-12-03):** design-planner gained edit access to `PRODUCT.md` at the repo root (owner-authorized for Impeccable init) and its `steps` budget rose from 12 to 20 for Phase 2 extraction waves — **additive only**; no permission removed or weakened.
 - **Dependencies:** BRIEF.md (approved); PRODUCT.md (Phase 2 preparation); Phases 2–11 unchanged in sequencing. **Limitations:** boundary #2 approval does not imply approval of any later boundary; rendering, color treatment, portrait and paid-tooling decisions remain open per the resolutions above.
 
+## Phase 2 progress log (2026-12-03)
+
+- **Wave 1 reference extraction complete:** DCVC, Chemistry, Stripe, Circle.com — per-file specs under `docs/design/phase-2-research/references/` (`dcvc.md`, `chemistry.md`, `stripe.md`, `circle.md`) plus `wave-1-summary.md`. Produced by the economical extraction tier (`opencode-go/glm-5.3-flash#high`) per the owner's instruction.
+- **Rendered screenshots/filmstrips: deferred.** Extraction agents have no rendering tools; the orchestrator is arranging evidence capture separately.
+- **PRODUCT.md created** at the repository root via the Impeccable init workflow (owner-authorized, sourced only from the approved brief and existing factual content).
+- **Config note:** repo-manager's read-only shell allowlist gained `git fetch` / `git ls-remote` (additive, owner-approved pattern for push verification). No permission removed or weakened.
+- **Dependencies:** Phase 1 acceptance log (above); extraction wave authorization. **Limitations:** reference synthesis (approval boundary #3) remains pending; Wave 1 acceptance does not imply approval of later waves.
+

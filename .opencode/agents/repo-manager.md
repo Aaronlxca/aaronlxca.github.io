@@ -44,6 +44,12 @@ permissions:
     resource: git config --get *
     effect: allow
   - action: shell
+    resource: git fetch *
+    effect: allow
+  - action: shell
+    resource: git ls-remote *
+    effect: allow
+  - action: shell
     resource: git add *
     effect: ask
   - action: shell
