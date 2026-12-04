@@ -10,7 +10,7 @@ Single source of continuity for OpenCode, Codex and ChatGPT sessions. The comple
 | Identity | The Pragmatic Visionary / Luminous Intelligence / Atmospheric Bento |
 | Original artistic authority | commit `489b79dc` (`backup/pre-evolving-world`) |
 | Current phase | Phase 0 — Orchestration and Environment Readiness |
-| Next authorized action | Phase 1 (design brief via design-planner) — **awaits owner go-ahead** |
+| Next authorized action | Phase 2 (design reference extraction) — **authorized** |
 | Deployment | Blocked by permission policy; requires explicit owner authorization and a config change |
 
 ## Approved decisions (Phase 0, authorized 2026-12-03)
@@ -43,7 +43,7 @@ Single source of continuity for OpenCode, Codex and ChatGPT sessions. The comple
 ## Human approval boundaries (MASTER-DIRECTIVE §18)
 
 1. Orchestration configuration — **APPROVED 2026-12-03** (this register).
-2. Formal design brief — pending (Phase 1).
+2. Formal design brief — **APPROVED 2026-12-03 (boundary #2 closed)**.
 3. Reference research synthesis — pending.
 4. Low-fidelity wireframes — pending.
 5. Motion storyboard — pending.
@@ -69,7 +69,9 @@ Approval of an earlier phase never implies approval of a later one.
 |---|---|---|
 | 0 — Orchestration and environment readiness | **In validation** | Config created; Node 22 + dependencies + Chromium installed; see validation log below |
 | 1 — Design brief | **Draft complete — presented for owner approval (2026-12-03)** | Revised project strategy amendment applied to BRIEF.md; awaiting owner confirmation. Impeccable shape brief written to docs/design/phase-1-brief/BRIEF.md by design-planner; open decisions 1–6 presented to the owner; approval boundary #2 active — no Phase 2 work begun. |
-| 2–11 | Not started | Sequenced by MASTER-DIRECTIVE.md §17 |
+| 1 — Design brief | **APPROVED (boundary #2 closed, 2026-12-03)** | Amended brief and revised project strategy approved; open decisions 1–6 resolved by the owner (see Phase 1 acceptance log). |
+| 2 — Design reference extraction | **In progress — authorized (reference extraction)** | design-planner steps extended to 20; PRODUCT.md preparation authorized from approved brief and factual sources. |
+| 3–11 | Not started | Sequenced by MASTER-DIRECTIVE.md §17 |
 
 ### Phase 0 validation log
 
@@ -101,4 +103,18 @@ Validated 2026-12-03 by the Phase 0 executing session:
 ## Phase 1 draft log (2026-12-03)
 
 - **Decision (2026-12-03): design-planner shell allowlist strengthened with read-only git.** `git status/diff/log/show` added to `.opencode/agents/design-planner.md` for original-artistic-authority inspection (commit `489b79dc`). Additive only — no existing permission was removed or weakened. Status: recorded by repo-manager; owner approval pending for the commit itself.
+
+## Phase 1 acceptance log (2026-12-03)
+
+- **Boundary #2 CLOSED:** the amended design brief and revised forward-looking project strategy are **APPROVED** by the owner (2026-12-03). Confirmed: Projects is a living collection of independently developed work; the Sustainable Investments Navigator remains verified historical professional evidence (not the permanent Projects flagship); Experience / Projects / Resources retain distinct purposes; the project gallery must be extensible and accommodate future work without a complete redesign.
+- **Open decisions resolved by the owner (2026-12-03):**
+  1. **Rendering method:** remain technology-agnostic; compare layered artwork, pre-rendered stages, real-time rendering and hybrids in Phase 6, prioritizing artistic fidelity, performance, accessibility and maintainability. **No rendering architecture is approved now.**
+  2. **DESIGN.md:** preserve the existing canonical DESIGN.md until revised high-fidelity compositions are approved; keep new approved decisions in phase artifacts and this register.
+  3. **PRODUCT.md:** the Design Planner is authorized to prepare it from the approved brief and existing factual sources; **no invented professional information; no reopened positioning.**
+  4. **First-paint color:** preserve the original blue-violet atmospheric identity; exact brightness / contrast / environmental treatment decided in Phase 5.
+  5. **Apricot:** optional secondary accent; **not forced.**
+  6. **Portrait:** placeholder until an actual photograph is supplied; **no invented likeness.**
+- **Deferred tooling:** pinned Impeccable 4.9.2 is retained; version update and doctor pass are deferred; **no Ripplix Pro purchase; no paid Swishy account** (Phase 0 decisions 6 and 8 reaffirmed).
+- **Config note (dated 2026-12-03):** design-planner gained edit access to `PRODUCT.md` at the repo root (owner-authorized for Impeccable init) and its `steps` budget rose from 12 to 20 for Phase 2 extraction waves — **additive only**; no permission removed or weakened.
+- **Dependencies:** BRIEF.md (approved); PRODUCT.md (Phase 2 preparation); Phases 2–11 unchanged in sequencing. **Limitations:** boundary #2 approval does not imply approval of any later boundary; rendering, color treatment, portrait and paid-tooling decisions remain open per the resolutions above.
 

@@ -2,13 +2,17 @@
 description: Design Planner for the Luminous Intelligence redesign — formal briefs, reference research, wireframes, typography/color and material directions using Impeccable planning workflows; writes only under docs/design/.
 mode: subagent
 model: opencode-go/glm-5.3#high
-steps: 12
+steps: 20
 permissions:
   - action: edit
     resource: "*"
     effect: deny
   - action: edit
     resource: docs/design/**
+    effect: allow
+  # Owner-authorized 2026-12-03: Impeccable init captures PRODUCT.md at the repo root
+  - action: edit
+    resource: PRODUCT.md
     effect: allow
   - action: shell
     resource: "*"
