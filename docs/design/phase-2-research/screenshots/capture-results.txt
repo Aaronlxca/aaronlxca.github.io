@@ -1,0 +1,14 @@
+dcvc/desktop: OK
+dcvc/mobile: OK
+chemistry/desktop: OK
+chemistry/mobile: OK
+stripe/desktop: OK
+stripe/mobile: OK
+circle/desktop: OK
+circle/mobile: OK
+new-ventures/desktop: OK
+new-ventures/mobile: OK
+microdose-studio/desktop: OK
+microdose-studio/mobile: OK
+alethia/desktop: OK
+alethia/mobile: OK

@@ -70,7 +70,7 @@ Approval of an earlier phase never implies approval of a later one.
 | 0 — Orchestration and environment readiness | **In validation** | Config created; Node 22 + dependencies + Chromium installed; see validation log below |
 | 1 — Design brief | **Draft complete — presented for owner approval (2026-12-03)** | Revised project strategy amendment applied to BRIEF.md; awaiting owner confirmation. Impeccable shape brief written to docs/design/phase-1-brief/BRIEF.md by design-planner; open decisions 1–6 presented to the owner; approval boundary #2 active — no Phase 2 work begun. |
 | 1 — Design brief | **APPROVED (boundary #2 closed, 2026-12-03)** | Amended brief and revised project strategy approved; open decisions 1–6 resolved by the owner (see Phase 1 acceptance log). |
-| 2 — Design reference extraction | **In progress — authorized (reference extraction)** | design-planner steps extended to 20; PRODUCT.md preparation authorized from approved brief and factual sources. |
+| 2 — Design reference extraction | **Research complete — presented for owner approval (boundary #3)** | All seven references extracted (5 complete, 2 partial, disclosed); rendered evidence captured (54 JPEGs, 4.4 MB, zero failures); SYNTHESIS.md + REPORT.md on the strong tier; vision-capability limitation disclosed. Awaiting owner approval of boundary #3. |
 | 3–11 | Not started | Sequenced by MASTER-DIRECTIVE.md §17 |
 
 ### Phase 0 validation log
@@ -125,4 +125,13 @@ Validated 2026-12-03 by the Phase 0 executing session:
 - **PRODUCT.md created** at the repository root via the Impeccable init workflow (owner-authorized, sourced only from the approved brief and existing factual content).
 - **Config note:** repo-manager's read-only shell allowlist gained `git fetch` / `git ls-remote` (additive, owner-approved pattern for push verification). No permission removed or weakened.
 - **Dependencies:** Phase 1 acceptance log (above); extraction wave authorization. **Limitations:** reference synthesis (approval boundary #3) remains pending; Wave 1 acceptance does not imply approval of later waves.
+
+## Phase 2 research completion (2026-12-03)
+
+- **All seven references extracted:** 5 complete, 2 partial — New Ventures IX2 durations and Alethia compiled scroll offsets are unverified and disclosed as such. Reference files under `docs/design/phase-2-research/references/` (`dcvc.md`, `chemistry.md`, `stripe.md`, `circle.md`, `new-ventures.md`, `microdose-studio.md`, `alethia.md`) plus `wave-1-summary.md` and `wave-2-summary.md`.
+- **Rendered evidence captured:** 54 JPEGs, 4.4 MB total — all seven references captured on desktop and mobile; filmstrips + scroll frames for Chemistry, Stripe, New Ventures, and Alethia; zero capture failures. Produced by the disposable research script `docs/design/phase-2-research/tools/capture-references.cjs` (screenshots under `docs/design/phase-2-research/screenshots/`).
+- **Synthesis and owner report produced:** `SYNTHESIS.md` (comparative synthesis) and `REPORT.md` (owner report) generated on the strong tier (`opencode-go/glm-5.3#high`) per the owner's model allocation.
+- **DISCLOSED LIMITATION:** no vision-capable model is available in the current chain (the orchestrator model also lacks image input). Visual-character claims in the research are therefore code-grounded interpretation, with the rendered captures attached as evidence for owner review or future vision-capable review. Boundary #3 (reference research synthesis) is presented with this limitation explicitly stated.
+- **Dependencies:** Phase 1 acceptance log; Wave 1 progress log (above). **Limitations:** the two partial references as disclosed; no vision-based verification of visual claims. Approval boundary #3 remains **pending owner approval** — approval of this presentation does not imply approval of any later boundary.
+- **Phase-state register updated:** Phase 2 row → "Research complete — presented for owner approval (boundary #3)".
 
