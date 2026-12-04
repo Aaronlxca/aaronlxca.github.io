@@ -28,6 +28,19 @@ permissions:
   - action: shell
     resource: node scripts/modern-web-guidance.cjs *
     effect: allow
+  # Read-only git access (added for Phase 1: original-artistic-authority inspection via git show)
+  - action: shell
+    resource: git status *
+    effect: allow
+  - action: shell
+    resource: git diff *
+    effect: allow
+  - action: shell
+    resource: git log *
+    effect: allow
+  - action: shell
+    resource: git show *
+    effect: allow
   - action: subagent
     resource: "*"
     effect: deny

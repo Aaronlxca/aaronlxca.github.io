@@ -68,7 +68,7 @@ Approval of an earlier phase never implies approval of a later one.
 | Phase | Status | Notes |
 |---|---|---|
 | 0 — Orchestration and environment readiness | **In validation** | Config created; Node 22 + dependencies + Chromium installed; see validation log below |
-| 1 — Design brief | Not started | Awaits owner go-ahead (`/phase-1-brief`) |
+| 1 — Design brief | **Draft complete — presented for owner approval (2026-12-03)** | Impeccable shape brief written to docs/design/phase-1-brief/BRIEF.md by design-planner; open decisions 1–6 presented to the owner; approval boundary #2 active — no Phase 2 work begun. |
 | 2–11 | Not started | Sequenced by MASTER-DIRECTIVE.md §17 |
 
 ### Phase 0 validation log
@@ -84,4 +84,9 @@ Validated 2026-12-03 by the Phase 0 executing session:
 - **Permission enforcement (allow):** confirmed — repo-manager executed `git status`/`git log` read-only git under its allowlist and correctly refused to attempt any production merge.
 - **Human approval boundaries:** git add/commit are configured `ask` and surface as interactive approvals; no automatic progression is configured anywhere.
 - **Testing infrastructure:** confirmed — `npm test` against the local server: **9 passed, 9 skipped (desktop-only cascade tests on tablet/mobile projects + optional material3 spec), 0 failed, exit 0** on Node v22.23.5 with Chromium 143. Note: `playwright.config.js`'s `webServer` command uses `python3`, which the Windows Store alias intercepts — run the server via the real Python path and set `AUDIT_BASE_URL=http://127.0.0.1:4173` (no config modification needed).
+
+## Phase 1 draft log (2026-12-03)
+
+- **Phase 1 design brief:** written by design-planner to `docs/design/phase-1-brief/BRIEF.md` (Impeccable shape). Open decisions 1–6 presented to the owner; **approval boundary #2 active — no Phase 2 work begun**. This is a draft commit presented for owner approval, not a phase approval.
+- **Decision (2026-12-03): design-planner shell allowlist strengthened with read-only git.** `git status/diff/log/show` added to `.opencode/agents/design-planner.md` for original-artistic-authority inspection (commit `489b79dc`). Additive only — no existing permission was removed or weakened. Status: recorded by repo-manager; owner approval pending for the commit itself.
 
