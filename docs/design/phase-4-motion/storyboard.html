@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Follow the same line — Luminous Intelligence motion storyboard</title>
+<style>
+  :root{--ink:#161616;--quiet:#4a4a4a;--line:#8b8b8b;--paper:#f7f7f7;--panel:#eaeaea;--land:#cecece;--trace:#494949}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+  main,footer{width:min(82rem,100% - 2.5rem);margin-inline:auto}
+  header{padding-block:clamp(1.75rem,5vw,5rem) 1.4rem;border-bottom:1px solid var(--line)}
+  h1,h2,h3,p,figure,fieldset{margin:0}
+  h1{font-size:clamp(2.8rem,7.4vw,6rem);line-height:.98;letter-spacing:-.04em;text-wrap:balance}
+  h2{font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.08;letter-spacing:-.035em}
+  h3{font-size:1.07rem;line-height:1.3}
+  p{max-width:70ch}
+  h2+p,h3+p,p+p{margin-top:.55rem}
+  .lead{font-size:clamp(1.1rem,2vw,1.45rem);margin-top:1.15rem;max-width:49ch}
+  .meta{color:var(--quiet);font-size:.82rem;letter-spacing:.04em}
+  header .meta{margin-top:1rem}
+  nav{display:flex;flex-wrap:wrap;gap:.2rem 1.15rem;padding-block:.55rem}
+  nav a{display:inline-block;padding-block:.4rem}
+  a{color:inherit;text-underline-offset:.19em}
+  button,input{font:inherit}
+  input{accent-color:var(--ink)}
+  :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+  button:focus-visible{outline-color:var(--ink)}
+  h2{scroll-margin-top:1rem}
+  section{border-top:1px solid var(--line);padding-block:clamp(1.8rem,4vw,3.5rem)}
+  .route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;list-style:none;margin:1.2rem 0 0;padding:0}
+  .route li{border-top:1px solid var(--line);padding-top:.45rem;overflow-wrap:anywhere}
+  .route strong,.route small{display:block}
+  .route small{color:var(--quiet)}
+  .lane{display:grid;grid-template-columns:minmax(10rem,1fr) minmax(0,3.6fr);gap:1.05rem;margin-top:1.6rem}
+  .lane+.lane{border-top:1px solid var(--line);padding-top:1.25rem}
+  .lane p{color:var(--quiet);font-size:.91rem}
+  .beat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;align-items:start}
+  .beat figure{min-width:0}
+  .beat svg,.compare svg{display:block;width:100%;height:auto;background:var(--panel)}
+  figcaption{font-size:.89rem;line-height:1.4;margin-top:.44rem}
+  figcaption strong{display:block}
+  .band{font-size:.91rem;margin-top:1.1rem;border-left:1px solid var(--line);padding-left:.8rem;color:var(--quiet)}
+  .compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-block:1.3rem}
+  .about-panel{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:.7rem 1.4rem;padding:clamp(.85rem,2vw,1.5rem);border:1px solid var(--line)}
+  .about-panel .controls{grid-column:1/-1;min-width:0}
+  fieldset{min-inline-size:0;border:0;padding:0}
+  fieldset+fieldset{border-top:1px solid var(--line);margin-top:.6rem;padding-top:.38rem}
+  legend{font-weight:650;padding:0}
+  .choices{display:flex;flex-wrap:wrap;gap:0 .8rem}
+  .choices label,.still-control{display:inline-flex;align-items:baseline;gap:.32rem;min-height:2.75rem;padding-block:.46rem;cursor:pointer}
+  label input{flex:none;margin-inline:.12rem .14rem}
+  .choices label:has(:checked){text-decoration:underline;text-underline-offset:.22em}
+  .live-figure svg{display:block;width:100%;height:auto;min-height:7rem;background:var(--panel)}
+  .copy{display:grid;align-items:start;min-width:0}
+  .copy article{grid-area:1/1;border-top:1px solid var(--line);padding-top:.55rem}
+  .copy article[hidden]{display:block;visibility:hidden}
+  .about-panel:not([data-active]) .copy article{grid-area:auto;margin-bottom:.65rem}
+  .transport{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+  .transport[hidden]{display:none}
+  button{min-height:2.75rem;padding:.4rem .75rem;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+  button[data-next]{background:var(--ink);color:white}
+  button:disabled{background:transparent;color:var(--quiet);border-style:dashed;border-color:var(--line)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+  .library{position:absolute;width:0;height:0;overflow:hidden}
+  .land{fill:var(--land)}
+  .bank,.river,.light,.sketch{fill:none;stroke:var(--trace)}
+  .bank{stroke-width:1.2}.river{stroke-width:2.1}.light{stroke:#767676;stroke-width:1.4}
+  .sketch{stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+  .anchor{fill:#202020}
+  .page{fill:#fafafa;stroke:#7e7e7e}
+  .bar{fill:#2b2b2b}
+  .bodyline{fill:#969696}
+  .ghost{opacity:.38}
+  .edges,.trunk,.tip,.contours{fill:none;stroke:#353535;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .trunk.strong{stroke-width:3.4}
+  .secondary{stroke-dasharray:3 4;opacity:.6}
+  .contours{stroke:#777;stroke-width:1.3}
+  .nodes{fill:#f7f7f7;stroke:#242424;stroke-width:1.7}
+  .lang{display:none}
+  [data-variant="a"] .lang-a,[data-variant="b"] .lang-b,[data-variant="c"] .lang-c{display:inline}
+  .live-figure .edges,.live-figure .trunk,.live-figure .tip,.live-figure .contours{opacity:0}
+  .live-figure .edges{stroke-dasharray:1 1;stroke-dashoffset:1}
+  [data-step="2"] .live-figure .edges,[data-step="3"] .live-figure .edges{opacity:1;stroke-dashoffset:0}
+  [data-step="2"] .live-figure .trunk,[data-step="3"] .live-figure .trunk{opacity:1}
+  [data-step="2"] .live-figure .contours,[data-step="3"] .live-figure .contours{opacity:.72}
+  [data-step="3"] .live-figure .trunk{stroke-width:3.4}
+  [data-step="3"] .live-figure .edges.secondary{stroke-dasharray:.08 .11;opacity:.55}
+  [data-step="3"] .live-figure .tip{opacity:1}
+  @media (prefers-reduced-motion:no-preference){
+    [data-active]:not([data-still]) .live-figure{--curve:cubic-bezier(.16,1,.3,1);--time:360ms}
+    [data-active]:not([data-still]) .live-figure[data-tempo="b"]{--time:225ms}
+    [data-active]:not([data-still]) .live-figure[data-tempo="c"]{--time:405ms}
+    [data-active]:not([data-still]) .live-figure :is(.edges,.trunk,.contours){transition:opacity var(--time) var(--curve),stroke-dashoffset var(--time) var(--curve),stroke-width var(--time) var(--curve)}
+    [data-active]:not([data-still]) .live-figure .tip{transition:opacity 100ms ease-out}
+    [data-step="3"]:not([data-still]) .live-figure .tip{transition-delay:180ms}
+    [data-step="2"]:not([data-variant="b"],[data-still]) .live-figure .trunk{transition-delay:35ms}
+  }
+  footer{border-top:1px solid var(--line);padding-block:1.25rem 2.5rem}
+  @media(max-width:54rem){.lane{grid-template-columns:1fr;gap:.65rem}.route{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:38rem){.about-panel{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.compare figure{display:grid;grid-template-columns:minmax(6rem,2fr) 3fr;column-gap:.65rem;align-items:center}.compare figcaption{margin:0}}
+  @media(max-width:31rem){.beat{grid-template-columns:1fr;gap:.65rem}.beat figure{display:grid;grid-template-columns:minmax(6rem,1fr) 1.2fr;column-gap:.55rem;align-items:center}.beat figcaption{margin:0}.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(forced-colors:active){svg{forced-color-adjust:none}.page{stroke:#161616}}
+</style>
+</head>
+<body>
+<!-- All scene drawings are geometric placeholders. The captions carry the storyboard. -->
+<svg class="library" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="valley" viewBox="0 0 300 112">
+      <path class="land" d="M0 71 59 24 106 52 157 35 213 66 248 50 300 74V112H0Z"/>
+      <path class="bank" d="M0 71 59 24 106 52 157 35 213 66 248 50 300 74"/>
+      <path class="river" d="M75 62q38 9 65 6t14 11q-19 12 36 17t73 14"/>
+      <circle class="anchor" cx="145" cy="76" r="2.5"/>
+    </symbol>
+    <symbol id="network" viewBox="0 0 300 112">
+      <path class="sketch" d="M109 69l32 13 46-8 36 16m-82-8 5 14m41-22 10-11" stroke-dasharray="3 3"/>
+      <circle class="nodes" cx="109" cy="69" r="3"/><circle class="nodes" cx="187" cy="74" r="3"/><circle class="nodes" cx="223" cy="90" r="3"/>
+    </symbol>
+    <symbol id="city-near" viewBox="0 0 300 112">
+      <path class="sketch" d="M81 88V76h12v-6h20v18m5 0V69h9v-7h15v23m55 13V82h15v-7h17v23m6 2V87h12v-6h14v19"/>
+      <path class="bank" d="M77 90h69m45 11h75"/>
+    </symbol>
+    <symbol id="city-far" viewBox="0 0 300 112">
+      <path class="sketch" d="M162 75V58h8v-7h14v22m5-2V52h11v-9h13v30m4 0V62h18v11"/>
+      <path class="bank" d="M158 79h81"/>
+    </symbol>
+    <symbol id="page-a" viewBox="0 0 122 54">
+      <rect class="page" x=".5" y=".5" width="121" height="53"/><path class="bar" d="M9 10h63v5H9z"/><path class="bodyline" d="M9 22h75v2H9zM9 28h69v2H9zM9 34h41v2H9z"/><path class="bank" d="M9 44h22m5 0h14"/>
+    </symbol>
+    <symbol id="page-b" viewBox="0 0 122 54">
+      <rect class="page" x=".5" y=".5" width="121" height="53"/><path class="bar" d="M9 10h77v5H9z"/><path class="bodyline" d="M9 23h66v2H9zM9 30h66v2H9zM9 37h66v2H9z"/><path class="bank" d="M88 22v21m5-18h20m-20 7h12"/>
+    </symbol>
+    <symbol id="experience" viewBox="0 0 300 112">
+      <path class="bank" d="M16 18h76m-76 19h76m-76 19h76m-76 19h76m-76 19h76"/>
+      <path class="bodyline" d="M24 27h57v3H24zM24 45h57v3H24zM24 64h57v3H24zM24 83h57v3H24z"/>
+      <path class="bank" d="M110 18h173"/>
+    </symbol>
+    <symbol id="detail" viewBox="0 0 300 112">
+      <path class="bar" d="M113 29h96v5h-96z"/><path class="bodyline" d="M113 41h110v2H113zM113 47h100v2H113zM113 56h77v2H113z"/>
+    </symbol>
+    <symbol id="evidence-mark" viewBox="0 0 300 112">
+      <path class="bank" d="M172 69h110"/><path class="bar" d="M172 79h31v4h-31zM211 79h31v4h-31zM250 79h31v4h-31z"/><path class="bodyline" d="M172 89h105v2H172z"/>
+    </symbol>
+    <symbol id="nodes" viewBox="0 0 300 112">
+      <g class="nodes"><circle cx="46" cy="36" r="6"/><circle cx="46" cy="76" r="6"/><circle cx="107" cy="25" r="6"/><circle cx="107" cy="56" r="6"/><circle cx="107" cy="87" r="6"/><circle cx="235" cy="56" r="6"/></g>
+    </symbol>
+    <symbol id="method-a" viewBox="0 0 300 112">
+      <path class="edges" d="M46 36Q80 36 107 56M46 76Q80 76 107 56"/><path class="edges secondary" d="M107 25V87"/>
+      <path class="trunk strong" d="M107 56c37 24 54 0 79 0h67"/><path class="tip" d="m247 51 6 5-6 5"/>
+      <use href="#nodes"/>
+    </symbol>
+    <symbol id="method-b" viewBox="0 0 300 112">
+      <path class="edges" d="M46 36h22v20h39M46 76h22V56"/><path class="edges secondary" d="M107 25V87"/>
+      <path class="trunk strong" d="M107 56h146"/><path class="tip" d="m247 51 6 5-6 5"/>
+      <use href="#nodes"/>
+    </symbol>
+    <symbol id="method-c" viewBox="0 0 300 112">
+      <path class="contours" d="M33 23Q74 14 108 47T233 44M33 87q50 13 86-16t108-3"/>
+      <path class="edges" d="M46 36q39-5 61 20M46 76q29 6 61-20"/><path class="edges secondary" d="M107 25q18 11 0 31t0 31"/>
+      <path class="trunk strong" d="M107 56q31 26 91 11l37-11h18"/><path class="tip" d="m247 51 6 5-6 5"/>
+      <use href="#nodes"/>
+    </symbol>
+    <symbol id="slots" viewBox="0 0 300 112">
+      <path class="bank" d="M20 19h154v58H20zm168 18h92v40h-92zM20 89h109v13H20zm125 0h135v13H145z" stroke-dasharray="2 3"/>
+    </symbol>
+    <symbol id="shelf" viewBox="0 0 300 112">
+      <path class="bank" d="M11 28h278"/><path class="bar" d="M12 13h24v7H12zM42 13h31v7H42zM80 13h41v7H80z"/>
+    </symbol>
+    <symbol id="close-band" viewBox="0 0 300 112">
+      <rect class="page" x=".5" y="89.5" width="299" height="22"/>
+      <path class="bar" d="M15 95h96v3H15zM170 95h20v3h-20zM199 95h20v3h-20zM228 95h20v3h-20z"/>
+      <path class="bodyline" d="M15 103h77v2H15z"/>
+    </symbol>
+    <clipPath id="closer"><rect width="300" height="89"/></clipPath>
+  </defs>
+</svg>
+<main id="top">
+  <header>
+    <h1>Follow the same line</h1>
+    <p class="lead">The landscape keeps its bearings; the foreground makes the next step clear.</p>
+    <p class="meta">Luminous Intelligence · Phase 4 grayscale motion study · Boundary #5 pending</p>
+  </header>
+  <nav aria-label="Storyboard sections">
+    <a href="#world">Valley</a><a href="#travel">Cascade</a><a href="#method">About study</a><a href="#roles">Experience</a><a href="#modules">Projects &amp; Resources</a><a href="#close">Contact</a><a href="#review">Review</a>
+  </nav>
+
+  <section id="world">
+    <h2>One valley, six readings</h2>
+    <p>The dark registration point marks the same river bend in these timing sketches. It is not a proposed visible UI marker. All drawn structures are conceptual placeholders.</p>
+    <ol class="route">
+      <li><strong>Home</strong><small>Headwaters</small></li><li><strong>About</strong><small>Watershed</small></li><li><strong>Experience</strong><small>Foundations</small></li><li><strong>Projects</strong><small>Renewables</small></li><li><strong>Resources</strong><small>Networks</small></li><li><strong>Contact</strong><small>Full city</small></li>
+    </ol>
+    <div class="lane">
+      <div><h3>A · Moving air</h3><p>Preferred only where measured. Compare a 24–40 s low-contrast cycle. Terrain and reading layer never move at rest.</p></div>
+      <div class="beat">
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#valley"/><path class="light" d="M110 43q35-6 70 0"/></svg><figcaption><strong>Start</strong>Still terrain; faint air band.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#valley"/><path class="light" d="M116 44q35-6 70 0"/></svg><figcaption><strong>Middle</strong>Air shifts slightly; ridge and bank hold.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#valley"/><path class="light" d="M110 43q35-6 70 0"/></svg><figcaption><strong>End</strong>Return gently, no visible loop seam.</figcaption></figure>
+      </div>
+    </div>
+    <div class="lane">
+      <div><h3>B · Chapter stills</h3><p>Static benchmark and preferred mobile fallback. Also the scene-pause and reduced-motion composition.</p></div>
+      <div class="beat">
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#valley"/></svg><figcaption><strong>Before</strong>Headwaters still.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#valley"/><path class="sketch" stroke-dasharray="3 4" d="m98 69 43 13 33 4"/></svg><figcaption><strong>Next chapter</strong>Watershed trace registers to bend.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#valley"/><use href="#network"/></svg><figcaption><strong>Later chapter</strong>Connections appear; no city preview.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="travel">
+    <h2>Change chapters, not coordinates</h2>
+    <p class="band">Desktop comparison. Native mobile flow and instant reduced-motion navigation never need a staged seam. The bars in these frames stand for content, not hidden text.</p>
+    <div class="lane">
+      <div><h3>A · Anchored handoff</h3><p>Recommended. One vertical travel, ~420–520 ms; no imposed dwell. The next chapter is already available, not waiting inside an animation.</p></div>
+      <div class="beat">
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#valley"/><use href="#page-a" x="16" y="34" width="122" height="54"/></svg><figcaption><strong>Start</strong>Current content reads at its anchor.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#valley"/><use href="#page-a" x="16" y="-11" width="122" height="54"/><use href="#page-b" x="16" y="78" width="122" height="54"/><path class="sketch" d="M263 68V42m-6 6 6-6 6 6"/></svg><figcaption><strong>Middle</strong>Old clears above, next comes from below. In reverse, mirror that direction.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#valley"/><use href="#page-b" x="16" y="34" width="122" height="54"/></svg><figcaption><strong>End</strong>Destination settles on the same axis.</figcaption></figure>
+      </div>
+    </div>
+    <div class="lane">
+      <div><h3>B · Held seam</h3><p>Compare only; adds a distinct overlap at roughly 30–60% progress. No pinned input. Higher risk with long content and focus restoration.</p></div>
+      <div class="beat">
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#valley"/><use href="#page-a" x="16" y="34" width="122" height="54"/></svg><figcaption><strong>Start</strong>Same reading anchor.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#valley"/><path class="sketch" stroke-dasharray="3 4" d="m98 69 43 13 33 4"/><use href="#page-a" x="16" y="4" width="122" height="54"/><use href="#page-b" x="16" y="67" width="122" height="54"/><path class="bank" d="M151 59h134" stroke-dasharray="4 4"/></svg><figcaption><strong>Middle</strong>The seam lingers while the next landscape detail resolves.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#valley"/><use href="#page-b" x="16" y="34" width="122" height="54"/></svg><figcaption><strong>End</strong>Same destination; extra beat not required.</figcaption></figure>
+      </div>
+    </div>
+    <p class="band"><strong>Direct:</strong> go endpoint to endpoint. <strong>Back / Forward:</strong> restore actual history, not a chapter tour. <strong>Interrupt:</strong> newest explicit target wins; touch or wheel gives control back to native scrolling. Header and focus outlines never ride the transition. With Pause scene on, settle immediately to the target still.</p>
+  </section>
+
+  <section id="method">
+    <h2>About: from parts to action</h2>
+    <p>Compare the same six elements and outlet in each treatment. The illustration changes, not the position of the explanation. These are relationship diagrams, not data.</p>
+    <div class="compare">
+      <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#method-a"/></svg><figcaption><strong>A · Hybrid (recommended)</strong>Curved branches; precise junction and outlet.</figcaption></figure>
+      <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#method-b"/></svg><figcaption><strong>B · Analytical</strong>Right angles, direct routing, less environmental character.</figcaption></figure>
+      <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#method-c"/></svg><figcaption><strong>C · Landscape</strong>Converging contours; softer distinction between branches.</figcaption></figure>
+    </div>
+    <div class="about-panel" data-variant="a" data-step="1">
+      <div class="controls" hidden>
+        <fieldset><legend>Compare a treatment</legend><div class="choices">
+          <label><input type="radio" name="variant" value="a" checked>Hybrid</label>
+          <label><input type="radio" name="variant" value="b">Analytical</label>
+          <label><input type="radio" name="variant" value="c">Landscape</label>
+        </div></fieldset>
+        <fieldset><legend>Play a step manually</legend><div class="choices">
+          <label><input type="radio" name="step" value="1" checked>01 · Break it down</label>
+          <label><input type="radio" name="step" value="2">02 · Connect the pieces</label>
+          <label><input type="radio" name="step" value="3">03 · Turn understanding into action</label>
+        </div></fieldset>
+        <label class="still-control"><input type="checkbox" data-static>Show stills only (also honors device reduced motion)</label>
+      </div>
+      <figure class="live-figure" data-tempo="a">
+        <svg viewBox="0 0 300 112" aria-hidden="true">
+          <g class="lang lang-a"><path class="edges" pathLength="1" d="M46 36Q80 36 107 56M46 76Q80 76 107 56"/><path class="edges secondary" pathLength="1" d="M107 25V87"/><path class="trunk" d="M107 56c37 24 54 0 79 0h49"/><path class="tip" d="M235 56h18m-6-5 6 5-6 5"/></g>
+          <g class="lang lang-b"><path class="edges" pathLength="1" d="M46 36h22v20h39M46 76h22V56"/><path class="edges secondary" pathLength="1" d="M107 25V87"/><path class="trunk" d="M107 56h128"/><path class="tip" d="M235 56h18m-6-5 6 5-6 5"/></g>
+          <g class="lang lang-c"><path class="contours" d="M33 23Q74 14 108 47T233 44M33 87q50 13 86-16t108-3"/><path class="edges" pathLength="1" d="M46 36q39-5 61 20M46 76q29 6 61-20"/><path class="edges secondary" pathLength="1" d="M107 25q18 11 0 31t0 31"/><path class="trunk" d="M107 56q31 26 91 11l37-11"/><path class="tip" d="M235 56h18m-6-5 6 5-6 5"/></g>
+          <use href="#nodes"/>
+        </svg>
+        <figcaption data-diagram>Six persistent elements, separate.</figcaption>
+      </figure>
+      <div>
+        <div class="copy">
+          <article data-copy="1"><h3>01. Break it down</h3><p>Understand the problem, investigate its individual components, and challenge the assumptions behind it.</p><p class="meta">Board note: six persistent elements, separate.</p></article>
+          <article data-copy="2"><h3>02. Connect the pieces</h3><p>Map relationships, identify dependencies, and understand how changes in one part affect the larger system.</p><p class="meta">Board note: the same elements now meet at a junction.</p></article>
+          <article data-copy="3"><h3>03. Turn understanding into action</h3><p>Develop a practical strategy, communicate the reasoning behind it, and help coordinate its implementation.</p><p class="meta">Board note: the same junction sends one route to an outlet.</p></article>
+        </div>
+        <div class="transport" hidden><button type="button" data-prev>Previous step</button><button type="button" data-next>Next step</button></div>
+        <span class="sr-only" role="status" data-status></span>
+      </div>
+    </div>
+    <p class="band">Try 01 → 02 → 03, then reverse or select 01 directly from 03. Try the same with “Show stills only.” Text and checked states update now, not on animation end. On the portfolio, Pause scene applies to the world; this board's checkbox only controls this comparison.</p>
+    <div class="lane">
+      <div><h3>Hybrid · Static sequence</h3><p>Read the states in order or jump to any one. No playback is needed to understand the relationship.</p></div>
+      <div class="beat">
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#nodes"/></svg><figcaption><strong>01 · Separate</strong>Count and position of elements hold.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><path class="edges" d="M46 36Q80 36 107 56M46 76Q80 76 107 56M107 25V87"/><path class="trunk" d="M107 56c37 24 54 0 79 0h49"/><use href="#nodes"/></svg><figcaption><strong>02 · Connect</strong>Branches and their junction are visible.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#method-a"/></svg><figcaption><strong>03 · Converge</strong>One outgoing route gains emphasis; supporting branches remain.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="roles">
+    <h2>Experience: keep the chronology fixed</h2>
+    <p>Choose a role; read in the same place. In both alternatives the text and, where it exists, the evidence are available immediately. Dark marks denote emphasis, not charts or missing data.</p>
+    <div class="lane">
+      <div><h3>A · Reading order</h3><p>Recommended; detail before a small evidence-rule cue. An evidence mark runs only when there is evidence.</p></div>
+      <div class="beat">
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#experience"/><rect class="anchor" x="15" y="37" width="3" height="19"/><use href="#detail"/></svg><figcaption><strong>Start</strong>Existing role, open detail.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#experience"/><rect class="anchor" x="15" y="56" width="3" height="19"/><use href="#detail"/><use class="ghost" href="#evidence-mark"/></svg><figcaption><strong>Middle</strong>New detail reads at the same origin; role marker switches.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#experience"/><rect class="anchor" x="15" y="56" width="3" height="19"/><use href="#detail"/><use href="#evidence-mark"/></svg><figcaption><strong>End</strong>Supporting evidence's rule settles. No count-up.</figcaption></figure>
+      </div>
+    </div>
+    <div class="lane">
+      <div><h3>B · Evidence-first cue</h3><p>Compare with emphasis on identity and evidence together. Faster visually, but the figures may draw the eye too soon.</p></div>
+      <div class="beat">
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#experience"/><rect class="anchor" x="15" y="37" width="3" height="19"/><use href="#detail"/></svg><figcaption><strong>Start</strong>Same selector and detail origin.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#experience"/><rect class="anchor" x="15" y="56" width="3" height="19"/><use href="#detail"/><use href="#evidence-mark"/></svg><figcaption><strong>Middle</strong>Evidence cue registers alongside role identity.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#experience"/><rect class="anchor" x="15" y="56" width="3" height="19"/><use href="#detail"/><use href="#evidence-mark"/></svg><figcaption><strong>End</strong>Same detail; no empty evidence beat for limited roles.</figcaption></figure>
+      </div>
+    </div>
+    <p class="band">Mobile: normal-flow role disclosures, multiple open for comparison, résumé reachable separately. Rapid change: cancel the old rule cue, leave focus on the chosen control, show the final detail right away.</p>
+  </section>
+
+  <section id="modules">
+    <h2>Move only what the visitor chose</h2>
+    <div class="lane">
+      <div><h3>Projects · Fixed slots</h3><p>Recommend in-place media exchange. Compare with tracing a moving proxy: more spatial explanation, more risk to reading and performance.</p></div>
+      <div class="beat">
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#slots"/><rect class="bar" x="29" y="28" width="135" height="40"/><rect class="bodyline" x="196" y="45" width="76" height="23"/></svg><figcaption><strong>Start</strong>Feature and supporting slots hold different work.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#slots"/><rect class="bodyline ghost" x="29" y="28" width="135" height="40"/><rect class="bar ghost" x="196" y="45" width="76" height="23"/></svg><figcaption><strong>Middle</strong>Media emphasis changes, not slot geometry. New titles and statuses are already readable.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#slots"/><rect class="bodyline" x="29" y="28" width="135" height="40"/><rect class="bar" x="196" y="45" width="76" height="23"/></svg><figcaption><strong>End</strong>Each article appears once in the gallery. Disclosure stays with the project; future slot stays inert.</figcaption></figure>
+      </div>
+    </div>
+    <div class="lane">
+      <div><h3>Projects · Trace the exchange</h3><p>Alternative: animate a bounded visual proxy, not an article. Same final slots, greater risk of distracting from the work.</p></div>
+      <div class="beat">
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#slots"/><rect class="bar" x="29" y="28" width="135" height="40"/><rect class="bodyline" x="196" y="45" width="76" height="23"/></svg><figcaption><strong>Start</strong>Promote the supporting work.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#slots"/><path class="bank" d="M216 55 116 43" stroke-dasharray="3 4"/><rect class="page" x="135" y="40" width="65" height="22"/></svg><figcaption><strong>Middle</strong>Media proxy travels toward the feature slot. Avoid moving copy or actual controls.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#slots"/><rect class="bodyline" x="29" y="28" width="135" height="40"/><rect class="bar" x="196" y="45" width="76" height="23"/></svg><figcaption><strong>End</strong>No permanent proxy or extra article.</figcaption></figure>
+      </div>
+    </div>
+    <div class="lane">
+      <div><h3>Resources · Manual track</h3><p>Touch controls only the shelf displacement; no auto-advance. Filters change the collection immediately.</p></div>
+      <div class="beat">
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#shelf"/><rect class="page" x="14" y="38" width="155" height="58"/><rect class="page" x="183" y="38" width="122" height="58"/></svg><figcaption><strong>Start</strong>Visible range excludes a partial card.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#shelf"/><rect class="page" x="-95" y="38" width="155" height="58"/><rect class="page" x="74" y="38" width="122" height="58"/><rect class="page" x="210" y="38" width="80" height="58"/></svg><figcaption><strong>Middle</strong>Cards move horizontally only. A touch or opposite command takes over from here.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#shelf"/><rect class="page" x="14" y="38" width="122" height="58"/><rect class="page" x="150" y="38" width="80" height="58"/></svg><figcaption><strong>End</strong>Align to the next valid edge and report the new fully visible range.</figcaption></figure>
+      </div>
+    </div>
+    <p class="band"><strong>Filter path:</strong> no travel. Cancel transport, reset the track, and show matching items or an empty message with a restore action.</p>
+    <p class="band"><strong>Navigation and disclosures:</strong> active mark updates in place; mobile Menu opens below the header and Escape returns focus. Native summaries expose copy immediately, with at most a short indicator change. The keyboard outline never waits for any of these beats.</p>
+  </section>
+
+  <section id="close">
+    <h2>Contact: the horizon resolves</h2>
+    <p>Only Contact earns the full skyline. The closing band below it is readable and actionable from arrival. The skyline drawings represent visibility, not final architecture.</p>
+    <div class="lane">
+      <div><h3>A · Cumulative reveal</h3><p>Recommended; ~560–680 ms including chapter handoff. One short offset between registered scene groups, not a second foreground entrance.</p></div>
+      <div class="beat">
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#valley"/><use href="#network"/></svg><figcaption><strong>Start · Resources</strong>Networks remain visible; completed city is absent.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><g clip-path="url(#closer)"><use href="#valley"/><use href="#network"/><use href="#city-near"/></g><use href="#close-band"/></svg><figcaption><strong>Middle · Contact</strong>Near silhouette resolves on the same terrain; invitation is already present.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><g clip-path="url(#closer)"><use href="#valley"/><use href="#network"/><use href="#city-near"/><use href="#city-far"/></g><use href="#close-band"/></svg><figcaption><strong>End · Contact</strong>Full skyline holds unobstructed above the invitation and links.</figcaption></figure>
+      </div>
+    </div>
+    <div class="lane">
+      <div><h3>B · Single handoff</h3><p>Fallback and direct-jump candidate. One resolve ~280–360 ms or instant; no delay or reveal order to track.</p></div>
+      <div class="beat">
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><use href="#valley"/><use href="#network"/></svg><figcaption><strong>Start · Resources</strong>Same landscape anchor.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><g clip-path="url(#closer)"><use href="#valley"/><use href="#network"/><use class="ghost" href="#city-near"/><use class="ghost" href="#city-far"/></g><use href="#close-band"/></svg><figcaption><strong>Middle · Contact</strong>Entire silhouette joins at once.</figcaption></figure>
+        <figure><svg viewBox="0 0 300 112" aria-hidden="true"><g clip-path="url(#closer)"><use href="#valley"/><use href="#network"/><use href="#city-near"/><use href="#city-far"/></g><use href="#close-band"/></svg><figcaption><strong>End · Contact</strong>Exact same still. Show immediately on mobile, deep link, history, pause or reduced motion.</figcaption></figure>
+      </div>
+    </div>
+    <p class="band">Reverse withdraws Contact-only detail. If interrupted, move to the new target; never replay stages or leave a skyline visible in Resources.</p>
+  </section>
+
+  <section id="review">
+    <h2>Decisions for boundary #5</h2>
+    <ol>
+      <li>Choose the hybrid About and cumulative Contact, or their quieter alternatives.</li>
+      <li>Choose the anchored desktop handoff with endpoint-only direct jumps, immediate history restoration and discrete states when paused.</li>
+      <li>Keep Experience, Projects and Resources in the low-motion reading register.</li>
+    </ol>
+    <p>Only the About study interpolates on this board. The other strips compare authored states, not runtime timing, rendering cost or final styling. The companion specification records evidence, draft timing and later tests.</p>
+  </section>
+</main>
+<footer><a href="#top">Back to the board title</a></footer>
+<script>
+  (() => {
+    const board = document.querySelector(".about-panel");
+    const figure = board.querySelector(".live-figure");
+    const caption = board.querySelector("[data-diagram]");
+    const status = board.querySelector("[data-status]");
+    const previous = board.querySelector("[data-prev]");
+    const next = board.querySelector("[data-next]");
+    const states = Array.from(board.querySelectorAll('input[name="step"]'));
+    const copy = Array.from(board.querySelectorAll("[data-copy]"));
+    const captions = ["Six persistent elements, separate.", "The same elements meet at a junction.", "The same junction sends one route to an outlet."];
+
+    function select(step, fromButton = null) {
+      board.dataset.step = String(step);
+      states[step - 1].checked = true;
+      copy.forEach((article, i) => { article.hidden = i !== step - 1; });
+      caption.textContent = captions[step - 1];
+      if ((fromButton === previous && step === 1) || (fromButton === next && step === 3)) {
+        status.textContent = "";
+        states[step - 1].focus({ preventScroll: true });
+      } else {
+        status.textContent = fromButton ? copy[step - 1].querySelector("h3").textContent : "";
+      }
+      previous.disabled = step === 1;
+      next.disabled = step === 3;
+    }
+
+    board.querySelector(".controls").hidden = false;
+    board.querySelector(".transport").hidden = false;
+    board.dataset.active = "";
+    const variant = board.querySelector('input[name="variant"]:checked').value;
+    board.dataset.variant = figure.dataset.tempo = variant;
+    board.toggleAttribute("data-still", board.querySelector("[data-static]").checked);
+    select(Number(states.find(radio => radio.checked).value));
+    board.addEventListener("change", event => {
+      const control = event.target;
+      if (control.name === "step") select(Number(control.value));
+      if (control.name === "variant") board.dataset.variant = figure.dataset.tempo = control.value;
+      if (control.hasAttribute("data-static")) board.toggleAttribute("data-still", control.checked);
+    });
+    previous.addEventListener("click", () => select(Number(board.dataset.step) - 1, previous));
+    next.addEventListener("click", () => select(Number(board.dataset.step) + 1, next));
+  })();
+</script>
+</body>
+</html>

@@ -9,8 +9,8 @@ Single source of continuity for OpenCode, Codex and ChatGPT sessions. The comple
 | Repository | `aaronlxca.github.io` — dev branch `codex/luminous-evolving-world` |
 | Identity | The Pragmatic Visionary / Luminous Intelligence / Atmospheric Bento |
 | Original artistic authority | commit `489b79dc` (`backup/pre-evolving-world`) |
-| Current phase | Phase 0 — Orchestration and Environment Readiness |
-| Next authorized action | Phase 2 (design reference extraction) — **authorized** |
+| Current phase | Phase 4 — Motion Storyboard presented; boundary #5 active |
+| Next authorized action | Owner review of the motion storyboard and alternatives |
 | Deployment | Blocked by permission policy; requires explicit owner authorization and a config change |
 
 ## Approved decisions (Phase 0, authorized 2026-12-03)
@@ -45,8 +45,8 @@ Single source of continuity for OpenCode, Codex and ChatGPT sessions. The comple
 1. Orchestration configuration — **APPROVED 2026-12-03** (this register).
 2. Formal design brief — **APPROVED 2026-12-03 (boundary #2 closed)**.
 3. Reference research synthesis — **APPROVED 2026-12-05 (boundary #3 closed)**.
-4. Low-fidelity wireframes — **presented 2026-12-05 (boundary #4 active)**.
-5. Motion storyboard — pending.
+4. Low-fidelity wireframes — **APPROVED 2026-12-05 (boundary #4 closed)**.
+5. Motion storyboard — **presented 2026-12-05 (boundary #5 active)**.
 6. Typography and color — pending.
 7. Materials and environmental artwork — pending.
 8. High-fidelity compositions — pending.
@@ -71,8 +71,9 @@ Approval of an earlier phase never implies approval of a later one.
 | 1 — Design brief | **Draft complete — presented for owner approval (2026-12-03)** | Revised project strategy amendment applied to BRIEF.md; awaiting owner confirmation. Impeccable shape brief written to docs/design/phase-1-brief/BRIEF.md by design-planner; open decisions 1–6 presented to the owner; approval boundary #2 active — no Phase 2 work begun. |
 | 1 — Design brief | **APPROVED (boundary #2 closed, 2026-12-03)** | Amended brief and revised project strategy approved; open decisions 1–6 resolved by the owner (see Phase 1 acceptance log). |
 | 2 — Design reference extraction | **APPROVED (boundary #3 closed, 2026-12-05)** | All seven references extracted (5 complete, 2 partial, disclosed); rendered evidence captured (54 JPEGs, 4.4 MB, zero failures); SYNTHESIS.md + REPORT.md on the strong tier; vision-capability limitation disclosed. Boundary #3 approved by the owner. |
-| 3 — Structural wireframes | **Draft complete — presented for owner structural selection (boundary #4)** | Low-fidelity wireframes produced by the design-planner (both waves): 18 chapter alternatives (3 per chapter) + shared navigation proposal (3 states), delivered as grayscale browser-viewable HTML boards (wireframes-a.html, wireframes-b.html) + WIREFRAMES.md spec (conventions, per-alternative tables, 12 open decisions, comparative guidance). Real content lengths only; no color, artwork, or production animation; future Projects slots clearly labeled as placeholders. Awaiting owner structural selection. |
-| 4–11 | Not started | Sequenced by MASTER-DIRECTIVE.md §17 |
+| 3 — Structural wireframes | **APPROVED — boundary #4 closed** | Final About buttons and content capacity verified; other chapter compositions preserved. |
+| 4 — Motion Storyboard | **Draft presented — boundary #5 active** | [Motion specification and review](../design/phase-4-motion/STORYBOARD.md) with playable About treatments and annotated filmstrips. |
+| 5–11 | Not started | Sequenced by MASTER-DIRECTIVE.md §17 |
 
 ### Phase 0 validation log
 
@@ -144,4 +145,37 @@ Validated 2026-12-03 by the Phase 0 executing session:
 - **Status:** draft commit presented for owner structural selection — approval boundary #4 active; no Phase 4 work begun.
 - **Dependencies:** Phase 2 research synthesis (approved). **Limitations:** structural selection at boundary #4 does not imply approval of motion (boundary #5), color/typography, artwork, or any later phase.
 - **Phase-state register updated:** Phase 2 row → APPROVED (boundary #3 closed, 2026-12-05); Phase 3 row → "Draft complete — presented for owner structural selection (boundary #4)".
+
+## Phase 3 owner selection log (2026-12-05)
+
+- **Source and status:** Owner-selected structural directions; recorded by the Repository Manager. These selections authorize consolidation into a draft only; they do **not** approve the resulting consolidated draft or authorize Phase 4. Boundary #4 remains pending consolidated-draft approval.
+- **Selections:** Home **C** (Reading column + annotated rail); About **B+** (Interleaved narrative stream; reserve flexible About methodology visualization for connections and systems thinking; organic+analytical hybrid preferred initial candidate for Phase 4, not finalized); Experience **A+** (Atmospheric Career Explorer: anchored chronological selector, asymmetric open role detail and optional verified evidence, B-inspired mobile disclosure, separately accessible résumé); Projects **A** (Slot rhythm field with changing prominence; Navigator historical); Resources (new filterable, manually navigable carousel; scalable planned content remains inert); Contact **B** (Closing band under skyline; completed city exclusive to closing).
+- **Dependencies:** Existing Phase 3 alternatives/specification in `docs/design/phase-3-wireframes/`. **Limitations:** Preserve uncertainty and non-finalized Phase 4 candidate language; no unverified evidence or planned content becomes active.
+- **Phase-state register updated:** Phase 3 → “Selections recorded — consolidation authorized; boundary #4 pending approval of consolidated draft”.
+
+### Consolidated draft presented (2026-12-05)
+
+[Consolidated prototype](../design/phase-3-wireframes/consolidated.html) and [structural rationale and evidence index](../design/phase-3-wireframes/CONSOLIDATED.md) preserve the six owner-selected directions. Chromium checks covered six chapters at four viewport sizes and the structural interaction demos. Independent visual QA using `openai/gpt-6.2-sol#high` reviewed the rendered evidence; the mobile About capture and resource position indicator were corrected before presentation. Originals and earlier decisions remain as references. Boundary #4 still requires explicit approval of this consolidated draft.
+
+### Final targeted About refinement (2026-12-05)
+
+The owner accepted the overall direction and requested one targeted change to About B+: retain its spatial composition and biography, and replace the simultaneous methodology descriptions with three numbered, directly selectable states. The selected title, approved description, and illustration update together in a stable region. Previous/Next, native keyboard selection, and instant static states give visitors control without automatic progression or animation-dependent text. The diagram represents the same system as separated elements, growing relationships, and convergence toward action. The other five chapter compositions are preserved.
+
+[Desktop and mobile evidence for all three states](../design/phase-3-wireframes/CONSOLIDATED.md#targeted-about-refinement--three-states) accompanies the revised prototype. Phase 4 may compare organic and analytical approaches after authorization; the hybrid is the initial preference, with transition timing, easing, reversibility, and interruption still to storyboard. Rendering architecture remains a Phase 6 decision. **Boundary #4 remains open for final confirmation of the revised About chapter. Phase 4 has not begun.**
+
+### Phase 3 closure and Phase 4 authorization (2026-12-05)
+
+The owner approved the consolidated wireframe direction after the final About adjustments. The About explorer now uses an outlined Previous action and a filled Next action, clear end-state styling, and optional labeled supporting-concept and practical-example regions beneath the unchanged approved paragraphs. Desktop and mobile captures were refreshed; button hierarchy, keyboard navigation, reduced-motion states, and stable positioning passed Chromium checks at five widths. The other five chapters are unchanged. **Boundary #4 is closed.**
+
+**Phase 4 is authorized through boundary #5 only.** The High-reasoning Motion and Rendering Specialist will storyboard motion against the approved structures, using the original reference evidence. Free public Ripplix examples may be consulted; paid integrations and generation remain deferred. No production animation or environmental renderer selection is authorized.
+
+**Content review before final project acceptance:** Schedule one dedicated owner review covering professional descriptions, experience highlights, verified outcomes, methodology explanations, project descriptions and statuses, and resource information. Verify against primary factual sources and remove structural placeholders when real copy is approved. This is a later review, not authorization for a rewrite during Phase 4.
+
+### Phase 4 motion storyboard presented (2026-12-05)
+
+The Motion and Rendering Specialist (`openai/gpt-6.2-sol#high`) delivered the [motion specification](../design/phase-4-motion/STORYBOARD.md) and [grayscale review board](../design/phase-4-motion/storyboard.html) after reviewing rendered Phase 3 and Phase 2 evidence from Stripe, Chemistry, New Ventures, and Alethia. Recommendation: **Follow the same line**, with Hybrid About, the anchored and interruptible desktop cascade, and Horizon resolves as the final city reveal within Contact B. Chromium board checks at 1440, 390, and 320px covered treatment selection, direct and reverse steps, keyboard, manual stills, and emulated reduced motion. The board is a prototype; its proposed relative pacing remains subject to review and later performance evidence. No production animation, renderer selection, paid tools, or next-phase work. Boundary #5 remains pending owner approval.
+
+### Independent motion review materials (2026-12-05)
+
+[Review handoff](../design/phase-4-motion/REVIEW.md) indexes the self-contained board, specification, existing filmstrips and interaction checks. Three browser recordings are provided: a live Hybrid About demo and sequence-only playback of the existing Anchored handoff and Horizon resolves filmstrips. Phase 4 remains pending approval at boundary #5.
 
