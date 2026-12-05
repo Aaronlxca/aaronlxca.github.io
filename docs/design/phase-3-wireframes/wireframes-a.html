@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 3 — Wireframes, Wave A (Home · About · Experience) — Luminous Intelligence</title>
+<style>
+  :root{
+    --ink:#2b2b2b; --mid:#5c5c5c; --faint:#8f8f8f; --line:#c9c9c9;
+    --fill:#f1f1f1; --fill2:#e7e7e7; --fill3:#ededed;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fafafa;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:32px 40px 80px}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:-.5px}
+  .pagehead p{color:var(--mid);font-size:14px;max-width:900px;line-height:1.6;margin:4px 0 0}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;margin:18px 0 8px;font-size:12.5px;color:var(--mid)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .sw{display:inline-block;width:26px;height:14px;border:2px dotted #999;background:var(--fill)}
+  .sw.env{background:var(--fill3)}
+  .sw.port{border-style:dashed;background:#fff}
+  .sw.rule{border:none;border-top:1px solid #999;height:0;width:26px}
+  .sw.tile{border:1px solid #999;background:var(--fill2)}
+  .sect{margin-top:56px}
+  .sect>h2{font-size:19px;border-top:2px solid var(--ink);padding-top:10px;margin:0 0 4px}
+  .sect>p.note{color:var(--mid);font-size:13.5px;max-width:900px;line-height:1.55;margin:0 0 14px}
+  .alt{margin-top:34px}
+  .alt>h3{font-size:15.5px;margin:0 0 2px}
+  .cap{font-size:12.5px;color:var(--mid);margin:0 0 10px;max-width:864px;line-height:1.5}
+  .cap b{color:var(--ink)}
+  .duo{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+  .stage{position:relative;overflow:hidden;width:864px;height:calc(var(--h) * .6);background:#fff;outline:1px solid #b5b5b5}
+  .stage.mob{width:312px;height:calc(var(--h) * .8)}
+  .board{width:1440px;transform:scale(.6);transform-origin:0 0;min-height:var(--h);background:#fff;position:relative;font-size:17px;color:var(--ink)}
+  .stage.mob .board{width:390px;transform:scale(.8)}
+  .board-m{width:390px;transform:scale(.8);transform-origin:0 0;min-height:var(--h);background:#fff;position:relative}
+  .stagelab{position:absolute;top:4px;left:8px;z-index:5;font:11px ui-monospace,Menlo,Consolas,monospace;color:#999;letter-spacing:.08em}
+  /* shared board vocabulary */
+  .mono{font-family:ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:#7a7a7a}
+  .hdrph{height:38px;background:var(--fill2);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 64px;gap:24px}
+  .stage.mob .hdrph{padding:0 20px}
+  .hdrph .mono{font-size:11px;color:#9c9c9c}
+  .h1{font-size:60px;font-weight:800;letter-spacing:-1.6px;line-height:1.06;margin:0}
+  .h2{font-size:44px;font-weight:800;letter-spacing:-1.3px;line-height:1.09;margin:0}
+  .h3{font-size:23px;font-weight:750;margin:0}
+  .lead{font-size:20px;line-height:1.58;color:#3d3d3d;margin:0}
+  .body{font-size:16.5px;line-height:1.62;color:#4d4d4d;margin:0}
+  .idline{font-size:22px;color:#4a4a4a;margin:0 0 18px}
+  .idline b{color:var(--ink)}
+  .tick{border-top:1px solid #adadad;position:relative;padding-top:10px}
+  .tick:before{content:"";position:absolute;top:-2px;right:0;width:6px;height:6px;background:#7a7a7a}
+  .rule{border-top:1px solid var(--line)}
+  .vrule{border-left:1px solid var(--line)}
+  .ph{border:2px dotted #9a9a9a;background:var(--fill);display:flex;align-items:center;justify-content:center;text-align:center;color:#909090;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;line-height:1.7;padding:8px}
+  .env{background:var(--fill3);border-style:dotted}
+  .envb{position:absolute;background:var(--fill3);display:flex;align-items:center;justify-content:center;color:#9a9a9a;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-align:center;line-height:1.7;padding:6px}
+  .port{border:2px dashed #9a9a9a;background:#fdfdfd;color:#909090;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;line-height:1.6}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid #8f8f8f;border-radius:6px;padding:13px 24px;font-weight:650;font-size:16px;color:var(--ink);background:#fff}
+  .btnp{background:#3f3f3f;border-color:#3f3f3f;color:#fff}
+  .chip{border:1px solid #a6a6a6;border-radius:999px;padding:7px 15px;font-size:14px;color:var(--mid);background:#fff}
+  .chip.on{background:#3f3f3f;border-color:#3f3f3f;color:#fff}
+  .cfoot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:18px;border-top:1px solid var(--line);padding:16px 64px;color:#8a8a8a;font-size:14.5px}
+  .cfoot .mono{font-size:11.5px}
+  .stage.mob .cfoot{padding:12px 20px;flex-wrap:wrap}
+  .fold{position:absolute;left:0;right:0;border-top:1px dashed #bbb;z-index:4}
+  .fold i{position:absolute;right:8px;top:-16px;font:10.5px ui-monospace,Menlo,Consolas,monospace;color:#aaa;letter-spacing:.06em;font-style:normal}
+  .rail{position:absolute;left:18px;top:120px;display:grid;gap:14px;z-index:3}
+  .rail i{width:12px;height:12px;border:1px solid #999;border-radius:50%}
+  .rail i.on{background:#666;border-color:#666}
+  .navrow{display:flex;align-items:center;gap:26px}
+  .navrow a{color:#7d7d7d;font-size:15px;text-decoration:none}
+  .navrow a.on{color:var(--ink);border-bottom:2px solid #666;padding-bottom:3px}
+  .navrow .btn{padding:9px 16px;font-size:14px}
+  .num{font-size:74px;font-weight:800;letter-spacing:-2px;line-height:1;color:#2f2f2f}
+  .numlab{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7c7c7c;margin-top:8px;line-height:1.6}
+  .trow{display:grid;grid-template-columns:150px 1fr;gap:26px;padding:20px 0}
+  .trow .mono{padding-top:5px}
+</style>
+</head>
+<body>
+<div class="pagehead">
+  <h1>Phase 3 — Wireframes · Wave A</h1>
+  <p>Grayscale structural studies for <b>Home, About, Experience</b> (Wave B: Projects · Resources · Contact follows). Established visual world is inherited and deliberately absent here — these boards resolve content distribution, reading order, grouping, and environmental corridors only. Desktop boards are 1440px wide shown at 60%; mobile boards are 390px wide shown at 80%. Dashed line = first-viewport fold (900px). Real copy from index.html; all “environment corridor” regions reserve space for the evolving valley (artwork is Phase 6).</p>
+  <div class="legend">
+    <span><span class="sw env"></span>environment corridor (valley visibility — reserved)</span>
+    <span><span class="sw"></span>image / media region</span>
+    <span><span class="sw port"></span>reserved portrait (honest placeholder)</span>
+    <span><span class="sw rule"></span>hairline rule (grouping device)</span>
+    <span><span class="sw tile"></span>contained region (dotted = module boundary)</span>
+    <span><span class="sw" style="background:#3f3f3f;border:none"></span>primary action</span>
+  </div>
+</div>
+
+<!-- ============ NAVIGATION (shared across chapters) ============ -->
+<div class="sect">
+  <h2>0 · Proposed navigation structure (shared)</h2>
+  <p class="note">Persistent solid band (Navigation Blue slot in production; gray here) across all chapters and the résumé. Retained: brand mark + wordmark, six chapter links with current-state underline, résumé access, scene-pause, accessible mobile menu, desktop chapter rail (position open — see WIREFRAMES.md), mobile six-step progress.</p>
+
+  <div class="alt"><h3>Nav N1 — desktop</h3>
+    <p class="cap"><b>One persistent band; three wayfinding layers.</b> Header links (top), chapter rail (left edge), chapter footer Next links (inside each board below).</p>
+    <div class="stage" style="--h:900px"><span class="stagelab">desktop · 1440 × 900</span>
+      <div class="board">
+        <div class="hdrph" style="height:76px;padding:0 64px;gap:40px">
+          <b style="font-size:19px;letter-spacing:-.4px">aaron<span style="color:#999">.</span>lozano</b>
+          <div class="navrow" style="gap:30px">
+            <a class="on" href="#">Home</a><a href="#">About</a><a href="#">Experience</a><a href="#">Projects</a><a href="#">Resources</a><a href="#">Contact</a>
+          </div>
+          <span style="flex:1"></span>
+          <span class="btn" style="font-size:13.5px;padding:8px 14px">Pause scene</span>
+          <span class="btn" style="font-size:13.5px;padding:8px 14px">Résumé ↗</span>
+        </div>
+        <div class="envb" style="top:76px;left:0;right:0;bottom:0">environment corridor — full stage behind all chapters (artwork reserved, Phase 6)</div>
+        <div class="rail"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="mono" style="position:absolute;left:44px;top:330px;writing-mode:vertical-rl;letter-spacing:.2em">chapter rail — 6 dots, current filled, labels on hover / focus (open decision: retain or retire)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alt"><h3>Nav N2 — mobile, closed</h3>
+    <p class="cap"><b>Wordmark + menu; six-step progress retained at the bottom edge.</b></p>
+    <div class="duo">
+      <div class="stage mob" style="--h:780px"><span class="stagelab">mobile · 390 × 780</span>
+        <div class="board-m">
+          <div class="hdrph" style="height:60px;padding:0 20px;gap:14px">
+            <b style="font-size:16px">aaron<span style="color:#999">.</span>lozano</b>
+            <span style="flex:1"></span>
+            <span class="btn" style="font-size:12.5px;padding:8px 13px">Menu</span>
+          </div>
+          <div class="envb" style="top:60px;left:0;right:0;bottom:44px">environment corridor — mobile stage (separate edit, Phase 6)</div>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:44px;border-top:1px solid var(--line);background:#fff;display:flex;gap:4px;align-items:center;padding:0 14px">
+            <span style="flex:1;height:4px;background:#3f3f3f"></span><span style="flex:1;height:4px;background:#ddd"></span><span style="flex:1;height:4px;background:#ddd"></span><span style="flex:1;height:4px;background:#ddd"></span><span style="flex:1;height:4px;background:#ddd"></span><span style="flex:1;height:4px;background:#ddd"></span>
+          </div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:780px"><span class="stagelab">mobile · menu open</span>
+        <div class="board-m">
+          <div class="hdrph" style="height:60px;padding:0 20px">
+            <b style="font-size:16px">aaron<span style="color:#999">.</span>lozano</b>
+            <span style="flex:1"></span><span class="btn" style="font-size:12.5px;padding:8px 13px">Close</span>
+          </div>
+          <div style="padding:26px 24px;display:grid;gap:0">
+            <div class="mono" style="padding:0 0 6px">Chapters</div>
+            <div style="display:grid;gap:0">
+              <div class="rule" style="padding:15px 2px;font-size:17px;display:flex;justify-content:space-between"><span style="font-weight:650">Home</span><span class="mono" style="text-transform:none;letter-spacing:0">01</span></div>
+              <div class="rule" style="padding:15px 2px;font-size:17px;display:flex;justify-content:space-between;color:#8a8a8a"><span>About</span><span class="mono" style="text-transform:none;letter-spacing:0">02</span></div>
+              <div class="rule" style="padding:15px 2px;font-size:17px;display:flex;justify-content:space-between;color:#8a8a8a"><span>Experience</span><span class="mono" style="text-transform:none;letter-spacing:0">03</span></div>
+              <div class="rule" style="padding:15px 2px;font-size:17px;display:flex;justify-content:space-between;color:#8a8a8a"><span>Projects</span><span class="mono" style="text-transform:none;letter-spacing:0">04</span></div>
+              <div class="rule" style="padding:15px 2px;font-size:17px;display:flex;justify-content:space-between;color:#8a8a8a"><span>Resources</span><span class="mono" style="text-transform:none;letter-spacing:0">05</span></div>
+              <div class="rule" style="padding:15px 2px;font-size:17px;display:flex;justify-content:space-between;color:#8a8a8a"><span>Contact</span><span class="mono" style="text-transform:none;letter-spacing:0">06</span></div>
+            </div>
+            <div class="tick" style="margin-top:26px;display:flex;gap:12px;align-items:center">
+              <span class="btn" style="font-size:13.5px;padding:9px 14px">Pause scene</span>
+              <span class="btn" style="font-size:13.5px;padding:9px 14px">Résumé ↗</span>
+            </div>
+            <p class="mono" style="margin-top:18px;font-size:11px">Escape closes · focus returns to Menu · destination heading focused on select</p>
+          </div>
+          <div class="envb" style="top:60px;left:0;right:0;bottom:0;opacity:.35;background:#f6f6f6"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HOME ============ -->
+<div class="sect">
+  <h2>1 · Home — bento influence: restrained</h2>
+  <p class="note">Three materially different distributions of the same content: identity line · three-line statement · ~60-word lead · two actions · disciplines · reserved portrait · chapter footer. Chapter 1 of the valley (headwaters) must stay the dominant material in all three.</p>
+
+  <div class="alt"><h3>Home A — open stage · left-anchored reading</h3>
+    <p class="cap"><b>Incumbent recovery.</b> Everything open over the environment; grouping by alignment and rules only; portrait lives inside the corridor. No contained regions at all.</p>
+    <div class="duo">
+      <div class="stage" style="--h:900px"><span class="stagelab">desktop A</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="envb" style="top:38px;left:0;right:0;bottom:64px">environment corridor — headwaters stage · dominant material · valley visible right of reading column</div>
+          <div class="rail"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div style="position:absolute;top:130px;left:100px;width:660px">
+            <p class="idline">Hi, I’m <b>Aarón Lozano.</b></p>
+            <h1 class="h1">Using business &amp; technology for social &amp; environmental impact.</h1>
+            <p class="lead" style="margin-top:26px;max-width:56ch">I work across finance, business strategy and technology—evaluating opportunities, improving business systems and turning complex information into practical decisions. I’m especially interested in applying that work to financial empowerment, renewable energy and more sustainable ways of producing and growing.</p>
+            <div style="display:flex;gap:14px;margin-top:34px">
+              <span class="btn btnp">Explore my work →</span><span class="btn">View my résumé ↗</span>
+            </div>
+            <p class="mono" style="margin-top:34px">Finance · Business strategy · Technology</p>
+          </div>
+          <div class="port" style="position:absolute;right:110px;bottom:150px;width:250px;height:310px"><span>Reserved portrait</span><span class="mono" style="font-size:10px">Image to be added</span></div>
+          <div class="cfoot"><span class="mono">01 / Home</span><span>Investment analysis · Business systems · Sustainable finance</span><span style="font-weight:650">Next: About ↓</span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:780px"><span class="stagelab">mobile A</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div class="envb" style="top:38px;left:0;right:0;bottom:46px">environment corridor — mobile edit (Phase 6)</div>
+          <div style="position:absolute;top:64px;left:20px;right:20px">
+            <p class="idline" style="font-size:17px;margin-bottom:10px">Hi, I’m <b>Aarón Lozano.</b></p>
+            <h1 class="h1" style="font-size:31px">Using business &amp; technology for social &amp; environmental impact.</h1>
+            <p class="lead" style="font-size:14px;margin-top:14px">I work across finance, business strategy and technology—evaluating opportunities, improving business systems and turning complex information into practical decisions.</p>
+            <div style="display:flex;gap:10px;margin-top:16px"><span class="btn btnp" style="font-size:12.5px;padding:10px 16px">Explore my work →</span><span class="btn" style="font-size:12.5px;padding:10px 16px">Résumé ↗</span></div>
+            <p class="mono" style="margin-top:14px;font-size:10px">Finance · Business strategy · Technology</p>
+            <div class="port" style="margin-top:18px;width:140px;height:150px;font-size:9px"><span>Reserved portrait</span></div>
+          </div>
+          <div class="cfoot" style="font-size:11px"><span class="mono" style="font-size:9px">01 / Home</span><span>Next: About ↓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alt"><h3>Home B — bottom-anchored statement</h3>
+    <p class="cap"><b>Chemistry-style anti-centered hero.</b> The corridor owns the upper two-thirds; identity, statement, lead, and actions pin to a bottom rule — reading order reversed (world first, claim second).</p>
+    <div class="duo">
+      <div class="stage" style="--h:900px"><span class="stagelab">desktop B</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="envb" style="top:38px;left:0;right:0;bottom:300px">environment corridor — headwaters stage · owns the first impression · portrait tucked inside it, upper right</div>
+          <div class="port" style="position:absolute;right:120px;top:130px;width:200px;height:250px"><span>Reserved portrait</span><span class="mono" style="font-size:10px">Image to be added</span></div>
+          <div class="rail"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div style="position:absolute;left:100px;right:100px;bottom:64px;border-top:1px solid #adadad;padding-top:30px;display:grid;grid-template-columns:1fr 340px;gap:40px">
+            <div>
+              <p class="idline" style="margin-bottom:12px">Hi, I’m <b>Aarón Lozano.</b></p>
+              <h1 class="h1" style="font-size:52px">Using business &amp; technology for social &amp; environmental impact.</h1>
+              <p class="lead" style="margin-top:18px;font-size:18px;max-width:74ch">I work across finance, business strategy and technology—evaluating opportunities, improving business systems and turning complex information into practical decisions. I’m especially interested in applying that work to financial empowerment, renewable energy and more sustainable ways of producing and growing.</p>
+              <div style="display:flex;gap:14px;margin-top:24px"><span class="btn btnp">Explore my work →</span><span class="btn">View my résumé ↗</span></div>
+            </div>
+            <div class="tick" style="align-self:end">
+              <p class="mono">Finance · Business strategy · Technology</p>
+              <p class="mono" style="margin-top:12px;color:#a5a5a5">01 / Home — Investment analysis · Business systems · Sustainable finance</p>
+            </div>
+          </div>
+          <div class="cfoot"><span class="mono">01 / Home</span><span>Investment analysis · Business systems · Sustainable finance</span><span style="font-weight:650">Next: About ↓</span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:780px"><span class="stagelab">mobile B</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div class="envb" style="top:38px;left:0;right:0;bottom:420px">environment corridor — upper band</div>
+          <div class="port" style="position:absolute;right:20px;top:70px;width:110px;height:130px;font-size:9px"><span>Reserved portrait</span></div>
+          <div style="position:absolute;left:20px;right:20px;bottom:46px;border-top:1px solid #adadad;padding-top:16px">
+            <p class="idline" style="font-size:15px;margin-bottom:8px">Hi, I’m <b>Aarón Lozano.</b></p>
+            <h1 class="h1" style="font-size:27px">Using business &amp; technology for social &amp; environmental impact.</h1>
+            <p class="lead" style="font-size:13px;margin-top:10px">I work across finance, business strategy and technology—evaluating opportunities, improving business systems and turning complex information into practical decisions.</p>
+            <div style="display:flex;gap:10px;margin-top:12px"><span class="btn btnp" style="font-size:12px;padding:9px 14px">Explore my work →</span><span class="btn" style="font-size:12px;padding:9px 14px">Résumé ↗</span></div>
+            <p class="mono" style="margin-top:10px;font-size:9.5px">Finance · Business strategy · Technology</p>
+          </div>
+          <div class="cfoot" style="font-size:10.5px"><span class="mono" style="font-size:9px">01 / Home</span><span>Next: About ↓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alt"><h3>Home C — reading column + annotated rail</h3>
+    <p class="cap"><b>One hairline, two registers.</b> Left column carries the full claim as open type; right rail stacks portrait, disciplines, and chapter mark as annotated (rule-tick) entries — the restrained end of bento: structure from one rule, zero containers.</p>
+    <div class="duo">
+      <div class="stage" style="--h:900px"><span class="stagelab">desktop C</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="envb" style="top:38px;left:0;right:0;bottom:64px">environment corridor — headwaters stage · visible through the rail (rail entries are transparent, no boxes)</div>
+          <div class="rail"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div style="position:absolute;top:140px;left:100px;width:760px">
+            <p class="idline">Hi, I’m <b>Aarón Lozano.</b></p>
+            <h1 class="h1">Using business &amp; technology for social &amp; environmental impact.</h1>
+            <p class="lead" style="margin-top:26px">I work across finance, business strategy and technology—evaluating opportunities, improving business systems and turning complex information into practical decisions. I’m especially interested in applying that work to financial empowerment, renewable energy and more sustainable ways of producing and growing.</p>
+            <div style="display:flex;gap:14px;margin-top:34px"><span class="btn btnp">Explore my work →</span><span class="btn">View my résumé ↗</span></div>
+          </div>
+          <div style="position:absolute;top:150px;bottom:130px;left:960px;width:1px;background:var(--line)"></div>
+          <div style="position:absolute;top:150px;right:96px;width:300px;display:grid;gap:34px">
+            <div class="port" style="width:230px;height:280px"><span>Reserved portrait</span><span class="mono" style="font-size:10px">Image to be added</span></div>
+            <div class="tick"><p class="mono">Finance · Business strategy · Technology</p></div>
+            <div class="tick"><p class="mono">01 / Home</p><p class="body" style="font-size:14px;margin-top:6px;color:#8a8a8a">Investment analysis · Business systems · Sustainable finance</p></div>
+          </div>
+          <div class="cfoot"><span class="mono">01 / Home</span><span></span><span style="font-weight:650">Next: About ↓</span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:780px"><span class="stagelab">mobile C</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div class="envb" style="top:38px;left:0;right:0;bottom:46px">environment corridor</div>
+          <div style="position:absolute;top:64px;left:20px;right:20px">
+            <p class="idline" style="font-size:16px;margin-bottom:10px">Hi, I’m <b>Aarón Lozano.</b></p>
+            <h1 class="h1" style="font-size:28px">Using business &amp; technology for social &amp; environmental impact.</h1>
+            <p class="lead" style="font-size:13.5px;margin-top:12px">I work across finance, business strategy and technology—evaluating opportunities, improving business systems and turning complex information into practical decisions.</p>
+            <div style="display:flex;gap:10px;margin-top:14px"><span class="btn btnp" style="font-size:12px;padding:9px 14px">Explore my work →</span><span class="btn" style="font-size:12px;padding:9px 14px">Résumé ↗</span></div>
+            <div class="tick" style="margin-top:18px"><p class="mono" style="font-size:9.5px">Finance · Business strategy · Technology</p></div>
+            <div class="port" style="margin-top:16px;width:130px;height:150px;font-size:9px"><span>Reserved portrait</span></div>
+          </div>
+          <div class="cfoot" style="font-size:10.5px"><span class="mono" style="font-size:9px">01 / Home</span><span>Next: About ↓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div class="sect">
+  <h2>2 · About — bento influence: moderate</h2>
+  <p class="note">Same content, three distributions: full heading · opening biography · methodology (selector + terrain figure + three steps) · two continuation paragraphs. The incumbent’s radio-selector interaction is retained in all three; only its placement changes.</p>
+
+  <div class="alt"><h3>About A — editorial split · rules only</h3>
+    <p class="cap"><b>Biography and methodology as two open regions divided by one vertical hairline.</b> Methodology grouped by annotated rules (rule + end-tick headers, hairline step rows) — zero containers; corridor runs the outer edge.</p>
+    <div class="duo">
+      <div class="stage" style="--h:1420px"><span class="stagelab">desktop A</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="envb" style="top:38px;right:0;width:170px;bottom:64px;border-left:1px dashed #bbb">environment corridor — watershed traces · runs the outer edge</div>
+          <div class="fold" style="top:900px"><i>first-viewport fold · chapter scrolls internally</i></div>
+          <div style="position:absolute;top:96px;left:100px;width:820px">
+            <h2 class="h2">I like figuring out how things fit together.</h2>
+            <p class="lead" style="margin-top:24px;max-width:64ch">My journey into finance began with curiosity. While exploring entrepreneurship and digital businesses, I discovered trading and cryptocurrencies. What started as an interest in financial markets became a fascination with analysis, complexity, and how deeply finance connects to nearly every aspect of a business. That curiosity eventually led me to pursue a degree in Finance and Banking.</p>
+            <div class="rule" style="margin:38px 0 30px"></div>
+            <p class="body" style="max-width:66ch">My perspective changed while developing <b>La Camelia</b>, a university venture project that became a competition entry. Coming from a family of cattle farmers and having grown up surrounded by Colorado's natural landscapes, I was drawn to the possibility of building businesses that could be financially viable while improving people's livelihoods and respecting the environment.</p>
+            <p class="body" style="margin-top:20px;max-width:66ch">Today, I approach problems as interconnected systems. I enjoy breaking them down, understanding how their components interact, and developing solutions that bring the bigger picture into focus. Just as importantly, I enjoy working with people—communicating the story behind the numbers, coordinating ideas, and helping turn a strategy into something tangible.</p>
+            <p class="body" style="margin-top:20px;max-width:66ch">I'm particularly interested in where finance and technology can create meaningful opportunities, from making financial services more accessible and understandable to advancing clean energy and regenerative production systems.</p>
+          </div>
+          <div style="position:absolute;top:96px;left:1030px;width:240px">
+            <div class="tick"><p class="mono">How I approach a problem</p></div>
+            <p class="mono" style="margin-top:14px;color:#a5a5a5">Explore the terrain</p>
+            <div style="display:flex;gap:8px;margin-top:12px"><span class="chip on" style="font-size:11px;padding:6px 10px">Break it down</span><span class="chip" style="font-size:11px;padding:6px 10px">Connect</span><span class="chip" style="font-size:11px;padding:6px 10px">Take action</span></div>
+            <div class="ph" style="margin-top:18px;height:230px;width:240px">terrain / strata figure<br>image region</div>
+            <div class="rule" style="margin-top:22px"></div>
+            <div class="rule" style="padding:16px 0"><b style="font-size:15px">Break it down</b><p class="body" style="font-size:13.5px;margin-top:4px">Understand the problem, investigate its components, challenge assumptions.</p></div>
+            <div class="rule" style="padding:16px 0"><b style="font-size:15px">Connect the pieces</b><p class="body" style="font-size:13.5px;margin-top:4px">Map relationships, identify dependencies, see system-wide effects.</p></div>
+            <div class="rule" style="padding:16px 0"><b style="font-size:15px">Turn understanding into action</b><p class="body" style="font-size:13.5px;margin-top:4px">Develop a practical strategy, communicate the reasoning, coordinate implementation.</p></div>
+          </div>
+          <div class="cfoot"><span class="mono">02 / About</span><span></span><span style="font-weight:650">Next: Experience ↓</span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:1720px"><span class="stagelab">mobile A</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div style="padding:26px 20px 70px">
+            <h2 class="h2" style="font-size:27px">I like figuring out how things fit together.</h2>
+            <p class="lead" style="font-size:13.5px;margin-top:14px">My journey into finance began with curiosity. While exploring entrepreneurship and digital businesses, I discovered trading and cryptocurrencies. What started as an interest in financial markets became a fascination with analysis, complexity, and how deeply finance connects to nearly every aspect of a business. That curiosity eventually led me to pursue a degree in Finance and Banking.</p>
+            <div class="envb" style="position:static;margin:22px 0;height:70px;border:1px dashed #bbb">environment corridor — band</div>
+            <div class="tick"><p class="mono" style="font-size:9.5px">How I approach a problem</p></div>
+            <p class="mono" style="margin-top:10px;font-size:9px;color:#a5a5a5">Explore the terrain</p>
+            <div style="display:flex;gap:7px;margin-top:10px"><span class="chip on" style="font-size:10px;padding:6px 9px">Break it down</span><span class="chip" style="font-size:10px;padding:6px 9px">Connect</span><span class="chip" style="font-size:10px;padding:6px 9px">Take action</span></div>
+            <div class="ph" style="margin-top:12px;height:150px">terrain / strata figure</div>
+            <div class="rule" style="margin-top:14px"></div>
+            <div class="rule" style="padding:12px 0"><b style="font-size:13.5px">Break it down</b><p class="body" style="font-size:11.5px;margin-top:3px">Understand the problem, investigate its components, challenge assumptions.</p></div>
+            <div class="rule" style="padding:12px 0"><b style="font-size:13.5px">Connect the pieces</b><p class="body" style="font-size:11.5px;margin-top:3px">Map relationships, identify dependencies, see system-wide effects.</p></div>
+            <div class="rule" style="padding:12px 0"><b style="font-size:13.5px">Turn understanding into action</b><p class="body" style="font-size:11.5px;margin-top:3px">Develop a practical strategy, communicate the reasoning, coordinate implementation.</p></div>
+            <div class="rule" style="margin:18px 0"></div>
+            <p class="body" style="font-size:12.5px">My perspective changed while developing <b>La Camelia</b>, a university venture project that became a competition entry. Coming from a family of cattle farmers and having grown up surrounded by Colorado's natural landscapes, I was drawn to the possibility of building businesses that could be financially viable while improving people's livelihoods and respecting the environment.</p>
+            <p class="body" style="font-size:12.5px;margin-top:12px">Today, I approach problems as interconnected systems. I enjoy breaking them down, understanding how their components interact, and developing solutions that bring the bigger picture into focus. Just as importantly, I enjoy working with people—communicating the story behind the numbers, coordinating ideas, and helping turn a strategy into something tangible.</p>
+            <p class="body" style="font-size:12.5px;margin-top:12px">I'm particularly interested in where finance and technology can create meaningful opportunities, from making financial services more accessible and understandable to advancing clean energy and regenerative production systems.</p>
+          </div>
+          <div class="cfoot" style="font-size:10.5px"><span class="mono" style="font-size:9px">02 / About</span><span>Next: Experience ↓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alt"><h3>About B — interleaved narrative stream</h3>
+    <p class="cap"><b>One reading flow, full-width methodology band.</b> Opening biography → horizontal three-step band (steps as open columns on hairlines, terrain figure beside) → continuation split across a central corridor. The methodology becomes the chapter’s middle movement instead of a side region.</p>
+    <div class="duo">
+      <div class="stage" style="--h:1380px"><span class="stagelab">desktop B</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="fold" style="top:900px"><i>first-viewport fold</i></div>
+          <div style="position:absolute;top:96px;left:100px;width:900px">
+            <h2 class="h2">I like figuring out how things fit together.</h2>
+            <p class="lead" style="margin-top:22px;max-width:70ch">My journey into finance began with curiosity. While exploring entrepreneurship and digital businesses, I discovered trading and cryptocurrencies. What started as an interest in financial markets became a fascination with analysis, complexity, and how deeply finance connects to nearly every aspect of a business. That curiosity eventually led me to pursue a degree in Finance and Banking.</p>
+          </div>
+          <div style="position:absolute;top:430px;left:100px;right:100px">
+            <div class="tick" style="display:flex;justify-content:space-between;align-items:baseline">
+              <p class="mono">How I approach a problem — Explore the terrain</p>
+              <span style="display:flex;gap:8px"><span class="chip on" style="font-size:11px;padding:6px 10px">Break it down</span><span class="chip" style="font-size:11px;padding:6px 10px">Connect</span><span class="chip" style="font-size:11px;padding:6px 10px">Take action</span></span>
+            </div>
+            <div style="display:grid;grid-template-columns:300px 1fr 1fr 1fr;gap:0;margin-top:24px">
+              <div class="ph" style="height:300px;margin-right:28px">terrain / strata figure<br>image region</div>
+              <div style="border-left:1px solid var(--line);padding:6px 26px"><b style="font-size:16px">Break it down</b><p class="body" style="font-size:14px;margin-top:8px">Understand the problem, investigate its individual components, and challenge the assumptions behind it.</p></div>
+              <div style="border-left:1px solid var(--line);padding:6px 26px"><b style="font-size:16px">Connect the pieces</b><p class="body" style="font-size:14px;margin-top:8px">Map relationships, identify dependencies, and understand how changes in one part affect the larger system.</p></div>
+              <div style="border-left:1px solid var(--line);padding:6px 26px"><b style="font-size:16px">Turn understanding into action</b><p class="body" style="font-size:14px;margin-top:8px">Develop a practical strategy, communicate the reasoning behind it, and help coordinate its implementation.</p></div>
+            </div>
+          </div>
+          <div style="position:absolute;top:850px;left:100px;right:100px;display:grid;grid-template-columns:1fr 120px 1fr">
+            <p class="body" style="max-width:56ch">My perspective changed while developing <b>La Camelia</b>, a university venture project that became a competition entry. Coming from a family of cattle farmers and having grown up surrounded by Colorado's natural landscapes, I was drawn to the possibility of building businesses that could be financially viable while improving people's livelihoods and respecting the environment. The intersection of finance, science, technology, and human welfare made the challenge all the more fascinating.</p>
+            <div class="envb" style="position:static;border:1px dashed #bbb">environment corridor</div>
+            <p class="body" style="max-width:56ch;justify-self:end">Today, I approach problems as interconnected systems. I enjoy breaking them down, understanding how their components interact, and developing solutions that bring the bigger picture into focus. Just as importantly, I enjoy working with people—communicating the story behind the numbers, coordinating ideas, and helping turn a strategy into something tangible.<br><br>I'm particularly interested in where finance and technology can create meaningful opportunities, from making financial services more accessible and understandable to advancing clean energy and regenerative production systems.</p>
+          </div>
+          <div class="cfoot"><span class="mono">02 / About</span><span></span><span style="font-weight:650">Next: Experience ↓</span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:1660px"><span class="stagelab">mobile B</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div style="padding:24px 20px 70px">
+            <h2 class="h2" style="font-size:26px">I like figuring out how things fit together.</h2>
+            <p class="lead" style="font-size:13px;margin-top:12px">My journey into finance began with curiosity. While exploring entrepreneurship and digital businesses, I discovered trading and cryptocurrencies. What started as an interest in financial markets became a fascination with analysis, complexity, and how deeply finance connects to nearly every aspect of a business. That curiosity eventually led me to pursue a degree in Finance and Banking.</p>
+            <div class="tick" style="margin-top:20px"><p class="mono" style="font-size:9px">How I approach a problem — Explore the terrain</p></div>
+            <div style="display:flex;gap:6px;margin-top:10px"><span class="chip on" style="font-size:9.5px;padding:5px 8px">Break it down</span><span class="chip" style="font-size:9.5px;padding:5px 8px">Connect</span><span class="chip" style="font-size:9.5px;padding:5px 8px">Take action</span></div>
+            <div class="ph" style="margin-top:12px;height:140px">terrain / strata figure</div>
+            <div class="rule" style="padding:12px 0"><b style="font-size:13px">Break it down</b><p class="body" style="font-size:11.5px;margin-top:3px">Understand the problem, investigate its components, challenge assumptions.</p></div>
+            <div class="rule" style="padding:12px 0"><b style="font-size:13px">Connect the pieces</b><p class="body" style="font-size:11.5px;margin-top:3px">Map relationships, identify dependencies, see system-wide effects.</p></div>
+            <div class="rule" style="padding:12px 0"><b style="font-size:13px">Turn understanding into action</b><p class="body" style="font-size:11.5px;margin-top:3px">Develop a practical strategy, communicate the reasoning, coordinate implementation.</p></div>
+            <div class="envb" style="position:static;margin:16px 0;height:60px;border:1px dashed #bbb">environment corridor</div>
+            <p class="body" style="font-size:12.5px">My perspective changed while developing <b>La Camelia</b>… The intersection of finance, science, technology, and human welfare made the challenge all the more fascinating.</p>
+            <p class="body" style="font-size:12.5px;margin-top:10px">Today, I approach problems as interconnected systems. I enjoy breaking them down, understanding how their components interact, and developing solutions that bring the bigger picture into focus. Just as importantly, I enjoy working with people—communicating the story behind the numbers, coordinating ideas, and helping turn a strategy into something tangible.</p>
+            <p class="body" style="font-size:12.5px;margin-top:10px">I'm particularly interested in where finance and technology can create meaningful opportunities…</p>
+          </div>
+          <div class="cfoot" style="font-size:10.5px"><span class="mono" style="font-size:9px">02 / About</span><span>Next: Experience ↓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alt"><h3>About C — bento field</h3>
+    <p class="cap"><b>The contained end of “moderate.”</b> Methodology as a dotted mosaic (one tall figure region + three step regions); biography stays fully open; a corridor splits the continuation columns. Open text and contained modules share one alignment grid.</p>
+    <div class="duo">
+      <div class="stage" style="--h:1420px"><span class="stagelab">desktop C</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="fold" style="top:900px"><i>first-viewport fold</i></div>
+          <div style="position:absolute;top:96px;left:100px;width:700px">
+            <h2 class="h2">I like figuring out how things fit together.</h2>
+            <p class="lead" style="margin-top:24px;max-width:60ch">My journey into finance began with curiosity. While exploring entrepreneurship and digital businesses, I discovered trading and cryptocurrencies. What started as an interest in financial markets became a fascination with analysis, complexity, and how deeply finance connects to nearly every aspect of a business. That curiosity eventually led me to pursue a degree in Finance and Banking.</p>
+          </div>
+          <div style="position:absolute;top:96px;left:880px;right:110px">
+            <div class="tick"><p class="mono">How I approach a problem — Explore the terrain</p>
+              <span style="display:flex;gap:7px;margin-top:10px"><span class="chip on" style="font-size:10.5px;padding:5px 9px">Break it down</span><span class="chip" style="font-size:10.5px;padding:5px 9px">Connect</span><span class="chip" style="font-size:10.5px;padding:5px 9px">Take action</span></span>
+            </div>
+            <div style="display:grid;grid-template-columns:230px 1fr;gap:14px;margin-top:18px">
+              <div class="ph" style="height:420px">terrain / strata figure<br>tall image region</div>
+              <div style="display:grid;gap:14px">
+                <div class="ph" style="height:130px;padding:14px;text-align:left;align-items:start;justify-content:start"><b style="font-size:15px;color:#5c5c5c;text-transform:none;letter-spacing:0;font-family:system-ui">Break it down</b><p style="font-family:system-ui;text-transform:none;letter-spacing:0;font-size:12.5px;color:#7d7d7d;margin:6px 0 0;line-height:1.5">Understand the problem, investigate its components, challenge assumptions.</p></div>
+                <div class="ph" style="height:130px;padding:14px;text-align:left;align-items:start;justify-content:start"><b style="font-size:15px;color:#5c5c5c;text-transform:none;letter-spacing:0;font-family:system-ui">Connect the pieces</b><p style="font-family:system-ui;text-transform:none;letter-spacing:0;font-size:12.5px;color:#7d7d7d;margin:6px 0 0;line-height:1.5">Map relationships, identify dependencies, see system-wide effects.</p></div>
+                <div class="ph" style="height:130px;padding:14px;text-align:left;align-items:start;justify-content:start"><b style="font-size:15px;color:#5c5c5c;text-transform:none;letter-spacing:0;font-family:system-ui">Turn understanding into action</b><p style="font-family:system-ui;text-transform:none;letter-spacing:0;font-size:12.5px;color:#7d7d7d;margin:6px 0 0;line-height:1.5">Develop a practical strategy, communicate the reasoning, coordinate implementation.</p></div>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute;top:760px;left:100px;right:110px">
+            <div class="rule" style="margin-bottom:34px"></div>
+            <div style="display:grid;grid-template-columns:1fr 140px 1fr">
+              <p class="body" style="max-width:54ch">My perspective changed while developing <b>La Camelia</b>, a university venture project that became a competition entry. Coming from a family of cattle farmers and having grown up surrounded by Colorado's natural landscapes, I was drawn to the possibility of building businesses that could be financially viable while improving people's livelihoods and respecting the environment. The intersection of finance, science, technology, and human welfare made the challenge all the more fascinating.</p>
+              <div class="envb" style="position:static;border:1px dashed #bbb">environment corridor — watershed</div>
+              <div><p class="body" style="max-width:54ch;justify-self:end">Today, I approach problems as interconnected systems. I enjoy breaking them down, understanding how their components interact, and developing solutions that bring the bigger picture into focus. Just as importantly, I enjoy working with people—communicating the story behind the numbers, coordinating ideas, and helping turn a strategy into something tangible.</p>
+              <p class="body" style="max-width:54ch;justify-self:end;margin-top:18px">I'm particularly interested in where finance and technology can create meaningful opportunities, from making financial services more accessible and understandable to advancing clean energy and regenerative production systems.</p></div>
+            </div>
+          </div>
+          <div class="cfoot"><span class="mono">02 / About</span><span></span><span style="font-weight:650">Next: Experience ↓</span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:1700px"><span class="stagelab">mobile C</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div style="padding:24px 20px 70px">
+            <h2 class="h2" style="font-size:26px">I like figuring out how things fit together.</h2>
+            <p class="lead" style="font-size:13px;margin-top:12px">My journey into finance began with curiosity. While exploring entrepreneurship and digital businesses, I discovered trading and cryptocurrencies… That curiosity eventually led me to pursue a degree in Finance and Banking.</p>
+            <div class="tick" style="margin-top:18px"><p class="mono" style="font-size:9px">How I approach a problem</p></div>
+            <div style="display:flex;gap:6px;margin-top:9px"><span class="chip on" style="font-size:9.5px;padding:5px 8px">Break it down</span><span class="chip" style="font-size:9.5px;padding:5px 8px">Connect</span><span class="chip" style="font-size:9.5px;padding:5px 8px">Take action</span></div>
+            <div class="ph" style="margin-top:12px;height:150px">terrain figure — tall region</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+              <div class="ph" style="height:86px;padding:9px;font-size:8.5px"><span style="font-family:system-ui;text-transform:none;letter-spacing:0;font-size:11px;color:#5c5c5c;font-weight:700">Break it down</span></div>
+              <div class="ph" style="height:86px;padding:9px;font-size:8.5px"><span style="font-family:system-ui;text-transform:none;letter-spacing:0;font-size:11px;color:#5c5c5c;font-weight:700">Connect the pieces</span></div>
+            </div>
+            <div class="ph" style="height:86px;margin-top:10px;padding:9px"><span style="font-family:system-ui;text-transform:none;letter-spacing:0;font-size:11px;color:#5c5c5c;font-weight:700">Turn understanding into action</span></div>
+            <div class="envb" style="position:static;margin:18px 0;height:60px;border:1px dashed #bbb">environment corridor</div>
+            <p class="body" style="font-size:12.5px">My perspective changed while developing <b>La Camelia</b>… The intersection of finance, science, technology, and human welfare made the challenge all the more fascinating.</p>
+            <p class="body" style="font-size:12.5px;margin-top:10px">Today, I approach problems as interconnected systems… Just as importantly, I enjoy working with people—communicating the story behind the numbers, coordinating ideas, and helping turn a strategy into something tangible.</p>
+            <p class="body" style="font-size:12.5px;margin-top:10px">I'm particularly interested in where finance and technology can create meaningful opportunities…</p>
+          </div>
+          <div class="cfoot" style="font-size:10.5px"><span class="mono" style="font-size:9px">02 / About</span><span>Next: Experience ↓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ EXPERIENCE ============ -->
+<div class="sect">
+  <h2>3 · Experience — bento influence: strong</h2>
+  <p class="note">Same content, three evidence architectures: heading · ~25-word lead · résumé action · four-role chronology · the 65 / 35 / 25 Navigator funnel (exact wording preserved — venture-evaluation workflow, never investment results). The funnel is an independent analytical region in all three; only its placement changes.</p>
+
+  <div class="alt"><h3>Experience A — chronology spine + monument region</h3>
+    <p class="cap"><b>Quiet-monument evidence.</b> Chronology open at left with hairline rows and mono dates; the three counts stand as large open numerals over a corridor at right — an independent analytical region, no stat-cards.</p>
+    <div class="duo">
+      <div class="stage" style="--h:1500px"><span class="stagelab">desktop A</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="envb" style="top:38px;left:880px;right:0;bottom:64px;border-left:1px dashed #bbb">environment corridor — foundations, pathways, bridges · numerals stand open over it</div>
+          <div class="fold" style="top:900px"><i>first-viewport fold</i></div>
+          <div style="position:absolute;top:96px;left:100px;width:720px">
+            <h2 class="h2">Work that connects strategy with reality.</h2>
+            <p class="lead" style="margin-top:20px;max-width:58ch">From investment-readiness processes to SME financial systems and operational analysis, my experience combines financial judgment with practical execution.</p>
+            <div style="margin-top:22px"><span class="btn">Explore full résumé ↗</span></div>
+            <div class="rule" style="margin-top:36px"></div>
+            <div class="trow" style="border-bottom:1px solid var(--line)"><span class="mono">2026–Present</span><div><h3 class="h3">Teleperformance</h3><p class="body" style="color:#7d7d7d;margin-top:2px">Customer Experience Subject Matter Expert &amp; Coach</p><p class="body" style="font-size:14.5px;margin-top:6px">Operational investigation, structured incident reporting, team guidance and recurring-issue analysis.</p></div></div>
+            <div class="trow" style="border-bottom:1px solid var(--line)"><span class="mono">2022–Present</span><div><h3 class="h3">Independent consulting</h3><p class="body" style="color:#7d7d7d;margin-top:2px">Strategic Finance &amp; Technology · Project-based</p><p class="body" style="font-size:14.5px;margin-top:6px">SME cash-flow and working-capital analysis, financial reporting, and practical process improvement.</p></div></div>
+            <div class="trow" style="border-bottom:1px solid var(--line)"><span class="mono">2021–2023</span><div><h3 class="h3">SVX Mexico</h3><p class="body" style="color:#7d7d7d;margin-top:2px">Product Manager &amp; Investment Analyst</p><p class="body" style="font-size:14.5px;margin-top:6px">Led the Sustainable Investments Navigator, supported venture assessments and investment readiness, and produced institutional reporting.</p></div></div>
+            <div class="trow"><span class="mono">2020–2021</span><div><h3 class="h3">SVX Mexico</h3><p class="body" style="color:#7d7d7d;margin-top:2px">Fellow · Research &amp; Investor Relations Support</p><p class="body" style="font-size:14.5px;margin-top:6px">Contributed to financial reviews, research, and early Navigator development.</p></div></div>
+          </div>
+          <div style="position:absolute;top:110px;left:1000px;right:120px">
+            <div class="tick"><p class="mono">SVX Mexico — Sustainable Investments Navigator</p></div>
+            <div class="rule" style="margin-top:34px"></div>
+            <div style="padding:26px 0;border-bottom:1px solid var(--line)"><div class="num">65</div><p class="numlab">ventures entered the evaluation workflow</p></div>
+            <div style="padding:26px 0;border-bottom:1px solid var(--line)"><div class="num">35</div><p class="numlab">received deeper assessments</p></div>
+            <div style="padding:26px 0"><div class="num">25</div><p class="numlab">vetted ventures published</p></div>
+            <p class="mono" style="margin-top:26px;color:#b0b0b0;font-size:10.5px">venture-evaluation workflow — not investment results</p>
+          </div>
+          <div class="cfoot"><span class="mono">03 / Experience</span><span></span><span style="font-weight:650">Next: Projects ↓</span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:1840px"><span class="stagelab">mobile A</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div style="padding:24px 20px 70px">
+            <h2 class="h2" style="font-size:25px">Work that connects strategy with reality.</h2>
+            <p class="lead" style="font-size:12.5px;margin-top:10px">From investment-readiness processes to SME financial systems and operational analysis, my experience combines financial judgment with practical execution.</p>
+            <div style="margin-top:12px"><span class="btn" style="font-size:11px;padding:9px 13px">Explore full résumé ↗</span></div>
+            <div class="tick" style="margin-top:20px"><p class="mono" style="font-size:8.5px">SVX Mexico — Sustainable Investments Navigator</p></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px">
+              <div><div class="num" style="font-size:34px">65</div><p class="numlab" style="font-size:7.5px;margin-top:4px">ventures entered the workflow</p></div>
+              <div style="border-left:1px solid var(--line);padding-left:8px"><div class="num" style="font-size:34px">35</div><p class="numlab" style="font-size:7.5px;margin-top:4px">received deeper assessments</p></div>
+              <div style="border-left:1px solid var(--line);padding-left:8px"><div class="num" style="font-size:34px">25</div><p class="numlab" style="font-size:7.5px;margin-top:4px">vetted ventures published</p></div>
+            </div>
+            <div class="envb" style="position:static;margin:18px 0;height:60px;border:1px dashed #bbb">environment corridor</div>
+            <div class="rule"></div>
+            <div class="trow" style="grid-template-columns:1fr;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="font-size:8.5px">2026–Present</span><div><b style="font-size:13.5px">Teleperformance</b><p class="body" style="font-size:11.5px;color:#7d7d7d">Customer Experience Subject Matter Expert &amp; Coach</p><p class="body" style="font-size:11.5px;margin-top:3px">Operational investigation, structured incident reporting, team guidance and recurring-issue analysis.</p></div></div>
+            <div class="trow" style="grid-template-columns:1fr;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="font-size:8.5px">2022–Present</span><div><b style="font-size:13.5px">Independent consulting</b><p class="body" style="font-size:11.5px;color:#7d7d7d">Strategic Finance &amp; Technology · Project-based</p><p class="body" style="font-size:11.5px;margin-top:3px">SME cash-flow and working-capital analysis, financial reporting, and practical process improvement.</p></div></div>
+            <div class="trow" style="grid-template-columns:1fr;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="font-size:8.5px">2021–2023</span><div><b style="font-size:13.5px">SVX Mexico</b><p class="body" style="font-size:11.5px;color:#7d7d7d">Product Manager &amp; Investment Analyst</p><p class="body" style="font-size:11.5px;margin-top:3px">Led the Sustainable Investments Navigator, supported venture assessments and investment readiness, and produced institutional reporting.</p></div></div>
+            <div class="trow" style="grid-template-columns:1fr;gap:4px;padding:14px 0"><span class="mono" style="font-size:8.5px">2020–2021</span><div><b style="font-size:13.5px">SVX Mexico</b><p class="body" style="font-size:11.5px;color:#7d7d7d">Fellow · Research &amp; Investor Relations Support</p><p class="body" style="font-size:11.5px;margin-top:3px">Contributed to financial reviews, research, and early Navigator development.</p></div></div>
+          </div>
+          <div class="cfoot" style="font-size:10.5px"><span class="mono" style="font-size:9px">03 / Experience</span><span>Next: Projects ↓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alt"><h3>Experience B — funnel band + asymmetric role grid</h3>
+    <p class="cap"><b>Evidence as a horizontal reading.</b> The 65 → 35 → 25 funnel reads left-to-right under the heading as one annotated band; roles compose into an asymmetric 7/5 grid below, spans varying by role weight. The strongest bento of the three.</p>
+    <div class="duo">
+      <div class="stage" style="--h:1480px"><span class="stagelab">desktop B</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="fold" style="top:900px"><i>first-viewport fold</i></div>
+          <div style="position:absolute;top:96px;left:100px;right:100px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end">
+            <div>
+              <h2 class="h2">Work that connects strategy with reality.</h2>
+              <p class="lead" style="margin-top:18px;max-width:64ch">From investment-readiness processes to SME financial systems and operational analysis, my experience combines financial judgment with practical execution.</p>
+            </div>
+            <span class="btn" style="margin-bottom:6px">Explore full résumé ↗</span>
+          </div>
+          <div style="position:absolute;top:400px;left:100px;right:100px">
+            <div class="tick"><p class="mono">SVX Mexico — Sustainable Investments Navigator · evaluation workflow</p></div>
+            <div style="display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr;align-items:center;margin-top:26px">
+              <div><div class="num">65</div><p class="numlab">ventures entered the evaluation workflow</p></div>
+              <div style="height:1px;background:#adadad"></div>
+              <div><div class="num">35</div><p class="numlab">received deeper assessments</p></div>
+              <div style="height:1px;background:#adadad"></div>
+              <div><div class="num">25</div><p class="numlab">vetted ventures published</p></div>
+            </div>
+            <p class="mono" style="margin-top:20px;color:#b0b0b0;font-size:10.5px">venture-evaluation workflow — not investment results</p>
+          </div>
+          <div class="envb" style="position:absolute;top:640px;left:0;right:0;height:110px;border-top:1px dashed #bbb;border-bottom:1px dashed #bbb">environment corridor — foundations, pathways, bridges (full-width band between evidence and history)</div>
+          <div style="position:absolute;top:830px;left:100px;right:100px">
+            <div style="display:grid;grid-template-columns:7fr 5fr;border-top:1px solid var(--line)">
+              <div style="padding:26px 34px 26px 0;border-right:1px solid var(--line)"><span class="mono">2026–Present</span><h3 class="h3" style="margin-top:8px">Teleperformance</h3><p class="body" style="color:#7d7d7d;margin-top:2px">Customer Experience Subject Matter Expert &amp; Coach</p><p class="body" style="font-size:14.5px;margin-top:8px">Operational investigation, structured incident reporting, team guidance and recurring-issue analysis.</p></div>
+              <div style="padding:26px 0 26px 34px"><span class="mono">2022–Present</span><h3 class="h3" style="margin-top:8px">Independent consulting</h3><p class="body" style="color:#7d7d7d;margin-top:2px">Strategic Finance &amp; Technology · Project-based</p><p class="body" style="font-size:14.5px;margin-top:8px">SME cash-flow and working-capital analysis, financial reporting, and practical process improvement.</p></div>
+            </div>
+            <div style="display:grid;grid-template-columns:5fr 7fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+              <div style="padding:26px 34px 26px 0;border-right:1px solid var(--line)"><span class="mono">2021–2023</span><h3 class="h3" style="margin-top:8px">SVX Mexico</h3><p class="body" style="color:#7d7d7d;margin-top:2px">Product Manager &amp; Investment Analyst</p><p class="body" style="font-size:14.5px;margin-top:8px">Led the Sustainable Investments Navigator, supported venture assessments and investment readiness, and produced institutional reporting.</p></div>
+              <div style="padding:26px 0 26px 34px"><span class="mono">2020–2021</span><h3 class="h3" style="margin-top:8px">SVX Mexico</h3><p class="body" style="color:#7d7d7d;margin-top:2px">Fellow · Research &amp; Investor Relations Support</p><p class="body" style="font-size:14.5px;margin-top:8px">Contributed to financial reviews, research, and early Navigator development.</p></div>
+            </div>
+          </div>
+          <div class="cfoot"><span class="mono">03 / Experience</span><span></span><span style="font-weight:650">Next: Projects ↓</span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:1800px"><span class="stagelab">mobile B</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div style="padding:24px 20px 70px">
+            <h2 class="h2" style="font-size:25px">Work that connects strategy with reality.</h2>
+            <p class="lead" style="font-size:12.5px;margin-top:10px">From investment-readiness processes to SME financial systems and operational analysis, my experience combines financial judgment with practical execution.</p>
+            <div style="margin-top:12px"><span class="btn" style="font-size:11px;padding:9px 13px">Explore full résumé ↗</span></div>
+            <div class="tick" style="margin-top:20px"><p class="mono" style="font-size:8.5px">SVX Mexico — Navigator · evaluation workflow</p></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:12px">
+              <div><div class="num" style="font-size:34px">65</div><p class="numlab" style="font-size:7.5px;margin-top:4px">entered the workflow</p></div>
+              <div style="border-left:1px solid var(--line);padding-left:6px"><div class="num" style="font-size:34px">35</div><p class="numlab" style="font-size:7.5px;margin-top:4px">deeper assessments</p></div>
+              <div style="border-left:1px solid var(--line);padding-left:6px"><div class="num" style="font-size:34px">25</div><p class="numlab" style="font-size:7.5px;margin-top:4px">vetted published</p></div>
+            </div>
+            <div class="envb" style="position:static;margin:16px 0;height:60px;border:1px dashed #bbb">environment corridor</div>
+            <div class="rule" style="padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="font-size:8.5px">2026–Present</span><b style="display:block;font-size:13.5px;margin-top:4px">Teleperformance</b><p class="body" style="font-size:11px;color:#7d7d7d">Customer Experience Subject Matter Expert &amp; Coach</p></div>
+            <div class="rule" style="padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="font-size:8.5px">2022–Present</span><b style="display:block;font-size:13.5px;margin-top:4px">Independent consulting</b><p class="body" style="font-size:11px;color:#7d7d7d">Strategic Finance &amp; Technology · Project-based</p></div>
+            <div class="rule" style="padding:14px 0;border-bottom:1px solid var(--line)"><span class="mono" style="font-size:8.5px">2021–2023</span><b style="display:block;font-size:13.5px;margin-top:4px">SVX Mexico</b><p class="body" style="font-size:11px;color:#7d7d7d">Product Manager &amp; Investment Analyst</p></div>
+            <div class="rule" style="padding:14px 0"><span class="mono" style="font-size:8.5px">2020–2021</span><b style="display:block;font-size:13.5px;margin-top:4px">SVX Mexico</b><p class="body" style="font-size:11px;color:#7d7d7d">Fellow · Research &amp; Investor Relations Support</p></div>
+          </div>
+          <div class="cfoot" style="font-size:10.5px"><span class="mono" style="font-size:9px">03 / Experience</span><span>Next: Projects ↓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alt"><h3>Experience C — evidence integrated in the chronology</h3>
+    <p class="cap"><b>Data in context.</b> One open chronology along a single rule; the Navigator row expands to carry its own evidence inline — three medium numerals annotated beside the role text, evidence living where the work happened. Corridor runs the outer edge.</p>
+    <div class="duo">
+      <div class="stage" style="--h:1540px"><span class="stagelab">desktop C</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="envb" style="top:38px;right:0;width:150px;bottom:64px;border-left:1px dashed #bbb">environment corridor</div>
+          <div class="fold" style="top:900px"><i>first-viewport fold</i></div>
+          <div style="position:absolute;top:96px;left:100px;width:960px">
+            <h2 class="h2">Work that connects strategy with reality.</h2>
+            <p class="lead" style="margin-top:18px;max-width:62ch">From investment-readiness processes to SME financial systems and operational analysis, my experience combines financial judgment with practical execution.</p>
+          </div>
+          <div style="position:absolute;top:96px;right:190px"><span class="btn">Explore full résumé ↗</span></div>
+          <div style="position:absolute;top:340px;left:100px;width:1060px">
+            <div class="rule"></div>
+            <div style="padding:24px 0;border-bottom:1px solid var(--line)"><span class="mono">2026–Present</span><h3 class="h3" style="margin-top:6px">Teleperformance</h3><p class="body" style="color:#7d7d7d;margin-top:2px">Customer Experience Subject Matter Expert &amp; Coach</p><p class="body" style="font-size:14.5px;margin-top:6px;max-width:70ch">Operational investigation, structured incident reporting, team guidance and recurring-issue analysis.</p></div>
+            <div style="padding:24px 0;border-bottom:1px solid var(--line)"><span class="mono">2022–Present</span><h3 class="h3" style="margin-top:6px">Independent consulting</h3><p class="body" style="color:#7d7d7d;margin-top:2px">Strategic Finance &amp; Technology · Project-based</p><p class="body" style="font-size:14.5px;margin-top:6px;max-width:70ch">SME cash-flow and working-capital analysis, financial reporting, and practical process improvement.</p></div>
+            <div style="padding:24px 0;border-bottom:1px solid var(--line)">
+              <span class="mono">2021–2023</span><h3 class="h3" style="margin-top:6px">SVX Mexico</h3><p class="body" style="color:#7d7d7d;margin-top:2px">Product Manager &amp; Investment Analyst</p>
+              <div style="display:grid;grid-template-columns:1fr 330px;gap:36px;margin-top:8px">
+                <p class="body" style="font-size:14.5px">Led the Sustainable Investments Navigator, supported venture assessments and investment readiness, and produced institutional reporting.</p>
+                <div>
+                  <div class="tick"><p class="mono" style="font-size:10px">Navigator · evaluation workflow</p></div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:12px">
+                    <div><div class="num" style="font-size:40px">65</div><p class="numlab" style="font-size:9px">entered the workflow</p></div>
+                    <div><div class="num" style="font-size:40px">35</div><p class="numlab" style="font-size:9px">deeper assessments</p></div>
+                    <div><div class="num" style="font-size:40px">25</div><p class="numlab" style="font-size:9px">vetted published</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="padding:24px 0"><span class="mono">2020–2021</span><h3 class="h3" style="margin-top:6px">SVX Mexico</h3><p class="body" style="color:#7d7d7d;margin-top:2px">Fellow · Research &amp; Investor Relations Support</p><p class="body" style="font-size:14.5px;margin-top:6px;max-width:70ch">Contributed to financial reviews, research, and early Navigator development.</p></div>
+          </div>
+          <div class="cfoot"><span class="mono">03 / Experience</span><span></span><span style="font-weight:650">Next: Projects ↓</span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:1780px"><span class="stagelab">mobile C</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div style="padding:24px 20px 70px">
+            <h2 class="h2" style="font-size:25px">Work that connects strategy with reality.</h2>
+            <p class="lead" style="font-size:12.5px;margin-top:10px">From investment-readiness processes to SME financial systems and operational analysis, my experience combines financial judgment with practical execution.</p>
+            <div style="margin-top:12px"><span class="btn" style="font-size:11px;padding:9px 13px">Explore full résumé ↗</span></div>
+            <div class="envb" style="position:static;margin:16px 0;height:54px;border:1px dashed #bbb">environment corridor</div>
+            <div class="rule" style="padding:13px 0;border-bottom:1px solid var(--line)"><span class="mono" style="font-size:8.5px">2026–Present</span><b style="display:block;font-size:13.5px;margin-top:4px">Teleperformance</b><p class="body" style="font-size:11px;color:#7d7d7d">Customer Experience Subject Matter Expert &amp; Coach</p></div>
+            <div class="rule" style="padding:13px 0;border-bottom:1px solid var(--line)"><span class="mono" style="font-size:8.5px">2022–Present</span><b style="display:block;font-size:13.5px;margin-top:4px">Independent consulting</b><p class="body" style="font-size:11px;color:#7d7d7d">Strategic Finance &amp; Technology · Project-based</p></div>
+            <div class="rule" style="padding:13px 0;border-bottom:1px solid var(--line)">
+              <span class="mono" style="font-size:8.5px">2021–2023</span><b style="display:block;font-size:13.5px;margin-top:4px">SVX Mexico</b><p class="body" style="font-size:11px;color:#7d7d7d">Product Manager &amp; Investment Analyst</p>
+              <p class="body" style="font-size:11.5px;margin-top:5px">Led the Sustainable Investments Navigator, supported venture assessments and investment readiness, and produced institutional reporting.</p>
+              <div class="tick" style="margin-top:10px"><p class="mono" style="font-size:8px">Navigator · evaluation workflow</p></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px">
+                <div><div class="num" style="font-size:26px">65</div><p class="numlab" style="font-size:7px;margin-top:3px">entered the workflow</p></div>
+                <div style="border-left:1px solid var(--line);padding-left:5px"><div class="num" style="font-size:26px">35</div><p class="numlab" style="font-size:7px;margin-top:3px">deeper assessments</p></div>
+                <div style="border-left:1px solid var(--line);padding-left:5px"><div class="num" style="font-size:26px">25</div><p class="numlab" style="font-size:7px;margin-top:3px">vetted published</p></div>
+              </div>
+            </div>
+            <div class="rule" style="padding:13px 0"><span class="mono" style="font-size:8.5px">2020–2021</span><b style="display:block;font-size:13.5px;margin-top:4px">SVX Mexico</b><p class="body" style="font-size:11px;color:#7d7d7d">Fellow · Research &amp; Investor Relations Support</p></div>
+          </div>
+          <div class="cfoot" style="font-size:10.5px"><span class="mono" style="font-size:9px">03 / Experience</span><span>Next: Projects ↓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="mono" style="margin-top:50px;font-size:11px">Wave B (Projects · Resources · Contact) — pending. See WIREFRAMES.md for conventions, rationale, and open decisions.</p>
+</body>
+</html>

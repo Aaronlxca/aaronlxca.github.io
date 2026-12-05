@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 3 — Wireframes, Wave B (Projects · Resources · Contact) — Luminous Intelligence</title>
+<style>
+  :root{
+    --ink:#2b2b2b; --mid:#5c5c5c; --faint:#8f8f8f; --line:#c9c9c9;
+    --fill:#f1f1f1; --fill2:#e7e7e7; --fill3:#ededed;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fafafa;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:32px 40px 80px}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:-.5px}
+  .pagehead p{color:var(--mid);font-size:14px;max-width:900px;line-height:1.6;margin:4px 0 0}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;margin:18px 0 8px;font-size:12.5px;color:var(--mid)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .sw{display:inline-block;width:26px;height:14px;border:2px dotted #999;background:var(--fill)}
+  .sw.env{background:var(--fill3)}
+  .sw.port{border-style:dashed;background:#fff}
+  .sw.rule{border:none;border-top:1px solid #999;height:0;width:26px}
+  .sw.tile{border:1px solid #999;background:var(--fill2)}
+  .sw.fut{border-style:dashed;border-color:#bbb;background:#f7f7f7}
+  .sect{margin-top:56px}
+  .sect>h2{font-size:19px;border-top:2px solid var(--ink);padding-top:10px;margin:0 0 4px}
+  .sect>p.note{color:var(--mid);font-size:13.5px;max-width:900px;line-height:1.55;margin:0 0 14px}
+  .alt{margin-top:34px}
+  .alt>h3{font-size:15.5px;margin:0 0 2px}
+  .cap{font-size:12.5px;color:var(--mid);margin:0 0 10px;max-width:864px;line-height:1.5}
+  .cap b{color:var(--ink)}
+  .duo{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+  .stage{position:relative;overflow:hidden;width:864px;height:calc(var(--h) * .6);background:#fff;outline:1px solid #b5b5b5}
+  .stage.mob{width:312px;height:calc(var(--h) * .8)}
+  .board{width:1440px;transform:scale(.6);transform-origin:0 0;min-height:var(--h);background:#fff;position:relative;font-size:17px;color:var(--ink)}
+  .board-m{width:390px;transform:scale(.8);transform-origin:0 0;min-height:var(--h);background:#fff;position:relative}
+  .stagelab{position:absolute;top:4px;left:8px;z-index:5;font:11px ui-monospace,Menlo,Consolas,monospace;color:#999;letter-spacing:.08em}
+  .mono{font-family:ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:#7a7a7a}
+  .hdrph{height:38px;background:var(--fill2);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 64px;gap:24px}
+  .stage.mob .hdrph{padding:0 20px}
+  .hdrph .mono{font-size:11px;color:#9c9c9c}
+  .h2{font-size:44px;font-weight:800;letter-spacing:-1.3px;line-height:1.09;margin:0}
+  .h3{font-size:23px;font-weight:750;margin:0}
+  .lead{font-size:20px;line-height:1.58;color:#3d3d3d;margin:0}
+  .body{font-size:16.5px;line-height:1.62;color:#4d4d4d;margin:0}
+  .tick{border-top:1px solid #adadad;position:relative;padding-top:10px}
+  .tick:before{content:"";position:absolute;top:-2px;right:0;width:6px;height:6px;background:#7a7a7a}
+  .rule{border-top:1px solid var(--line)}
+  .ph{border:2px dotted #9a9a9a;background:var(--fill);display:flex;align-items:center;justify-content:center;text-align:center;color:#909090;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;line-height:1.7;padding:8px}
+  .envb{position:absolute;background:var(--fill3);display:flex;align-items:center;justify-content:center;color:#9a9a9a;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-align:center;line-height:1.7;padding:6px}
+  .fut{border:2px dashed #b9b9b9;background:#f8f8f8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#a8a8a8;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.7;padding:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid #8f8f8f;border-radius:6px;padding:13px 24px;font-weight:650;font-size:16px;color:var(--ink);background:#fff}
+  .chip{border:1px solid #a6a6a6;border-radius:999px;padding:7px 15px;font-size:14px;color:var(--mid);background:#fff}
+  .cfoot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:18px;border-top:1px solid var(--line);padding:16px 64px;color:#8a8a8a;font-size:14.5px}
+  .cfoot .mono{font-size:11.5px}
+  .stage.mob .cfoot{padding:12px 20px;flex-wrap:wrap}
+  .fold{position:absolute;left:0;right:0;border-top:1px dashed #bbb;z-index:4}
+  .fold i{position:absolute;right:8px;top:-16px;font:10.5px ui-monospace,Menlo,Consolas,monospace;color:#aaa;letter-spacing:.06em;font-style:normal}
+  .ptitle{font-size:24px;font-weight:750;letter-spacing:-.4px;margin:0}
+  .status{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#8a8a8a}
+  .discl{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;font-size:13.5px;color:#7d7d7d;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="pagehead">
+  <h1>Phase 3 — Wireframes · Wave B</h1>
+  <p>Grayscale structural studies for <b>Projects, Resources, Contact</b> (Wave A: Home · About · Experience in wireframes-a.html). Same conventions: desktop boards 1440px at 60%, mobile 390px at 80%, dashed fold = first viewport, real copy from index.html. Bento intensity per §13.3: Projects <b>strongest</b>, Resources <b>strong</b>, Contact <b>restrained</b>. Projects boards implement the Phase 1 amendment (forward-looking platform, curated selection + secondary experience) and the Phase 2 slot-based gallery architecture: future-work slots appear only as labeled scope-example placeholders, never as completed work.</p>
+  <div class="legend">
+    <span><span class="sw env"></span>environment corridor (valley visibility — reserved)</span>
+    <span><span class="sw"></span>image / media region</span>
+    <span><span class="sw fut"></span>future slot — scope example, not published work</span>
+    <span><span class="sw rule"></span>hairline rule</span>
+    <span><span class="sw tile"></span>contained region</span>
+    <span><span class="sw" style="background:#3f3f3f;border:none"></span>primary action</span>
+  </div>
+</div>
+
+<!-- ============ PROJECTS ============ -->
+<div class="sect">
+  <h2>4 · Projects — bento influence: strongest</h2>
+  <p class="note">A living gallery of independently developed work: featured-span slots + standard slots, category/status metadata in the mono voice, a curated initial selection with a secondary “all work” access point, and explicit future-slot reservations. Only the three real projects carry content; scope examples (Onalli, financial models, web applications, analytical tools, research, THE BRIEF) appear solely as labeled placeholders.</p>
+
+  <div class="alt"><h3>Projects A — slot rhythm field</h3>
+    <p class="cap"><b>Microdose-led slot architecture.</b> Slots hold the rhythm, cards bring the content: a dominant feature slot + offset supporting slot, then an asymmetric standard row; future slots are reserved dashed regions inside the same rhythm. Adding a project changes content, never composition.</p>
+    <div class="duo">
+      <div class="stage" style="--h:1620px"><span class="stagelab">desktop A</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="envb" style="top:38px;left:0;right:0;height:170px">environment corridor — renewable installations · header band behind open heading</div>
+          <div class="envb" style="top:860px;left:0;width:110px;bottom:64px;border-right:1px dashed #bbb">corridor — valley visible along the gallery edge</div>
+          <div class="fold" style="top:900px"><i>first-viewport fold</i></div>
+          <div style="position:absolute;top:96px;left:100px;width:820px">
+            <h2 class="h2">Ideas into action. Evidence into impact.</h2>
+            <p class="lead" style="margin-top:18px;max-width:66ch">Representative work and research, with the analytical question, contribution and stage made explicit. Project details are summarized where original files are confidential.</p>
+          </div>
+          <div class="tick" style="position:absolute;top:250px;right:110px;width:300px;padding-top:8px"><p class="mono" style="font-size:11px">Curated selection · <span style="text-decoration:underline">View all work ↗</span></p><p class="mono" style="font-size:10px;color:#b0b0b0;margin-top:6px">secondary experience — additional work &amp; future initiatives</p></div>
+          <!-- feature row -->
+          <div style="position:absolute;top:300px;left:100px;width:790px">
+            <div class="ph" style="height:330px">project image region — 16:9 master · slot decides crop</div>
+            <p class="status" style="margin-top:16px">01 · Venture assessment — Professional project · Completed</p>
+            <h3 class="ptitle" style="margin-top:8px">Sustainable Investments Navigator</h3>
+            <p class="body" style="font-size:15px;margin-top:8px;max-width:64ch">Led product development and structured venture-screening processes for SVX Mexico, supporting investment-readiness evaluation and financial decision-making.</p>
+            <div class="discl">Read the approach — The evaluation funnel used questionnaires, spreadsheet calculations and deeper assessments: approximately 65 companies entered, 35 underwent more detailed reviews and 25 vetted ventures were published.</div>
+          </div>
+          <div style="position:absolute;top:380px;left:940px;width:390px">
+            <div class="ph" style="height:250px">project image region — 3:4 master</div>
+            <p class="status" style="margin-top:14px">02 · Climate finance research — Research contribution · Completed</p>
+            <h3 class="ptitle" style="font-size:20px;margin-top:8px">Carbon-market research in Mexico</h3>
+            <p class="body" style="font-size:14px;margin-top:8px">Built Looker dashboards contributing to a USAID-supported study of Mexico's carbon markets, turning research and data into structured analytical reporting.</p>
+            <div class="discl" style="font-size:12.5px">Read the approach — My contribution focused on dashboard development and analytical reporting; no sole-authorship claim.</div>
+          </div>
+          <!-- standard row -->
+          <div style="position:absolute;top:960px;left:100px;width:520px">
+            <div class="ph" style="height:220px">project image region</div>
+            <p class="status" style="margin-top:14px">03 · Independent study — Theoretical portfolio exercise · In progress</p>
+            <h3 class="ptitle" style="font-size:20px;margin-top:8px">Utility-scale solar investment analysis</h3>
+            <p class="body" style="font-size:14px;margin-top:8px">Developing a hypothetical 100 MWac solar PV case in Sonora to explore project economics, energy assumptions and financial decision-making.</p>
+            <div class="discl" style="font-size:12.5px">Read the scope — a finished model or investment recommendation is not yet published.</div>
+          </div>
+          <div style="position:absolute;top:1000px;left:700px;width:630px">
+            <div class="fut" style="height:180px"><span>Future slot — reserved in the slot rhythm</span><span style="text-transform:none;letter-spacing:0;font-family:system-ui;font-size:13px;color:#a0a0a0">scope examples only, not published work: e.g., Onalli · financial model · independently developed application · analytical tool · research · THE BRIEF</span></div>
+            <p class="status" style="margin-top:14px;color:#b5b5b5">Future work · Scope example — not yet published</p>
+          </div>
+          <div style="position:absolute;top:1380px;left:100px;right:220px">
+            <div class="tick"><p class="mono">Independent initiatives, including a future business-assessment experience, will be connected when their public-facing materials are validated.</p></div>
+          </div>
+          <div class="cfoot"><span class="mono">04 / Projects</span><span></span><span style="font-weight:650">Next: Resources ↓</span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:2020px"><span class="stagelab">mobile A</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div style="padding:24px 20px 70px">
+            <h2 class="h2" style="font-size:26px">Ideas into action. Evidence into impact.</h2>
+            <p class="lead" style="font-size:12.5px;margin-top:10px">Representative work and research, with the analytical question, contribution and stage made explicit. Project details are summarized where original files are confidential.</p>
+            <div class="tick" style="margin-top:10px"><p class="mono" style="font-size:9px">Curated selection · <span style="text-decoration:underline">View all work ↗</span></p></div>
+            <div class="ph" style="margin-top:16px;height:170px">image region — mobile crop 4:5</div>
+            <p class="status" style="font-size:8.5px;margin-top:10px">01 · Venture assessment — Professional project · Completed</p>
+            <b style="font-size:15px;display:block;margin-top:5px">Sustainable Investments Navigator</b>
+            <p class="body" style="font-size:11.5px;margin-top:5px">Led product development and structured venture-screening processes for SVX Mexico, supporting investment-readiness evaluation and financial decision-making.</p>
+            <div class="discl" style="font-size:10.5px">Read the approach — 65 entered · 35 deeper reviews · 25 published.</div>
+            <div class="envb" style="position:static;margin:16px 0;height:52px;border:1px dashed #bbb">environment corridor</div>
+            <div class="ph" style="height:150px">image region</div>
+            <p class="status" style="font-size:8.5px;margin-top:10px">02 · Climate finance research — Research contribution · Completed</p>
+            <b style="font-size:15px;display:block;margin-top:5px">Carbon-market research in Mexico</b>
+            <p class="body" style="font-size:11.5px;margin-top:5px">Built Looker dashboards contributing to a USAID-supported study of Mexico's carbon markets…</p>
+            <div class="ph" style="margin-top:16px;height:150px">image region</div>
+            <p class="status" style="font-size:8.5px;margin-top:10px">03 · Independent study — Theoretical portfolio exercise · In progress</p>
+            <b style="font-size:15px;display:block;margin-top:5px">Utility-scale solar investment analysis</b>
+            <p class="body" style="font-size:11.5px;margin-top:5px">Developing a hypothetical 100 MWac solar PV case in Sonora…</p>
+            <div class="fut" style="margin-top:16px;height:110px;font-size:9px"><span>Future slot — reserved</span><span style="text-transform:none;font-family:system-ui;font-size:11px;color:#a0a0a0">scope examples only: e.g., Onalli · financial model · application · research</span></div>
+            <div class="tick" style="margin-top:16px"><p class="mono" style="font-size:8.5px;text-transform:none;letter-spacing:.04em">Independent initiatives, including a future business-assessment experience, will be connected when their public-facing materials are validated.</p></div>
+          </div>
+          <div class="cfoot" style="font-size:10.5px"><span class="mono" style="font-size:9px">04 / Projects</span><span>Next: Resources ↓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alt"><h3>Projects B — coded span grid</h3>
+    <p class="cap"><b>Circle-led span hierarchy.</b> One 12-column grid, hierarchy as explicit span rules: the featured slot spans 8, supporting slots span 4, future slots span small; a right-hand corridor column is held out of the grid entirely. Featured rotation becomes a data change, not a redesign.</p>
+    <div class="duo">
+      <div class="stage" style="--h:1600px"><span class="stagelab">desktop B</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="envb" style="top:38px;right:0;width:150px;bottom:64px;border-left:1px dashed #bbb">corridor — held out of the grid · valley visible along the edge</div>
+          <div class="fold" style="top:900px"><i>first-viewport fold</i></div>
+          <div style="position:absolute;top:96px;left:100px;right:280px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end">
+            <div>
+              <h2 class="h2">Ideas into action. Evidence into impact.</h2>
+              <p class="lead" style="margin-top:16px;max-width:64ch">Representative work and research, with the analytical question, contribution and stage made explicit. Project details are summarized where original files are confidential.</p>
+            </div>
+            <span class="btn" style="font-size:14px;padding:11px 18px">View all work ↗</span>
+          </div>
+          <div style="position:absolute;top:320px;left:100px;right:280px">
+            <div style="display:grid;grid-template-columns:8fr 4fr;gap:26px">
+              <div>
+                <div class="ph" style="height:300px">featured image region — spans 8 · featured status is data, not redesign</div>
+                <p class="status" style="margin-top:14px">01 · Venture assessment — Professional project · Completed</p>
+                <h3 class="ptitle" style="margin-top:8px">Sustainable Investments Navigator</h3>
+                <p class="body" style="font-size:14.5px;margin-top:8px">Led product development and structured venture-screening processes for SVX Mexico, supporting investment-readiness evaluation and financial decision-making.</p>
+                <div class="discl" style="font-size:12.5px">Read the approach — approximately 65 companies entered, 35 deeper reviews, 25 vetted ventures published.</div>
+              </div>
+              <div>
+                <div class="ph" style="height:300px">image region — spans 4</div>
+                <p class="status" style="margin-top:14px">02 · Climate finance research — Completed</p>
+                <h3 class="ptitle" style="font-size:19px;margin-top:8px">Carbon-market research in Mexico</h3>
+                <p class="body" style="font-size:13.5px;margin-top:8px">Built Looker dashboards contributing to a USAID-supported study of Mexico's carbon markets…</p>
+              </div>
+            </div>
+            <div class="rule" style="margin:30px 0"></div>
+            <div style="display:grid;grid-template-columns:5fr 7fr;gap:26px">
+              <div>
+                <div class="ph" style="height:190px">image region — spans 5</div>
+                <p class="status" style="margin-top:14px">03 · Independent study — Theoretical portfolio exercise · In progress</p>
+                <h3 class="ptitle" style="font-size:19px;margin-top:8px">Utility-scale solar investment analysis</h3>
+                <p class="body" style="font-size:13.5px;margin-top:8px">Developing a hypothetical 100 MWac solar PV case in Sonora to explore project economics, energy assumptions and financial decision-making.</p>
+              </div>
+              <div>
+                <div class="fut" style="height:190px"><span>Future slot — spans 7 · reserved</span><span style="text-transform:none;letter-spacing:0;font-family:system-ui;font-size:13px;color:#a0a0a0">scope examples only, not published work: e.g., Onalli · financial models &amp; investment analysis · web applications · analytical tools · research &amp; publications · THE BRIEF</span></div>
+                <p class="status" style="margin-top:14px;color:#b5b5b5">Future work · Scope example — not yet published</p>
+              </div>
+            </div>
+            <div class="rule" style="margin:30px 0"></div>
+            <div style="display:grid;grid-template-columns:4fr 4fr 4fr;gap:26px">
+              <div class="fut" style="height:120px;font-size:11px"><span>Future slot — spans 4</span></div>
+              <div class="fut" style="height:120px;font-size:11px"><span>Future slot — spans 4</span></div>
+              <div style="border:1px solid #adadad;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px"><span class="mono" style="font-size:11px">All work — archive / secondary experience<br><span style="text-decoration:underline">View all work ↗</span></span></div>
+            </div>
+            <div class="tick" style="margin-top:34px"><p class="mono" style="font-size:11px;text-transform:none;letter-spacing:.04em">Independent initiatives, including a future business-assessment experience, will be connected when their public-facing materials are validated.</p></div>
+          </div>
+          <div class="cfoot"><span class="mono">04 / Projects</span><span></span><span style="font-weight:650">Next: Resources ↓</span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:1980px"><span class="stagelab">mobile B</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div style="padding:24px 20px 70px">
+            <h2 class="h2" style="font-size:26px">Ideas into action. Evidence into impact.</h2>
+            <p class="lead" style="font-size:12.5px;margin-top:10px">Representative work and research, with the analytical question, contribution and stage made explicit…</p>
+            <div style="margin-top:10px"><span class="btn" style="font-size:11px;padding:9px 13px">View all work ↗</span></div>
+            <div class="ph" style="margin-top:16px;height:170px">featured image region</div>
+            <p class="status" style="font-size:8.5px;margin-top:10px">01 · Venture assessment — Professional project · Completed</p>
+            <b style="font-size:15px;display:block;margin-top:5px">Sustainable Investments Navigator</b>
+            <p class="body" style="font-size:11.5px;margin-top:5px">Led product development and structured venture-screening processes for SVX Mexico…</p>
+            <div class="rule" style="margin:14px 0"></div>
+            <div class="ph" style="height:140px">image region</div>
+            <p class="status" style="font-size:8.5px;margin-top:10px">02 · Climate finance research — Completed</p>
+            <b style="font-size:15px;display:block;margin-top:5px">Carbon-market research in Mexico</b>
+            <div class="rule" style="margin:14px 0"></div>
+            <div class="ph" style="height:140px">image region</div>
+            <p class="status" style="font-size:8.5px;margin-top:10px">03 · Independent study — In progress</p>
+            <b style="font-size:15px;display:block;margin-top:5px">Utility-scale solar investment analysis</b>
+            <div class="fut" style="margin-top:14px;height:100px;font-size:9px"><span>Future slot — reserved</span><span style="text-transform:none;font-family:system-ui;font-size:10.5px;color:#a0a0a0">scope examples only</span></div>
+            <div class="envb" style="position:static;margin:14px 0;height:50px;border:1px dashed #bbb">environment corridor</div>
+            <div style="border:1px solid #adadad;padding:12px;text-align:center"><span class="mono" style="font-size:9px">All work — <span style="text-decoration:underline">View all work ↗</span></span></div>
+            <div class="tick" style="margin-top:14px"><p class="mono" style="font-size:8.5px;text-transform:none;letter-spacing:.04em">Independent initiatives… will be connected when their public-facing materials are validated.</p></div>
+          </div>
+          <div class="cfoot" style="font-size:10.5px"><span class="mono" style="font-size:9px">04 / Projects</span><span>Next: Resources ↓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alt"><h3>Projects C — editorial evidence ledger</h3>
+    <p class="cap"><b>DCVC-led open ledger.</b> Each project as an asymmetric 3/9 editorial row — mono category/status column left, image + text right, image position alternating; future work as dashed ruled rows inside the same ledger. The contained minimum of “strongest”: no tiles, hierarchy by row height and image scale.</p>
+    <div class="duo">
+      <div class="stage" style="--h:1640px"><span class="stagelab">desktop C</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="envb" style="top:38px;right:0;width:140px;bottom:64px;border-left:1px dashed #bbb">corridor</div>
+          <div class="fold" style="top:900px"><i>first-viewport fold</i></div>
+          <div style="position:absolute;top:96px;left:100px;width:880px">
+            <h2 class="h2">Ideas into action. Evidence into impact.</h2>
+            <p class="lead" style="margin-top:16px;max-width:64ch">Representative work and research, with the analytical question, contribution and stage made explicit. Project details are summarized where original files are confidential.</p>
+          </div>
+          <div class="tick" style="position:absolute;top:240px;right:230px;width:280px"><p class="mono" style="font-size:11px">Curated selection · <span style="text-decoration:underline">View all work ↗</span></p></div>
+          <div style="position:absolute;top:320px;left:100px;right:250px">
+            <div style="display:grid;grid-template-columns:230px 1fr;border-top:1px solid var(--line);padding:30px 0;border-bottom:1px solid var(--line)">
+              <div><p class="status">01 · Venture assessment</p><p class="status" style="color:#5c5c5c;margin-top:6px">Professional project · Completed</p></div>
+              <div style="display:grid;grid-template-columns:340px 1fr;gap:26px">
+                <div class="ph" style="height:240px">image region — 16:10 · featured row, larger master</div>
+                <div><h3 class="ptitle">Sustainable Investments Navigator</h3><p class="body" style="font-size:14.5px;margin-top:8px">Led product development and structured venture-screening processes for SVX Mexico, supporting investment-readiness evaluation and financial decision-making.</p><div class="discl" style="font-size:12.5px">Read the approach — approximately 65 entered, 35 deeper reviews, 25 vetted ventures published.</div></div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:230px 1fr;padding:30px 0;border-bottom:1px solid var(--line)">
+              <div><p class="status">02 · Climate finance research</p><p class="status" style="color:#5c5c5c;margin-top:6px">Research contribution · Completed</p></div>
+              <div style="display:grid;grid-template-columns:1fr 300px;gap:26px">
+                <div><h3 class="ptitle" style="font-size:21px">Carbon-market research in Mexico</h3><p class="body" style="font-size:14px;margin-top:8px">Built Looker dashboards contributing to a USAID-supported study of Mexico's carbon markets, turning research and data into structured analytical reporting.</p><div class="discl" style="font-size:12.5px">Read the approach — institutional effort; no sole-authorship claim, no unpublished data reproduced.</div></div>
+                <div class="ph" style="height:200px">image region — right of text</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:230px 1fr;padding:30px 0;border-bottom:1px solid var(--line)">
+              <div><p class="status">03 · Independent study</p><p class="status" style="color:#5c5c5c;margin-top:6px">Theoretical portfolio exercise · In progress</p></div>
+              <div style="display:grid;grid-template-columns:300px 1fr;gap:26px">
+                <div class="ph" style="height:200px">image region — left of text</div>
+                <div><h3 class="ptitle" style="font-size:21px">Utility-scale solar investment analysis</h3><p class="body" style="font-size:14px;margin-top:8px">Developing a hypothetical 100 MWac solar PV case in Sonora to explore project economics, energy assumptions and financial decision-making.</p><div class="discl" style="font-size:12.5px">Read the scope — a finished model or investment recommendation is not yet published.</div></div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:230px 1fr;padding:26px 0;border-bottom:1px dashed #c2c2c2">
+              <div><p class="status" style="color:#b5b5b5">Future work</p><p class="status" style="color:#b5b5b5;margin-top:6px">Scope example — not yet published</p></div>
+              <div class="fut" style="height:110px;align-items:start;justify-content:start;text-align:left;padding:16px"><span>Reserved row — future slot</span><span style="text-transform:none;letter-spacing:0;font-family:system-ui;font-size:13px;color:#a0a0a0">scope examples only: e.g., Onalli · financial models &amp; investment analysis · independently developed web applications · analytical tools · research &amp; publications · a potential public version of THE BRIEF</span></div>
+            </div>
+            <div style="display:grid;grid-template-columns:230px 1fr;padding:26px 0">
+              <div><p class="status" style="color:#b5b5b5">All work</p></div>
+              <div style="border:1px solid #adadad;padding:16px;display:flex;justify-content:space-between;align-items:center"><span class="mono" style="font-size:11px">Archive / secondary experience — additional work appears here as it is validated</span><span class="mono" style="font-size:11px;text-decoration:underline">View all work ↗</span></div>
+            </div>
+            <div class="tick" style="margin-top:26px"><p class="mono" style="font-size:11px;text-transform:none;letter-spacing:.04em">Independent initiatives, including a future business-assessment experience, will be connected when their public-facing materials are validated.</p></div>
+          </div>
+          <div class="cfoot"><span class="mono">04 / Projects</span><span></span><span style="font-weight:650">Next: Resources ↓</span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:2060px"><span class="stagelab">mobile C</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div style="padding:24px 20px 70px">
+            <h2 class="h2" style="font-size:26px">Ideas into action. Evidence into impact.</h2>
+            <p class="lead" style="font-size:12.5px;margin-top:10px">Representative work and research, with the analytical question, contribution and stage made explicit…</p>
+            <div class="tick" style="margin-top:10px"><p class="mono" style="font-size:9px">Curated selection · <span style="text-decoration:underline">View all work ↗</span></p></div>
+            <div class="rule" style="margin-top:16px"></div>
+            <div style="padding:14px 0;border-bottom:1px solid var(--line)"><p class="status" style="font-size:8.5px">01 · Venture assessment — Professional project · Completed</p><b style="font-size:15px;display:block;margin-top:5px">Sustainable Investments Navigator</b><div class="ph" style="height:130px;margin-top:8px">image region</div><p class="body" style="font-size:11.5px;margin-top:8px">Led product development and structured venture-screening processes for SVX Mexico…</p></div>
+            <div style="padding:14px 0;border-bottom:1px solid var(--line)"><p class="status" style="font-size:8.5px">02 · Climate finance research — Research contribution · Completed</p><b style="font-size:15px;display:block;margin-top:5px">Carbon-market research in Mexico</b><div class="ph" style="height:110px;margin-top:8px">image region</div><p class="body" style="font-size:11.5px;margin-top:8px">Built Looker dashboards contributing to a USAID-supported study…</p></div>
+            <div style="padding:14px 0;border-bottom:1px solid var(--line)"><p class="status" style="font-size:8.5px">03 · Independent study — Theoretical portfolio exercise · In progress</p><b style="font-size:15px;display:block;margin-top:5px">Utility-scale solar investment analysis</b><div class="ph" style="height:110px;margin-top:8px">image region</div><p class="body" style="font-size:11.5px;margin-top:8px">Developing a hypothetical 100 MWac solar PV case in Sonora…</p></div>
+            <div style="padding:14px 0;border-bottom:1px dashed #c2c2c2"><p class="status" style="font-size:8.5px;color:#b5b5b5">Future work · Scope example — not yet published</p><div class="fut" style="height:90px;margin-top:8px;font-size:9px"><span>Reserved row — future slot</span></div></div>
+            <div class="envb" style="position:static;margin:14px 0;height:50px;border:1px dashed #bbb">environment corridor</div>
+            <div style="border:1px solid #adadad;padding:12px;text-align:center"><span class="mono" style="font-size:9px">All work — <span style="text-decoration:underline">View all work ↗</span></span></div>
+            <div class="tick" style="margin-top:14px"><p class="mono" style="font-size:8.5px;text-transform:none;letter-spacing:.04em">Independent initiatives… will be connected when their public-facing materials are validated.</p></div>
+          </div>
+          <div class="cfoot" style="font-size:10.5px"><span class="mono" style="font-size:9px">04 / Projects</span><span>Next: Resources ↓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ RESOURCES ============ -->
+<div class="sect">
+  <h2>5 · Resources — bento influence: strong</h2>
+  <p class="note">Two real external references (Global Solar Atlas · IRENA publications) and the clearly-marked planned original material (“Models, notes &amp; guides — Not yet published”, dashed, non-interactive). Categories as restrained tonal marks in the mono voice; analytical/environmental imagery as dotted regions only.</p>
+
+  <div class="alt"><h3>Resources A — mixed-span shelf</h3>
+    <p class="cap"><b>Varied tiles over one grid.</b> The Solar Atlas as a tall wide tile beside a full-width IRENA row; the planned material spans widest of all but is dashed and clearly inert — importance signalled by span, honesty by treatment.</p>
+    <div class="duo">
+      <div class="stage" style="--h:1200px"><span class="stagelab">desktop A</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="envb" style="top:38px;left:0;right:0;height:150px">environment corridor — connected knowledge &amp; infrastructure networks · header band</div>
+          <div style="position:absolute;top:96px;left:100px;width:860px">
+            <h2 class="h2">Useful references. Useful thinking.</h2>
+            <p class="lead" style="margin-top:16px;max-width:68ch">A curated starting point for financial and energy-transition research. External resources belong to their publishers; original models and notes will be published after review.</p>
+          </div>
+          <div style="position:absolute;top:330px;left:100px;right:110px">
+            <div style="display:grid;grid-template-columns:7fr 5fr;gap:24px">
+              <div style="border:1px solid #adadad;padding:20px;display:grid;grid-template-columns:200px 1fr;gap:20px;background:#fff">
+                <div class="ph" style="height:220px">analytical / environmental imagery region</div>
+                <div><p class="status">Public data · Third party</p><h3 class="ptitle" style="margin-top:8px">Global Solar Atlas</h3><p class="body" style="font-size:14px;margin-top:8px">Solar-resource maps and photovoltaic power-potential estimates for preliminary project research.</p><p class="mono" style="margin-top:14px;text-decoration:underline">Explore resource ↗</p></div>
+              </div>
+              <div style="border:1px solid #adadad;padding:20px;background:#fff;display:grid;align-content:start">
+                <p class="status">Research · Third party</p><h3 class="ptitle" style="font-size:20px;margin-top:8px">IRENA publications</h3><p class="body" style="font-size:14px;margin-top:8px">Research on renewable-energy technologies, market development and power-generation economics.</p><div class="ph" style="height:90px;margin-top:14px">imagery region</div><p class="mono" style="margin-top:14px;text-decoration:underline">Browse publications ↗</p>
+              </div>
+            </div>
+            <div class="fut" style="margin-top:24px;height:150px;border-style:dashed;flex-direction:row;gap:26px;justify-content:flex-start;text-align:left;padding:20px 26px">
+              <span style="min-width:190px">Original material · Planned</span>
+              <span><b style="font-family:system-ui;text-transform:none;letter-spacing:0;font-size:17px;color:#6e6e6e">Models, notes &amp; guides</b><br><span style="text-transform:none;letter-spacing:0;font-family:system-ui;font-size:13.5px;color:#9a9a9a">A place for reviewed financial models, explanatory articles and analytical templates as these become suitable for public release.</span><br><span class="mono" style="font-size:10px;color:#b5b5b5">Not yet published — non-interactive</span></span>
+            </div>
+          </div>
+          <div class="cfoot"><span class="mono">05 / Resources</span><span></span><span style="font-weight:650">Next: Contact ↓</span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:1500px"><span class="stagelab">mobile A</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div style="padding:24px 20px 70px">
+            <h2 class="h2" style="font-size:26px">Useful references. Useful thinking.</h2>
+            <p class="lead" style="font-size:12.5px;margin-top:10px">A curated starting point for financial and energy-transition research. External resources belong to their publishers; original models and notes will be published after review.</p>
+            <div style="border:1px solid #adadad;padding:14px;margin-top:16px"><p class="status" style="font-size:8.5px">Public data · Third party</p><b style="font-size:15px;display:block;margin-top:5px">Global Solar Atlas</b><div class="ph" style="height:110px;margin-top:8px">imagery region</div><p class="body" style="font-size:11.5px;margin-top:8px">Solar-resource maps and photovoltaic power-potential estimates for preliminary project research.</p><p class="mono" style="font-size:9px;margin-top:10px;text-decoration:underline">Explore resource ↗</p></div>
+            <div style="border:1px solid #adadad;padding:14px;margin-top:12px"><p class="status" style="font-size:8.5px">Research · Third party</p><b style="font-size:15px;display:block;margin-top:5px">IRENA publications</b><p class="body" style="font-size:11.5px;margin-top:8px">Research on renewable-energy technologies, market development and power-generation economics.</p><p class="mono" style="font-size:9px;margin-top:10px;text-decoration:underline">Browse publications ↗</p></div>
+            <div class="fut" style="margin-top:12px;height:120px;font-size:9px;align-items:start;justify-content:start;text-align:left;padding:12px"><span>Original material · Planned</span><span style="text-transform:none;font-family:system-ui;font-size:12px;color:#9a9a9a">Models, notes &amp; guides — not yet published</span></div>
+            <div class="envb" style="position:static;margin:14px 0;height:50px;border:1px dashed #bbb">environment corridor</div>
+          </div>
+          <div class="cfoot" style="font-size:10.5px"><span class="mono" style="font-size:9px">05 / Resources</span><span>Next: Contact ↓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alt"><h3>Resources B — hairline index rows</h3>
+    <p class="cap"><b>The calm register.</b> DCVC news-row structure: each resource as a ruled row (label left, title + description center, destination right), the planned material as a dashed inert row. Approachable and scannable; the least card-like reading of “strong”.</p>
+    <div class="duo">
+      <div class="stage" style="--h:1080px"><span class="stagelab">desktop B</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="envb" style="top:38px;left:0;right:0;bottom:64px;opacity:.55">environment corridor — networks · behind the open rows</div>
+          <div style="position:absolute;top:96px;left:100px;width:880px">
+            <h2 class="h2">Useful references. Useful thinking.</h2>
+            <p class="lead" style="margin-top:16px;max-width:66ch">A curated starting point for financial and energy-transition research. External resources belong to their publishers; original models and notes will be published after review.</p>
+          </div>
+          <div style="position:absolute;top:360px;left:100px;right:110px">
+            <div class="tick"><p class="mono">External references</p></div>
+            <div style="display:grid;grid-template-columns:170px 90px 1fr 200px;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)">
+              <p class="status">Public data · Third party</p>
+              <div class="ph" style="height:70px">img</div>
+              <div><h3 class="ptitle" style="font-size:21px">Global Solar Atlas</h3><p class="body" style="font-size:14px;margin-top:6px">Solar-resource maps and photovoltaic power-potential estimates for preliminary project research.</p></div>
+              <p class="mono" style="text-decoration:underline;justify-self:end">Explore resource ↗</p>
+            </div>
+            <div style="display:grid;grid-template-columns:170px 90px 1fr 200px;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)">
+              <p class="status">Research · Third party</p>
+              <div class="ph" style="height:70px">img</div>
+              <div><h3 class="ptitle" style="font-size:21px">IRENA publications</h3><p class="body" style="font-size:14px;margin-top:6px">Research on renewable-energy technologies, market development and power-generation economics.</p></div>
+              <p class="mono" style="text-decoration:underline;justify-self:end">Browse publications ↗</p>
+            </div>
+            <div class="tick" style="margin-top:26px"><p class="mono" style="color:#a5a5a5">Original material · Planned</p></div>
+            <div style="display:grid;grid-template-columns:170px 1fr;gap:24px;padding:22px 0;border-bottom:1px dashed #c2c2c2">
+              <p class="status" style="color:#b5b5b5">Not yet published</p>
+              <div><h3 class="ptitle" style="font-size:19px;color:#8a8a8a">Models, notes &amp; guides</h3><p class="body" style="font-size:14px;color:#9a9a9a;margin-top:6px">A place for reviewed financial models, explanatory articles and analytical templates as these become suitable for public release. — non-interactive</p></div>
+            </div>
+          </div>
+          <div class="cfoot"><span class="mono">05 / Resources</span><span></span><span style="font-weight:650">Next: Contact ↓</span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:1380px"><span class="stagelab">mobile B</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div style="padding:24px 20px 70px">
+            <h2 class="h2" style="font-size:26px">Useful references. Useful thinking.</h2>
+            <p class="lead" style="font-size:12.5px;margin-top:10px">A curated starting point for financial and energy-transition research…</p>
+            <div class="tick" style="margin-top:16px"><p class="mono" style="font-size:9px">External references</p></div>
+            <div style="padding:14px 0;border-bottom:1px solid var(--line)"><p class="status" style="font-size:8.5px">Public data · Third party</p><b style="font-size:15px;display:block;margin-top:4px">Global Solar Atlas</b><p class="body" style="font-size:11.5px;margin-top:5px">Solar-resource maps and photovoltaic power-potential estimates for preliminary project research.</p><p class="mono" style="font-size:9px;margin-top:8px;text-decoration:underline">Explore resource ↗</p></div>
+            <div style="padding:14px 0;border-bottom:1px solid var(--line)"><p class="status" style="font-size:8.5px">Research · Third party</p><b style="font-size:15px;display:block;margin-top:4px">IRENA publications</b><p class="body" style="font-size:11.5px;margin-top:5px">Research on renewable-energy technologies, market development and power-generation economics.</p><p class="mono" style="font-size:9px;margin-top:8px;text-decoration:underline">Browse publications ↗</p></div>
+            <div class="tick" style="margin-top:16px"><p class="mono" style="font-size:9px;color:#a5a5a5">Original material · Planned</p></div>
+            <div style="padding:14px 0;border-bottom:1px dashed #c2c2c2"><p class="status" style="font-size:8.5px;color:#b5b5b5">Not yet published</p><b style="font-size:14px;display:block;margin-top:4px;color:#8a8a8a">Models, notes &amp; guides</b><p class="body" style="font-size:11px;color:#9a9a9a;margin-top:5px">A place for reviewed financial models, explanatory articles and analytical templates… — non-interactive</p></div>
+            <div class="envb" style="position:static;margin:14px 0;height:50px;border:1px dashed #bbb">environment corridor</div>
+          </div>
+          <div class="cfoot" style="font-size:10.5px"><span class="mono" style="font-size:9px">05 / Resources</span><span>Next: Contact ↓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alt"><h3>Resources C — external / original split</h3>
+    <p class="cap"><b>Two collections divided by a corridor.</b> External references left (two tiles with imagery regions); the planned original material right as one tall dashed region with its own imagery reservation. The distinction between “exists” and “coming” becomes spatial, not just stylistic.</p>
+    <div class="duo">
+      <div class="stage" style="--h:1240px"><span class="stagelab">desktop C</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="envb" style="top:38px;left:660px;right:0;width:130px;bottom:64px;border-left:1px dashed #bbb;border-right:1px dashed #bbb">corridor — the divide between external and original</div>
+          <div style="position:absolute;top:96px;left:100px;width:1000px">
+            <h2 class="h2">Useful references. Useful thinking.</h2>
+            <p class="lead" style="margin-top:16px;max-width:66ch">A curated starting point for financial and energy-transition research. External resources belong to their publishers; original models and notes will be published after review.</p>
+          </div>
+          <div style="position:absolute;top:330px;left:100px;width:520px">
+            <div class="tick"><p class="mono">External references</p></div>
+            <div style="border:1px solid #adadad;padding:18px;margin-top:18px;background:#fff">
+              <div class="ph" style="height:150px">analytical / environmental imagery</div>
+              <p class="status" style="margin-top:12px">Public data · Third party</p>
+              <h3 class="ptitle" style="font-size:20px;margin-top:6px">Global Solar Atlas</h3>
+              <p class="body" style="font-size:13.5px;margin-top:6px">Solar-resource maps and photovoltaic power-potential estimates for preliminary project research.</p>
+              <p class="mono" style="margin-top:10px;text-decoration:underline">Explore resource ↗</p>
+            </div>
+            <div style="border:1px solid #adadad;padding:18px;margin-top:16px;background:#fff">
+              <div class="ph" style="height:150px">analytical / environmental imagery</div>
+              <p class="status" style="margin-top:12px">Research · Third party</p>
+              <h3 class="ptitle" style="font-size:20px;margin-top:6px">IRENA publications</h3>
+              <p class="body" style="font-size:13.5px;margin-top:6px">Research on renewable-energy technologies, market development and power-generation economics.</p>
+              <p class="mono" style="margin-top:10px;text-decoration:underline">Browse publications ↗</p>
+            </div>
+          </div>
+          <div style="position:absolute;top:330px;left:830px;width:420px">
+            <div class="tick"><p class="mono" style="color:#a5a5a5">Original material · Planned</p></div>
+            <div class="fut" style="margin-top:18px;height:640px;align-items:start;justify-content:start;text-align:left;padding:22px">
+              <div style="width:100%"><p class="mono" style="font-size:10px;color:#b5b5b5">Not yet published — non-interactive</p>
+              <b style="font-family:system-ui;font-size:20px;color:#6e6e6e;display:block;margin-top:8px">Models, notes &amp; guides</b>
+              <p style="font-family:system-ui;font-size:14px;color:#9a9a9a;line-height:1.6;margin:10px 0 0">A place for reviewed financial models, explanatory articles and analytical templates as these become suitable for public release.</p>
+              <div class="ph" style="height:300px;margin-top:16px;border-style:dotted;background:#fcfcfc">reserved imagery — future original material</div></div>
+            </div>
+          </div>
+          <div class="cfoot"><span class="mono">05 / Resources</span><span></span><span style="font-weight:650">Next: Contact ↓</span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:1580px"><span class="stagelab">mobile C</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div style="padding:24px 20px 70px">
+            <h2 class="h2" style="font-size:26px">Useful references. Useful thinking.</h2>
+            <p class="lead" style="font-size:12.5px;margin-top:10px">A curated starting point for financial and energy-transition research…</p>
+            <div class="tick" style="margin-top:16px"><p class="mono" style="font-size:9px">External references</p></div>
+            <div style="border:1px solid #adadad;padding:14px;margin-top:12px"><div class="ph" style="height:100px">imagery</div><p class="status" style="font-size:8.5px;margin-top:8px">Public data · Third party</p><b style="font-size:15px;display:block;margin-top:4px">Global Solar Atlas</b><p class="mono" style="font-size:9px;margin-top:8px;text-decoration:underline">Explore resource ↗</p></div>
+            <div style="border:1px solid #adadad;padding:14px;margin-top:12px"><div class="ph" style="height:100px">imagery</div><p class="status" style="font-size:8.5px;margin-top:8px">Research · Third party</p><b style="font-size:15px;display:block;margin-top:4px">IRENA publications</b><p class="mono" style="font-size:9px;margin-top:8px;text-decoration:underline">Browse publications ↗</p></div>
+            <div class="tick" style="margin-top:16px"><p class="mono" style="font-size:9px;color:#a5a5a5">Original material · Planned</p></div>
+            <div class="fut" style="margin-top:12px;height:200px;align-items:start;justify-content:start;text-align:left;padding:14px;font-size:9px"><span>Not yet published</span><span style="text-transform:none;font-family:system-ui;font-size:13px;color:#6e6e6e">Models, notes &amp; guides</span><span style="text-transform:none;font-family:system-ui;font-size:11.5px;color:#9a9a9a">…as these become suitable for public release. — non-interactive</span></div>
+            <div class="envb" style="position:static;margin:14px 0;height:50px;border:1px dashed #bbb">environment corridor</div>
+          </div>
+          <div class="cfoot" style="font-size:10.5px"><span class="mono" style="font-size:9px">05 / Resources</span><span>Next: Contact ↓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONTACT ============ -->
+<div class="sect">
+  <h2>6 · Contact — bento influence: restrained</h2>
+  <p class="note">The solarpunk-city finale: substantial corridor visibility, open closing typography, minimal containment, three individual contact actions (LinkedIn · GitHub · Full résumé) and the forthcoming-email statement exactly as worded. Never invented: no email address, no phone, no form.</p>
+
+  <div class="alt"><h3>Contact A — open invitation over the city</h3>
+    <p class="cap"><b>Zero containment.</b> Heading, lead, and disciplines stand open over the city corridor; the three actions sit as hairline-separated entries along one closing rule. The world has the last word.</p>
+    <div class="duo">
+      <div class="stage" style="--h:900px"><span class="stagelab">desktop A</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="envb" style="top:38px;left:0;right:0;bottom:64px">environment corridor — solarpunk city · the concluding stage · substantial visibility</div>
+          <div style="position:absolute;top:170px;left:100px;width:820px">
+            <h2 class="h2">Good work begins with a conversation.</h2>
+            <p class="lead" style="margin-top:20px;max-width:62ch">I am interested in connecting with people and organizations working at the intersection of finance, business strategy, sustainable investment and the energy transition.</p>
+            <div class="tick" style="margin-top:26px"><p class="mono">Professional connections · Collaboration · Opportunities</p></div>
+          </div>
+          <div style="position:absolute;left:100px;right:100px;bottom:150px">
+            <div class="tick"><p class="mono">Find me online</p></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line)">
+              <div style="padding:18px 26px 18px 0;border-right:1px solid var(--line)"><b style="font-size:19px">LinkedIn</b><p class="mono" style="margin-top:6px;text-decoration:underline">Connect ↗</p></div>
+              <div style="padding:18px 26px;border-right:1px solid var(--line)"><b style="font-size:19px">GitHub</b><p class="mono" style="margin-top:6px;text-decoration:underline">Follow work ↗</p></div>
+              <div style="padding:18px 0 18px 26px"><b style="font-size:19px">Full résumé</b><p class="mono" style="margin-top:6px;text-decoration:underline">Open résumé →</p></div>
+            </div>
+            <p class="body" style="font-size:14.5px;color:#7d7d7d;margin-top:16px;max-width:88ch">Explore my professional background, selected analytical work, or connect through LinkedIn. A dedicated public email address will be added separately.</p>
+          </div>
+          <div class="cfoot"><span class="mono">06 / Contact · © 2026 José Aarón Lozano Campos</span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:780px"><span class="stagelab">mobile A</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div class="envb" style="top:38px;left:0;right:0;bottom:46px">environment corridor — mobile city edit</div>
+          <div style="position:absolute;top:64px;left:20px;right:20px">
+            <h2 class="h2" style="font-size:27px">Good work begins with a conversation.</h2>
+            <p class="lead" style="font-size:13px;margin-top:10px">I am interested in connecting with people and organizations working at the intersection of finance, business strategy, sustainable investment and the energy transition.</p>
+            <div class="tick" style="margin-top:12px"><p class="mono" style="font-size:9.5px">Professional connections · Collaboration · Opportunities</p></div>
+          </div>
+          <div style="position:absolute;left:20px;right:20px;bottom:70px">
+            <div class="tick"><p class="mono" style="font-size:9px">Find me online</p></div>
+            <div style="border-bottom:1px solid var(--line);padding:12px 0"><b style="font-size:14.5px">LinkedIn</b><p class="mono" style="font-size:9px;margin-top:3px;text-decoration:underline">Connect ↗</p></div>
+            <div style="border-bottom:1px solid var(--line);padding:12px 0"><b style="font-size:14.5px">GitHub</b><p class="mono" style="font-size:9px;margin-top:3px;text-decoration:underline">Follow work ↗</p></div>
+            <div style="border-bottom:1px solid var(--line);padding:12px 0"><b style="font-size:14.5px">Full résumé</b><p class="mono" style="font-size:9px;margin-top:3px;text-decoration:underline">Open résumé →</p></div>
+            <p class="body" style="font-size:11px;color:#8a8a8a;margin-top:10px">A dedicated public email address will be added separately.</p>
+          </div>
+          <div class="cfoot" style="font-size:10px"><span class="mono" style="font-size:8px">06 / Contact · © 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alt"><h3>Contact B — closing band under the skyline</h3>
+    <p class="cap"><b>The city first, the close pinned beneath it.</b> Upper two-thirds pure corridor; a bottom rule carries invitation left and the “Find me online” block right — the structural sibling of Home B, giving the site entrance and exit the same grammar.</p>
+    <div class="duo">
+      <div class="stage" style="--h:900px"><span class="stagelab">desktop B</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="envb" style="top:38px;left:0;right:0;bottom:300px">environment corridor — solarpunk city · the skyline owns the final view</div>
+          <div style="position:absolute;left:100px;right:100px;bottom:64px;border-top:1px solid #adadad;padding-top:28px;display:grid;grid-template-columns:1.15fr 1fr;gap:60px">
+            <div>
+              <h2 class="h2" style="font-size:38px">Good work begins with a conversation.</h2>
+              <p class="lead" style="font-size:17px;margin-top:14px;max-width:56ch">I am interested in connecting with people and organizations working at the intersection of finance, business strategy, sustainable investment and the energy transition.</p>
+              <div class="tick" style="margin-top:18px"><p class="mono">Professional connections · Collaboration · Opportunities</p></div>
+            </div>
+            <div>
+              <div class="tick"><p class="mono">Find me online</p></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:14px;border-bottom:1px solid var(--line)">
+                <div style="padding:12px 16px 12px 0;border-right:1px solid var(--line)"><b style="font-size:16px">LinkedIn</b><p class="mono" style="font-size:10px;margin-top:4px;text-decoration:underline">Connect ↗</p></div>
+                <div style="padding:12px 16px;border-right:1px solid var(--line)"><b style="font-size:16px">GitHub</b><p class="mono" style="font-size:10px;margin-top:4px;text-decoration:underline">Follow ↗</p></div>
+                <div style="padding:12px 0 12px 16px"><b style="font-size:16px">Full résumé</b><p class="mono" style="font-size:10px;margin-top:4px;text-decoration:underline">Open →</p></div>
+              </div>
+              <p class="body" style="font-size:13.5px;color:#7d7d7d;margin-top:12px">Explore my professional background, selected analytical work, or connect through LinkedIn. A dedicated public email address will be added separately.</p>
+            </div>
+          </div>
+          <div class="cfoot"><span class="mono">06 / Contact · © 2026 José Aarón Lozano Campos</span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:780px"><span class="stagelab">mobile B</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div class="envb" style="top:38px;left:0;right:0;bottom:400px">environment corridor — city</div>
+          <div style="position:absolute;left:20px;right:20px;bottom:46px;border-top:1px solid #adadad;padding-top:14px">
+            <h2 class="h2" style="font-size:23px">Good work begins with a conversation.</h2>
+            <p class="lead" style="font-size:12px;margin-top:8px">I am interested in connecting with people and organizations working at the intersection of finance, business strategy, sustainable investment and the energy transition.</p>
+            <div class="tick" style="margin-top:10px"><p class="mono" style="font-size:9px">Find me online</p></div>
+            <div style="border-bottom:1px solid var(--line);padding:10px 0"><b style="font-size:13.5px">LinkedIn</b><p class="mono" style="font-size:9px;margin-top:3px;text-decoration:underline">Connect ↗</p></div>
+            <div style="border-bottom:1px solid var(--line);padding:10px 0"><b style="font-size:13.5px">GitHub</b><p class="mono" style="font-size:9px;margin-top:3px;text-decoration:underline">Follow ↗</p></div>
+            <div style="border-bottom:1px solid var(--line);padding:10px 0"><b style="font-size:13.5px">Full résumé</b><p class="mono" style="font-size:9px;margin-top:3px;text-decoration:underline">Open →</p></div>
+            <p class="body" style="font-size:10.5px;color:#8a8a8a;margin-top:8px">A dedicated public email address will be added separately.</p>
+          </div>
+          <div class="cfoot" style="font-size:9.5px"><span class="mono" style="font-size:8px">06 / Contact · © 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alt"><h3>Contact C — invitation left, connect rail right</h3>
+    <p class="cap"><b>One hairline, two registers — the closing sibling of Home C.</b> The invitation stands open at left; the three actions and the email note form an annotated rail at right. The most structured reading of “restrained” while the corridor still runs the full stage.</p>
+    <div class="duo">
+      <div class="stage" style="--h:940px"><span class="stagelab">desktop C</span>
+        <div class="board">
+          <div class="hdrph"><span class="mono">persistent header (Nav N1)</span></div>
+          <div class="envb" style="top:38px;left:0;right:0;bottom:64px">environment corridor — solarpunk city · visible through the rail</div>
+          <div style="position:absolute;top:190px;left:100px;width:660px">
+            <h2 class="h2">Good work begins with a conversation.</h2>
+            <p class="lead" style="margin-top:20px;max-width:54ch">I am interested in connecting with people and organizations working at the intersection of finance, business strategy, sustainable investment and the energy transition.</p>
+            <div class="tick" style="margin-top:26px"><p class="mono">Professional connections · Collaboration · Opportunities</p></div>
+          </div>
+          <div style="position:absolute;top:190px;bottom:150px;left:880px;width:1px;background:var(--line)"></div>
+          <div style="position:absolute;top:190px;right:100px;width:380px">
+            <div class="tick"><p class="mono">Find me online</p></div>
+            <p class="body" style="font-size:14px;margin-top:14px;color:#7d7d7d">Explore my professional background, selected analytical work, or connect through LinkedIn. A dedicated public email address will be added separately.</p>
+            <div style="border-bottom:1px solid var(--line);padding:16px 0;margin-top:8px"><b style="font-size:18px">LinkedIn</b><p class="mono" style="font-size:10.5px;margin-top:4px;text-decoration:underline">Connect ↗</p></div>
+            <div style="border-bottom:1px solid var(--line);padding:16px 0"><b style="font-size:18px">GitHub</b><p class="mono" style="font-size:10.5px;margin-top:4px;text-decoration:underline">Follow work ↗</p></div>
+            <div style="border-bottom:1px solid var(--line);padding:16px 0"><b style="font-size:18px">Full résumé</b><p class="mono" style="font-size:10.5px;margin-top:4px;text-decoration:underline">Open résumé →</p></div>
+          </div>
+          <div class="cfoot"><span class="mono">06 / Contact · © 2026 José Aarón Lozano Campos</span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="stage mob" style="--h:800px"><span class="stagelab">mobile C</span>
+        <div class="board-m">
+          <div class="hdrph"><span class="mono">header</span></div>
+          <div class="envb" style="top:38px;left:0;right:0;bottom:46px">environment corridor</div>
+          <div style="position:absolute;top:64px;left:20px;right:20px">
+            <h2 class="h2" style="font-size:26px">Good work begins with a conversation.</h2>
+            <p class="lead" style="font-size:12.5px;margin-top:10px">I am interested in connecting with people and organizations working at the intersection of finance, business strategy, sustainable investment and the energy transition.</p>
+            <div class="tick" style="margin-top:12px"><p class="mono" style="font-size:9.5px">Professional connections · Collaboration · Opportunities</p></div>
+          </div>
+          <div style="position:absolute;left:20px;right:20px;bottom:80px">
+            <div class="tick"><p class="mono" style="font-size:9px">Find me online</p></div>
+            <div style="border-bottom:1px solid var(--line);padding:10px 0"><b style="font-size:13.5px">LinkedIn</b><p class="mono" style="font-size:9px;margin-top:3px;text-decoration:underline">Connect ↗</p></div>
+            <div style="border-bottom:1px solid var(--line);padding:10px 0"><b style="font-size:13.5px">GitHub</b><p class="mono" style="font-size:9px;margin-top:3px;text-decoration:underline">Follow work ↗</p></div>
+            <div style="border-bottom:1px solid var(--line);padding:10px 0"><b style="font-size:13.5px">Full résumé</b><p class="mono" style="font-size:9px;margin-top:3px;text-decoration:underline">Open résumé →</p></div>
+            <p class="body" style="font-size:10.5px;color:#8a8a8a;margin-top:8px">A dedicated public email address will be added separately.</p>
+          </div>
+          <div class="cfoot" style="font-size:10px"><span class="mono" style="font-size:8px">06 / Contact · © 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="mono" style="margin-top:50px;font-size:11px">Wave A (Home · About · Experience) in wireframes-a.html · Full rationale, tables, and open decisions in WIREFRAMES.md</p>
+</body>
+</html>

@@ -44,8 +44,8 @@ Single source of continuity for OpenCode, Codex and ChatGPT sessions. The comple
 
 1. Orchestration configuration — **APPROVED 2026-12-03** (this register).
 2. Formal design brief — **APPROVED 2026-12-03 (boundary #2 closed)**.
-3. Reference research synthesis — pending.
-4. Low-fidelity wireframes — pending.
+3. Reference research synthesis — **APPROVED 2026-12-05 (boundary #3 closed)**.
+4. Low-fidelity wireframes — **presented 2026-12-05 (boundary #4 active)**.
 5. Motion storyboard — pending.
 6. Typography and color — pending.
 7. Materials and environmental artwork — pending.
@@ -70,8 +70,9 @@ Approval of an earlier phase never implies approval of a later one.
 | 0 — Orchestration and environment readiness | **In validation** | Config created; Node 22 + dependencies + Chromium installed; see validation log below |
 | 1 — Design brief | **Draft complete — presented for owner approval (2026-12-03)** | Revised project strategy amendment applied to BRIEF.md; awaiting owner confirmation. Impeccable shape brief written to docs/design/phase-1-brief/BRIEF.md by design-planner; open decisions 1–6 presented to the owner; approval boundary #2 active — no Phase 2 work begun. |
 | 1 — Design brief | **APPROVED (boundary #2 closed, 2026-12-03)** | Amended brief and revised project strategy approved; open decisions 1–6 resolved by the owner (see Phase 1 acceptance log). |
-| 2 — Design reference extraction | **Research complete — presented for owner approval (boundary #3)** | All seven references extracted (5 complete, 2 partial, disclosed); rendered evidence captured (54 JPEGs, 4.4 MB, zero failures); SYNTHESIS.md + REPORT.md on the strong tier; vision-capability limitation disclosed. Awaiting owner approval of boundary #3. |
-| 3–11 | Not started | Sequenced by MASTER-DIRECTIVE.md §17 |
+| 2 — Design reference extraction | **APPROVED (boundary #3 closed, 2026-12-05)** | All seven references extracted (5 complete, 2 partial, disclosed); rendered evidence captured (54 JPEGs, 4.4 MB, zero failures); SYNTHESIS.md + REPORT.md on the strong tier; vision-capability limitation disclosed. Boundary #3 approved by the owner. |
+| 3 — Structural wireframes | **Draft complete — presented for owner structural selection (boundary #4)** | Low-fidelity wireframes produced by the design-planner (both waves): 18 chapter alternatives (3 per chapter) + shared navigation proposal (3 states), delivered as grayscale browser-viewable HTML boards (wireframes-a.html, wireframes-b.html) + WIREFRAMES.md spec (conventions, per-alternative tables, 12 open decisions, comparative guidance). Real content lengths only; no color, artwork, or production animation; future Projects slots clearly labeled as placeholders. Awaiting owner structural selection. |
+| 4–11 | Not started | Sequenced by MASTER-DIRECTIVE.md §17 |
 
 ### Phase 0 validation log
 
@@ -134,4 +135,13 @@ Validated 2026-12-03 by the Phase 0 executing session:
 - **DISCLOSED LIMITATION:** no vision-capable model is available in the current chain (the orchestrator model also lacks image input). Visual-character claims in the research are therefore code-grounded interpretation, with the rendered captures attached as evidence for owner review or future vision-capable review. Boundary #3 (reference research synthesis) is presented with this limitation explicitly stated.
 - **Dependencies:** Phase 1 acceptance log; Wave 1 progress log (above). **Limitations:** the two partial references as disclosed; no vision-based verification of visual claims. Approval boundary #3 remains **pending owner approval** — approval of this presentation does not imply approval of any later boundary.
 - **Phase-state register updated:** Phase 2 row → "Research complete — presented for owner approval (boundary #3)".
+
+## Phase 3 wireframes complete (2026-12-05)
+
+- **Boundary #3 CLOSED:** Phase 2 reference research synthesis **APPROVED** by the owner (2026-12-05). Approval of boundary #3 does not imply approval of any later boundary.
+- **Phase 3 wireframes produced by the design-planner (both waves):** 18 chapter alternatives (3 per chapter) plus a shared navigation proposal (3 states), delivered as grayscale browser-viewable HTML boards — `docs/design/phase-3-wireframes/wireframes-a.html`, `wireframes-b.html` — with `docs/design/phase-3-wireframes/WIREFRAMES.md` spec (conventions, per-alternative tables, 12 open decisions, comparative guidance).
+- **Constraints honored:** real content lengths only; no color, artwork, or production animation; future Projects slots clearly labeled as placeholders.
+- **Status:** draft commit presented for owner structural selection — approval boundary #4 active; no Phase 4 work begun.
+- **Dependencies:** Phase 2 research synthesis (approved). **Limitations:** structural selection at boundary #4 does not imply approval of motion (boundary #5), color/typography, artwork, or any later phase.
+- **Phase-state register updated:** Phase 2 row → APPROVED (boundary #3 closed, 2026-12-05); Phase 3 row → "Draft complete — presented for owner structural selection (boundary #4)".
 
