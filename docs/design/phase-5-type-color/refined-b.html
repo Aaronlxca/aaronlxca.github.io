@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aarón Lozano — Phase 5 · Refined Study B</title>
+<style>
+  :root { --paper:#fafafa; --ink:#202020; --quiet:#535353; --line:#b6b6b6; --field:#ededed; --gutter:clamp(1.125rem, 5.4vw, 5.5rem); --gap:clamp(1rem, 3.2vw, 3.5rem); --header:4rem; color:var(--ink); background:var(--paper); font:100%/1.55 system-ui, sans-serif; }
+  *, *::before, *::after { box-sizing:border-box; }
+  body { margin:0; overflow-wrap:anywhere; }
+  [hidden] { display:none !important; }
+  h1,h2,h3,h4,p,figure,ul,ol,dl,dd { margin:0; }
+  h1,h2,h3,h4 { line-height:1.12; }
+  h1 { font-size:clamp(2.15rem, 4.65vw, 4.9rem); letter-spacing:-.04em; max-width:17ch; }
+  h2 { font-size:clamp(1.95rem, 3.6vw, 3.75rem); letter-spacing:-.035em; max-width:24ch; }
+  h3 { font-size:clamp(1.18rem, 1.65vw, 1.65rem); }
+  h4 { font-size:1rem; }
+  a { color:inherit; text-underline-offset:.22em; }
+  button, select { font:inherit; color:inherit; }
+  select { min-width:0; max-width:100%; }
+  button, select, .action { min-height:44px; border:1px solid #888; background:var(--paper); padding:.45rem .7rem; }
+  button, summary, select { cursor:pointer; }
+  button[aria-pressed="true"], .primary { background:#292929; color:#fff; border-color:#292929; }
+  button[aria-disabled="true"] { color:#595959; border-style:dashed; cursor:default; }
+  :focus-visible { outline:2px solid #222; outline-offset:3px; }
+  summary { min-height:44px; padding:.65rem 0; }
+  .lead { font-size:clamp(1rem, 1.3vw, 1.16rem); max-width:67ch; }
+  .stack > * + * { margin-top:.85rem; }
+  .mono, .env, .placeholder { font: .75rem/1.5 ui-monospace, monospace; color:var(--quiet); letter-spacing:.045em; }
+  .mono, .env { text-transform:uppercase; }
+  .note { font-size:.875rem; color:var(--quiet); }
+  .rule { border-top:1px solid var(--line); padding-top:.75rem; }
+  .tick::before { content:""; display:block; width:1px; height:.45rem; background:var(--line); margin-top:-.75rem; margin-bottom:.35rem; }
+  .controls { display:flex; flex-wrap:wrap; gap:.45rem .65rem; align-items:center; }
+  .action { display:inline-flex; align-items:center; font-weight:650; }
+  .env, .placeholder { display:grid; place-content:center; text-align:center; padding:.8rem; min-width:0; }
+  .env { background:var(--field); border-block:1px dashed var(--line); min-height:5rem; }
+  .placeholder { border:1px dashed #888; background:#f1f1f1; min-height:5rem; }
+  .clean { padding:0; list-style:none; }
+  .sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+  .skip { position:fixed; top:.5rem; left:.5rem; z-index:5; padding:.65rem; color:#fff; background:#222; clip-path:inset(50%); }
+  .skip:focus { clip-path:none; }
+  .site-header { position:relative; z-index:3; background:var(--paper); border-bottom:1px solid var(--line); }
+  .ready .site-header { position:sticky; top:0; }
+  .header-inner { display:flex; justify-content:space-between; align-items:center; gap:.5rem 1.2rem; padding:.4rem var(--gutter); max-width:100rem; margin:auto; }
+  .brand { font-weight:750; text-decoration:none; white-space:nowrap; }
+  .brand span { margin-left:.15em; }
+  .desktop-nav, .desktop-tools, .chapter-rail, .desktop-roles, .desktop-role-detail { display:none; }
+  .mobile-menu summary { display:list-item; padding-inline:.45rem; }
+  .menu-panel { padding:.65rem var(--gutter) 1rem; background:var(--paper); border-bottom:1px solid var(--line); }
+  .ready .menu-panel { position:absolute; inset-inline:0; top:100%; max-height:calc(100vh - var(--header)); max-height:calc(100dvh - var(--header)); overflow:auto; }
+  .menu-panel nav a { display:flex; gap:1rem; align-items:center; min-height:44px; border-top:1px solid var(--line); text-decoration:none; }
+  .menu-panel .controls { margin-top:.6rem; }
+  .ready .mobile-menu::after { content:""; position:absolute; bottom:-4px; left:0; right:0; height:3px; pointer-events:none; background:linear-gradient(to right,#555 var(--progress,16.67%), #d8d8d8 0); }
+  [aria-current="location"] { font-weight:750; text-decoration:underline !important; }
+  main, .chapter { scroll-margin-top:calc(var(--header) + .4rem); }
+  .chapter { border-bottom:1px solid var(--line); }
+  #all-work { scroll-margin-top:calc(var(--header) + .65rem); }
+  .shell { width:100%; max-width:100rem; margin-inline:auto; padding:clamp(2rem, 6vh, 4.75rem) var(--gutter) 1.15rem; }
+  .chapter-footer { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.35rem 1rem; border-top:1px solid var(--line); margin-top:clamp(1.6rem, 4vw, 4rem); padding:.45rem 0 0; min-height:3rem; }
+  .chapter-footer a { display:inline-flex; align-items:center; min-height:44px; }
+  .home-stage { display:grid; gap:var(--gap); }
+  .identity { font-size:1.05rem; }
+  .home-actions { margin-top:1.35rem; }
+  .home-rail { display:grid; gap:.85rem; }
+  .home-ground { margin-top:var(--gap); }
+  .method { margin-top:clamp(1.75rem, 4vw, 3.5rem); }
+  .method fieldset { border:0; padding:0; margin:0; min-width:0; }
+  .method legend { padding:0; margin-bottom:.2rem; }
+  .method label { display:inline-flex; gap:.35rem; align-items:center; min-height:44px; }
+  .method input { accent-color:var(--ink); }
+  .method label:has(:checked) { text-decoration:underline; text-underline-offset:.18em; }
+  .method-body { display:grid; gap:1.15rem; margin-top:.85rem; }
+  .method-figure { min-height:8rem; place-items:center; }
+  .method-figure svg { display:block; width:min(100%, 15rem); height:auto; margin-inline:auto; }
+  .method-network, .method-direction { display:none; }
+  .method[data-stage="1"] .method-network, .method[data-stage="2"] .method-network,
+  .method[data-stage="2"] .method-direction { display:inline; }
+  .method[data-stage="2"] .method-network { stroke-dasharray:3 4; }
+  .ready .method-steps { display:grid; }
+  .ready .method-steps > li { grid-area:1 / 1; visibility:hidden; }
+  .ready .method-steps > [data-current] { visibility:visible; }
+  .method-steps p { margin-top:.45rem; }
+  .method-support { display:grid; gap:.6rem; margin-top:.75rem; }
+  .method-support div { border-top:1px dashed var(--line); padding-top:.4rem; }
+  .method-support dd { margin-top:.2rem; }
+  @media (min-width:42rem) {
+    .method-support { grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
+  }
+  @media (max-width:41.99rem) {
+    .method fieldset .controls { display:grid; gap:.15rem; }
+  }
+  .biography { margin-top:clamp(1.65rem, 4vw, 3.5rem); display:grid; gap:var(--gap); }
+  .role-stage { margin-top:var(--gap); }
+  .role-disclosure { border-top:1px solid var(--line); }
+  .role-disclosure:last-child { border-bottom:1px solid var(--line); }
+  .role-disclosure summary { padding:.65rem .2rem; }
+  .role-disclosure summary .meta { display:block; padding-left:1rem; }
+  .role-disclosure[open] summary strong { text-decoration:underline; text-underline-offset:.2em; }
+  .role-panel { padding:1rem 0 1.25rem .9rem; border-left:1px solid var(--line); }
+  .role-panel, .role-outcome { display:grid; align-content:start; gap:.8rem; }
+  .role-copy ul { padding-left:1.15rem; }
+  .role-copy li + li { margin-top:.35rem; }
+  .role-outcome { border-top:1px solid var(--line); padding-top:.75rem; }
+  .role-artifact { min-height:5.25rem; }
+  .counts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.45rem .8rem; }
+  .counts li { border-top:1px solid var(--line); padding-top:.35rem; font-size:.875rem; }
+  .counts strong { display:block; font-size:clamp(1.65rem, 4vw, 3.65rem); font-variant-numeric:tabular-nums; line-height:1.1; margin-bottom:.35rem; }
+  .project-intro { display:grid; gap:var(--gap); }
+  .project-ground { margin-block:var(--gap); }
+  .gallery, .standard-row { display:grid; gap:var(--gap); }
+  .project-slot .placeholder { margin-bottom:.85rem; }
+  .project-slot h3 { margin-top:.35rem; }
+  .project-slot p:not(.mono) { max-width:65ch; }
+  .project-slot details { margin-top:.5rem; border-top:1px solid var(--line); }
+  .project-slot details p { margin:0 0 .65rem; }
+  .featured .placeholder { min-height:clamp(9rem, 19vw, 18rem); }
+  .support .placeholder, .standard .placeholder { min-height:clamp(6rem, 12vw, 11rem); }
+  .gallery-edge { display:none; }
+  .future { align-self:start; min-height:8.5rem; }
+  .future span { display:block; text-transform:none; }
+  .all-work > ul li { border-top:1px solid var(--line); padding:.55rem 0; }
+  .network { margin-block:var(--gap); }
+  .resource-filters { margin-bottom:.7rem; }
+  .resource-controls { margin-bottom:.4rem; }
+  .track { display:flex; gap:1rem; overflow-x:auto; padding:.35rem .3rem 1rem; margin-inline:-.3rem; }
+  .resource { flex:0 0 var(--span); min-width:0; border-top:1px solid var(--line); padding:.7rem .55rem .65rem; }
+  .resource.small { --span:clamp(min(15rem, 88%), 28%, 100%); }
+  .resource.medium { --span:clamp(min(18rem, 91%), 38%, 100%); }
+  .resource.large { --span:clamp(min(19rem, 97%), 56%, 100%); }
+  .resource .placeholder { min-height:4.65rem; }
+  .resource.planned, .resource.test { border:1px dashed var(--line); }
+  .resource a { display:inline-flex; align-items:center; min-height:44px; }
+  .test-settings { margin-top:1rem; }
+  .test-settings .controls { margin-top:.35rem; }
+  .empty { min-height:6.5rem; padding:1.1rem 0; }
+  .city { min-height:clamp(15rem, 51vh, 40rem); }
+  .closing { display:grid; gap:var(--gap); padding-top:1.15rem; }
+  .contact-actions { display:grid; }
+  .contact-actions a { display:flex; align-items:center; min-height:44px; border-top:1px solid var(--line); }
+  #contact .shell { padding-top:1.25rem; }
+  @media (min-width:42rem) {
+    .home-stage { grid-template-columns:minmax(0, 1.9fr) minmax(0, 1fr); align-items:start; }
+    .biography { grid-template-columns:minmax(0,1fr) minmax(5rem,.22fr) minmax(0,1fr); }
+    .biography .env { border-block:0; border-inline:1px dashed var(--line); }
+    .project-intro { grid-template-columns:minmax(0, 2fr) minmax(0, 1fr); align-items:end; }
+    .gallery { grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:clamp(.7rem, 1.5vw, 1.5rem); row-gap:var(--gap); }
+    .featured { grid-column:1 / 9; }
+    .support { grid-column:9 / -1; margin-top:clamp(1.25rem, 5vw, 5rem); }
+    .standard-row { grid-column:1 / -1; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); }
+    .gallery-gap { display:none; }
+    .closing { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
+    .contact-actions { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35rem; }
+  }
+  @media (min-width:64rem) {
+    .ready .desktop-nav, .ready .desktop-tools { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem .75rem; }
+    .desktop-nav a, .desktop-tools a { display:inline-flex; align-items:center; min-height:44px; }
+    .desktop-nav a { text-decoration:none; }
+    .ready .mobile-menu { display:none; }
+    .cascade .chapter:not([data-active]) { display:none; }
+    .cascade .chapter { min-height:calc(100vh - var(--header)); min-height:calc(100svh - var(--header)); }
+    .cascade .shell { display:flex; flex-direction:column; min-height:inherit; }
+    .cascade #contact .shell { min-height:0; }
+    .cascade .chapter-footer { margin-top:auto; }
+    .cascade .before-footer { margin-bottom:clamp(1.6rem, 4vw, 4rem); }
+    .home-stage { grid-template-columns:minmax(0, 8fr) minmax(0, 4fr); gap:clamp(2.5rem, 8vw, 8rem); }
+    .home-ground { min-height:clamp(5.5rem, 14vh, 10rem); }
+    .method-body { grid-template-columns:minmax(0, 1fr) minmax(0, 2.2fr); }
+    .method-figure { min-height:11rem; }
+    .ready .role-stage { display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 7fr); align-items:start; }
+    .ready .desktop-roles { display:block; grid-column:1; padding-right:var(--gap); }
+    .ready .desktop-role-detail { display:block; grid-column:2; }
+    .ready .mobile-roles { display:none; }
+    .desktop-roles button { border:0; border-top:1px solid var(--line); width:100%; text-align:left; padding:.6rem .5rem; }
+    .desktop-roles li:last-child button { border-bottom:1px solid var(--line); }
+    .desktop-roles button span { display:block; font-size:.84rem; }
+    .desktop-roles button[aria-pressed="true"] { background:#e4e4e4; color:var(--ink); }
+    .desktop-roles button[aria-pressed="true"] strong { text-decoration:underline; text-underline-offset:.2em; }
+    .desktop-role-detail .role-panel { padding:1rem 0 0 0; border-left:0; grid-template-columns:repeat(12,minmax(0,1fr)); gap:1.15rem; align-items:start; }
+    .desktop-role-detail .role-copy { grid-column:1 / 8; }
+    .desktop-role-detail .role-artifact { grid-column:9 / -1; margin-top:2rem; }
+    .desktop-role-detail .role-outcome { grid-column:4 / -1; }
+    .desktop-role-detail .qualitative .role-artifact { grid-column:1 / 5; grid-row:2; margin:0; }
+    .desktop-role-detail .qualitative .role-outcome { grid-column:6 / -1; }
+    .desktop-role-detail .limited .role-outcome { grid-column:7 / -1; }
+    .gallery-shell { display:grid; grid-template-columns:clamp(2.5rem,6vw,6rem) minmax(0,1fr); gap:1rem; }
+    .gallery-edge { display:grid; writing-mode:vertical-rl; border-inline:1px dashed var(--line); border-block:0; align-content:start; }
+    .city { min-height:clamp(19rem, 55vh, 43rem); }
+  }
+  @media (min-width:76rem) and (min-height:30rem) {
+    .ready .chapter-rail { display:grid; position:fixed; inset-inline-start:.45rem; top:50%; z-index:2; transform:translateY(-50%); }
+    .chapter-rail a { display:grid; width:2rem; height:1.85rem; place-items:center; text-decoration:none; }
+    .chapter-rail a::before { content:""; width:.42rem; height:.42rem; border-radius:50%; border:1px solid #555; }
+    .chapter-rail [aria-current="location"]::before { background:#444; }
+  }
+  @media (max-height:24rem) {
+    .ready .site-header { position:relative; }
+    main, .chapter, #all-work { scroll-margin-top:0; }
+    .ready:not(.cascade) .menu-panel { position:static; max-height:none; }
+    .ready:not(.cascade) .header-inner { flex-wrap:wrap; }
+    .ready:not(.cascade) .mobile-menu[open] { flex-basis:100%; }
+    .ready:not(.cascade) .menu-panel { padding-inline:0; }
+  }
+</style>
+<link rel="stylesheet" href="studies.css">
+<link rel="stylesheet" href="refined-b.css">
+</head>
+<body data-study="b">
+<a class="skip" href="#main">Skip to chapter content</a>
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#home" aria-label="aaron.lozano, home">aaron.lozano<span aria-hidden="true">.</span></a>
+    <nav class="desktop-nav" aria-label="Chapters">
+      <a href="#home" data-chapter="home" aria-current="location">Home</a>
+      <a href="#about" data-chapter="about">About</a>
+      <a href="#experience" data-chapter="experience">Experience</a>
+      <a href="#projects" data-chapter="projects">Projects</a>
+      <a href="#resources" data-chapter="resources">Resources</a>
+      <a href="#contact" data-chapter="contact">Contact</a>
+    </nav>
+    <div class="desktop-tools">
+      <button type="button" data-pause aria-pressed="false" aria-describedby="pause-note">Pause scene</button>
+      <span class="note">Prototype only</span>
+      <a href="../../../resume.html">Résumé</a>
+    </div>
+    <details class="mobile-menu" id="chapter-menu">
+      <summary>Menu</summary>
+      <div class="menu-panel">
+        <nav aria-label="Chapters">
+          <a href="#home" data-chapter="home" aria-current="location"><span class="mono" aria-hidden="true">01</span> Home</a>
+          <a href="#about" data-chapter="about"><span class="mono" aria-hidden="true">02</span> About</a>
+          <a href="#experience" data-chapter="experience"><span class="mono" aria-hidden="true">03</span> Experience</a>
+          <a href="#projects" data-chapter="projects"><span class="mono" aria-hidden="true">04</span> Projects</a>
+          <a href="#resources" data-chapter="resources"><span class="mono" aria-hidden="true">05</span> Resources</a>
+          <a href="#contact" data-chapter="contact"><span class="mono" aria-hidden="true">06</span> Contact</a>
+        </nav>
+        <div class="controls">
+          <a class="action" href="../../../resume.html">Résumé</a>
+          <button type="button" data-pause aria-pressed="false" aria-describedby="pause-note">Pause scene</button>
+          <span class="note">Prototype only</span>
+        </div>
+      </div>
+    </details>
+    <span id="pause-note" class="sr">Prototype only. The scene is static in both states.</span>
+  </div>
+</header>
+<nav class="chapter-rail" aria-label="Chapter shortcuts">
+  <a href="#home" data-chapter="home" aria-label="Home" title="Home" aria-current="location"></a>
+  <a href="#about" data-chapter="about" aria-label="About" title="About"></a>
+  <a href="#experience" data-chapter="experience" aria-label="Experience" title="Experience"></a>
+  <a href="#projects" data-chapter="projects" aria-label="Projects" title="Projects"></a>
+  <a href="#resources" data-chapter="resources" aria-label="Resources" title="Resources"></a>
+  <a href="#contact" data-chapter="contact" aria-label="Contact" title="Contact"></a>
+</nav>
+<main id="main" tabindex="-1">
+  <section class="chapter" id="home" aria-labelledby="home-heading" data-active>
+    <div class="shell">
+      <div class="before-footer">
+        <div class="home-stage">
+          <div class="stack">
+            <h1 id="home-heading" tabindex="-1">Using business &amp; technology for social &amp; <span class="study-display-accent">environmental impact.</span></h1>
+            <p class="identity">Hi, I’m <strong>Aarón Lozano.</strong></p>
+            <p class="lead">I work across finance, business strategy and technology—evaluating opportunities, improving business systems and turning complex information into practical decisions. I’m especially interested in applying that work to financial empowerment, renewable energy and more sustainable ways of producing and growing.</p>
+            <div class="controls home-actions">
+              <a class="action primary" href="#projects">Explore my work</a>
+              <a class="action" href="../../../resume.html">View my résumé</a>
+            </div>
+          </div>
+          <div class="home-rail" aria-hidden="true">
+            <svg class="portrait" viewBox="0 0 336 436" focusable="false">
+              <path d="M15 417 53 327 84 310 99 245 79 198 94 109 142 44 197 13 245 25 272 70 283 157 253 237 267 307 306 344 323 417Z" />
+            </svg>
+          </div>
+        </div>
+        <div class="env home-ground" aria-hidden="true"></div>
+      </div>
+      <footer class="chapter-footer">
+        <div class="home-metadata">
+          <span class="mono">01 / Home</span>
+          <div><p class="mono">Finance · Business strategy · Technology</p><p class="note">Investment analysis · Business systems · Sustainable finance</p></div>
+        </div>
+        <a href="#about">Next: About</a>
+      </footer>
+    </div>
+  </section>
+
+  <section class="chapter" id="about" aria-labelledby="about-heading">
+    <div class="shell">
+      <div class="before-footer">
+        <header class="stack">
+          <h2 id="about-heading" tabindex="-1">I like figuring out how things fit together.</h2>
+          <p class="lead">My journey into finance began with curiosity. While exploring entrepreneurship and digital businesses, I discovered trading and cryptocurrencies. What started as an interest in financial markets became a fascination with analysis, complexity, and how deeply finance connects to nearly every aspect of a business. That curiosity eventually led me to pursue a degree in Finance and Banking.</p>
+        </header>
+        <section class="method rule tick stack" aria-labelledby="method-heading" data-stage="0">
+          <h3 id="method-heading">How I approach a problem</h3>
+          <fieldset>
+            <legend class="mono">Explore the methodology · choose a step</legend>
+            <div class="controls">
+              <label><input type="radio" name="terrain-step" value="0" aria-controls="method-detail" checked> <span>01 · Break it down</span></label>
+              <label><input type="radio" name="terrain-step" value="1" aria-controls="method-detail"> <span>02 · Connect the pieces</span></label>
+              <label><input type="radio" name="terrain-step" value="2" aria-controls="method-detail"> <span>03 · Turn understanding into action</span></label>
+            </div>
+          </fieldset>
+          <div class="method-body">
+            <figure class="placeholder method-figure">
+              <svg viewBox="0 0 240 100" aria-hidden="true" focusable="false">
+                <path class="method-network" d="M32 24Q64 26 86 50T146 50L207 50M32 76Q64 74 86 50M86 21L86 50L86 79" fill="none" stroke="#595959" stroke-width="1.5"/>
+                <path class="method-direction" d="M32 24Q64 26 86 50T146 50L222 50M214 42L222 50L214 58M32 76Q64 74 86 50" fill="none" stroke="#202020" stroke-width="2.5"/>
+                <g fill="#fafafa" stroke="#202020" stroke-width="1.5">
+                  <circle cx="32" cy="24" r="6"/><circle cx="32" cy="76" r="6"/>
+                  <circle cx="86" cy="21" r="6"/><circle cx="86" cy="50" r="6"/><circle cx="86" cy="79" r="6"/>
+                  <circle cx="146" cy="50" r="6"/><circle cx="207" cy="50" r="6"/>
+                </g>
+              </svg>
+              <figcaption>Shared system · structural sketch<br><span id="method-state">01 · Separate elements</span></figcaption>
+            </figure>
+            <div class="method-detail rule" id="method-detail">
+              <ol class="method-steps clean" aria-live="polite" aria-atomic="true">
+                <li data-method-step data-current>
+                  <h4>01. Break it down</h4>
+                  <p>Understand the problem, investigate its individual components, and challenge the assumptions behind it.</p>
+                  <dl class="method-support">
+                    <div><dt class="mono">Supporting concepts · placeholder</dt><dd class="note">Space to list the components, assumptions, or questions worth examining.</dd></div>
+                    <div><dt class="mono">Practical example · placeholder</dt><dd class="note">Space for an example of how to test an assumption.</dd></div>
+                  </dl>
+                </li>
+                <li data-method-step>
+                  <h4>02. Connect the pieces</h4>
+                  <p>Map relationships, identify dependencies, and understand how changes in one part affect the larger system.</p>
+                  <dl class="method-support">
+                    <div><dt class="mono">Supporting concepts · placeholder</dt><dd class="note">Space to explain a dependency or a relationship in the diagram.</dd></div>
+                    <div><dt class="mono">Practical example · placeholder</dt><dd class="note">Space to show how a change in one element could affect another.</dd></div>
+                  </dl>
+                </li>
+                <li data-method-step>
+                  <h4>03. Turn understanding into action</h4>
+                  <p>Develop a practical strategy, communicate the reasoning behind it, and help coordinate its implementation.</p>
+                  <dl class="method-support">
+                    <div><dt class="mono">Supporting concepts · placeholder</dt><dd class="note">Space to explain how findings inform a decision.</dd></div>
+                    <div><dt class="mono">Practical example · placeholder</dt><dd class="note">Space to illustrate how the analysis could inform a next step.</dd></div>
+                  </dl>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+        <div class="biography">
+          <p>My perspective changed while developing <strong>La Camelia</strong>, a university venture project that became a competition entry. Coming from a family of cattle farmers and having grown up surrounded by Colorado's natural landscapes, I was drawn to the possibility of building businesses that could be financially viable while improving people's livelihoods and respecting the environment. The intersection of finance, science, technology, and human welfare made the challenge all the more fascinating.</p>
+          <div class="env">Watershed</div>
+          <div class="stack">
+            <p>Today, I approach problems as interconnected systems. I enjoy breaking them down, understanding how their components interact, and developing solutions that bring the bigger picture into focus. Just as importantly, I enjoy working with people—communicating the story behind the numbers, coordinating ideas, and helping turn a strategy into something tangible.</p>
+            <p>I'm particularly interested in where finance and technology can create meaningful opportunities, from making financial services more accessible and understandable to advancing clean energy and regenerative production systems.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="chapter-footer"><span class="mono">02 / About</span><a href="#experience">Next: Experience</a></footer>
+    </div>
+  </section>
+
+  <section class="chapter" id="experience" aria-labelledby="experience-heading">
+    <div class="shell">
+      <div class="before-footer">
+        <header class="stack">
+          <h2 id="experience-heading" tabindex="-1">Work that connects strategy with reality.</h2>
+          <p class="lead">From investment-readiness processes to SME financial systems and operational analysis, my experience combines financial judgment with practical execution.</p>
+          <a class="action" href="../../../resume.html">Explore full résumé</a>
+        </header>
+        <div class="experience-views controls" role="group" aria-label="Experience views" hidden>
+          <button type="button" data-experience-view aria-controls="professional-view" aria-pressed="true">Professional experience</button>
+          <button type="button" data-experience-view aria-controls="education-view" aria-pressed="false">Education and credentials</button>
+        </div>
+        <div class="role-stage" id="professional-view">
+          <nav class="desktop-roles" aria-label="Career chronology">
+            <p class="mono">Career chronology</p>
+            <ol class="clean">
+              <li><button type="button" data-role="teleperformance" aria-controls="role-current" aria-pressed="false"><strong>Customer Experience Subject Matter Expert &amp; Coach</strong><span>Teleperformance · 2026–Present</span></button></li>
+              <li><button type="button" data-role="consulting" aria-controls="role-current" aria-pressed="false"><strong>Strategic Finance &amp; Technology · Project-based</strong><span>Independent consulting · 2022–Present</span></button></li>
+              <li><button type="button" data-role="navigator" aria-controls="role-current" aria-pressed="true"><strong>Product Manager &amp; Investment Analyst</strong><span>SVX Mexico · 2021–2023</span></button></li>
+              <li><button type="button" data-role="fellow" aria-controls="role-current" aria-pressed="false"><strong>Fellow · Research &amp; Investor Relations Support</strong><span>SVX Mexico · 2020–2021</span></button></li>
+            </ol>
+          </nav>
+          <div id="role-current" class="desktop-role-detail" role="region" aria-label="Selected role detail"></div>
+          <p id="role-status" class="sr" role="status"></p>
+          <div class="mobile-roles" aria-label="Career chronology" role="group">
+            <p class="mono">Career chronology · Expand a role</p>
+            <details class="role-disclosure" id="career-teleperformance">
+              <summary><strong>Customer Experience Subject Matter Expert &amp; Coach</strong><span class="meta mono">Teleperformance · 2026–Present</span></summary>
+              <article class="role-panel qualitative" aria-labelledby="role-teleperformance-title">
+                <div class="role-copy stack">
+                  <h3 id="role-teleperformance-title">Customer Experience Subject Matter Expert &amp; Coach</h3>
+                  <p class="mono">Teleperformance · 2026–Present</p>
+                  <p>Operational investigation, structured incident reporting, team guidance and recurring-issue analysis.</p>
+                  <h4>Verified highlight</h4>
+                  <p>Prepare incident reports and maintain visibility of outstanding cases through technical review and resolution.</p>
+                </div>
+                <div class="role-outcome"><h4>Documented output · Qualitative</h4><p>Operational performance findings translated into process guidance and training. No measured improvement is claimed here.</p></div>
+              </article>
+            </details>
+            <details class="role-disclosure" id="career-consulting">
+              <summary><strong>Strategic Finance &amp; Technology · Project-based</strong><span class="meta mono">Independent consulting · 2022–Present</span></summary>
+              <article class="role-panel qualitative" aria-labelledby="role-consulting-title">
+                <div class="role-copy stack">
+                  <h3 id="role-consulting-title">Strategic Finance &amp; Technology · Project-based</h3>
+                  <p class="mono">Independent consulting · 2022–Present</p>
+                  <p>SME cash-flow and working-capital analysis, financial reporting, and practical process improvement.</p>
+                  <h4>Verified highlight</h4>
+                  <p>Built an investment case for a proposed restaurant expansion, evaluating operating projections and capital recovery.</p>
+                </div>
+                <aside class="placeholder role-artifact">Optional artifact slot · Hypothetical investment-case exhibit, not a client file</aside>
+                <div class="role-outcome"><h4>Decision supported · Qualitative</h4><p>The analysis supported a No-Go decision on the proposed expansion.</p></div>
+              </article>
+            </details>
+            <details class="role-disclosure" id="career-navigator" open>
+              <summary><strong>Product Manager &amp; Investment Analyst</strong><span class="meta mono">SVX Mexico · 2021–2023</span></summary>
+              <article class="role-panel numeric" aria-labelledby="role-navigator-title">
+                <div class="role-copy stack">
+                  <h3 id="role-navigator-title">Product Manager &amp; Investment Analyst</h3>
+                  <p class="mono">SVX Mexico · 2021–2023</p>
+                  <p>Led the Sustainable Investments Navigator, supported venture assessments and investment readiness, and produced institutional reporting.</p>
+                  <h4>Verified highlight</h4>
+                  <p>Led the Navigator's product scope, developer coordination, functional testing and ongoing operation.</p>
+                </div>
+                <aside class="placeholder role-artifact">Optional artifact slot · Hypothetical workflow exhibit, not an original deliverable</aside>
+                <div class="role-outcome">
+                  <h4>Historical evidence · SVX Mexico</h4>
+                  <p>Sustainable Investments Navigator</p>
+                  <ol class="counts clean" aria-label="Navigator evaluation stages">
+                    <li><strong>65</strong> ventures entered the evaluation workflow</li>
+                    <li><strong>35</strong> received deeper assessments</li>
+                    <li><strong>25</strong> vetted ventures published</li>
+                  </ol>
+                  <p class="note">Venture-evaluation workflow — not investment results or firm-wide totals. The first two counts are approximate.</p>
+                </div>
+              </article>
+            </details>
+            <details class="role-disclosure" id="career-fellow">
+              <summary><strong>Fellow · Research &amp; Investor Relations Support</strong><span class="meta mono">SVX Mexico · 2020–2021</span></summary>
+              <article class="role-panel limited" aria-labelledby="role-fellow-title">
+                <div class="role-copy stack">
+                  <h3 id="role-fellow-title">Fellow · Research &amp; Investor Relations Support</h3>
+                  <p class="mono">SVX Mexico · 2020–2021</p>
+                  <p>Contributed to financial reviews, research, and early Navigator development.</p>
+                </div>
+                <div class="role-outcome"><h4>Documented contribution · Limited evidence</h4><p>Supported financial-model reviews, research projects and meeting coordination.</p></div>
+              </article>
+            </details>
+          </div>
+        </div>
+        <div class="education-view" id="education-view" hidden>
+          <section aria-labelledby="academic-heading">
+            <h3 id="academic-heading">Academic background</h3>
+            <ul class="academic-list clean" role="list">
+              <li>
+                <p class="mono">Completed · Degree issued in 2024</p>
+                <h4>Bachelor's in Finance &amp; Banking</h4>
+                <p>Escuela Bancaria y Comercial · Mexico</p>
+              </li>
+              <li>
+                <p class="mono">Planned study · Intent only</p>
+                <h4>Renewable Energy Engineering</h4>
+              </li>
+            </ul>
+          </section>
+          <details class="training" open>
+            <summary>Additional training</summary>
+            <ul class="training-list clean" role="list">
+              <li><strong>Data Scientist: Inference Specialist</strong><span class="note">Codecademy · <time datetime="2025">2025</time></span></li>
+              <li><strong>Impact Measurement and ESG Criteria</strong><span class="note">Terra Etica · <time datetime="2025">2025</time></span></li>
+              <li><strong>DeFi: The Future of Finance</strong><span class="note">Duke University / Coursera · <time datetime="2024">2024</time></span></li>
+              <li><strong>Forest Carbon Projects</strong><span class="note">ANIQ &amp; Mexico CO₂ · <time datetime="2022">2022</time></span></li>
+              <li><strong>Fundamental Analysis</strong><span class="note">Mexican Stock Exchange · <time datetime="2021">2021</time></span></li>
+            </ul>
+          </details>
+        </div>
+      </div>
+      <footer class="chapter-footer"><span class="mono">03 / Experience</span><a href="#projects">Next: Projects</a></footer>
+    </div>
+  </section>
+
+  <section class="chapter" id="projects" aria-labelledby="projects-heading">
+    <div class="shell">
+      <div class="before-footer">
+        <div class="project-intro">
+          <header class="stack">
+            <h2 id="projects-heading" tabindex="-1">Ideas into action. Evidence into impact.</h2>
+            <p class="lead">Representative work and research, with the analytical question, contribution and stage made explicit. Project details are summarized where original files are confidential.</p>
+          </header>
+          <aside class="rule tick stack" aria-label="Curated project preview">
+            <p class="mono">Curated selection · Prototype</p>
+            <p>Three existing examples. Feature choice changes placement, not project status.</p>
+            <div class="controls">
+              <label for="feature-choice">Demo feature</label>
+              <select id="feature-choice" aria-controls="project-gallery">
+                <option value="solar">Solar investment analysis</option>
+                <option value="carbon">Carbon-market research</option>
+                <option value="navigator">Sustainable Investments Navigator</option>
+              </select>
+            </div>
+            <a href="#all-work" id="open-all-work">View all work</a>
+            <p id="feature-status" class="sr" role="status"></p>
+          </aside>
+        </div>
+        <div class="env project-ground">Environment corridor · Renewables</div>
+        <div class="gallery-shell">
+          <div class="env gallery-edge">Renewables · Gallery edge</div>
+          <div class="gallery" id="project-gallery" aria-label="Project slots" role="group">
+            <div class="project-slot featured" id="slot-feature" data-slot-label="Featured">
+              <article data-project="solar">
+                <div class="placeholder" data-media-label>Featured slot · Reserved project media</div>
+                 <p class="mono">Independent study · Theoretical portfolio exercise · <strong class="study-project-status">In progress</strong></p>
+                <h3>Utility-scale solar investment analysis</h3>
+                <p>Developing a hypothetical 100 MWac solar PV case in Sonora to explore project economics, energy assumptions and financial decision-making.</p>
+                <details><summary>Read the scope</summary><p>The planned analytical framework covers generation, capital and operating costs, financing, investment returns and sensitivities. A finished model or investment recommendation is not yet published.</p></details>
+              </article>
+            </div>
+            <div class="env gallery-gap">Renewables · Gap between feature and supporting work</div>
+            <div class="project-slot support" id="slot-support" data-slot-label="Supporting">
+              <article data-project="carbon">
+                <div class="placeholder" data-media-label>Supporting slot · Reserved project media</div>
+                 <p class="mono">Climate finance research · Research contribution · <strong class="study-project-status">Completed</strong></p>
+                <h3>Carbon-market research in Mexico</h3>
+                <p>Built Looker dashboards contributing to a USAID-supported study of Mexico's carbon markets, turning research and data into structured analytical reporting.</p>
+                <details><summary>Read the approach</summary><p>My contribution focused on dashboard development and analytical reporting. The research was an institutional effort; this portfolio does not reproduce unpublished data or claim sole authorship.</p></details>
+              </article>
+            </div>
+            <div class="standard-row">
+              <div class="project-slot standard" id="slot-standard" data-slot-label="Standard">
+                <article data-project="navigator">
+                  <div class="placeholder" data-media-label>Standard slot · Reserved project media</div>
+                   <p class="mono">Venture assessment · Professional project · <strong class="study-project-status">Completed</strong> · Historical, SVX Mexico</p>
+                  <h3>Sustainable Investments Navigator</h3>
+                  <p>Led product development and structured venture-screening processes for SVX Mexico, supporting investment-readiness evaluation and financial decision-making.</p>
+                  <details><summary>Read the approach</summary><p>The evaluation funnel used questionnaires, spreadsheet calculations and deeper assessments: approximately 65 companies entered, 35 underwent more detailed reviews and 25 vetted ventures were published.</p></details>
+                </article>
+              </div>
+              <div class="placeholder future"><strong>Illustrative future slot · Not published</strong><span>Scope examples only: Onalli, financial models, independently developed apps, analytical tools, research or THE BRIEF.</span></div>
+            </div>
+          </div>
+        </div>
+        <details class="all-work rule" id="all-work">
+          <summary>All work · Prototype index</summary>
+          <p class="note">The same three verified entries, indexed separately to demonstrate secondary access. No additional published work is represented here.</p>
+          <ul class="clean">
+            <li><strong>Utility-scale solar investment analysis</strong> <span class="note">· Independent theoretical exercise, in progress</span></li>
+            <li><strong>Carbon-market research in Mexico</strong> <span class="note">· Completed research contribution</span></li>
+            <li><strong>Sustainable Investments Navigator</strong> <span class="note">· Completed historical project for SVX Mexico</span></li>
+          </ul>
+        </details>
+        <p class="note">Independent initiatives, including a future business-assessment experience, will be connected when their public-facing materials are validated.</p>
+      </div>
+      <footer class="chapter-footer"><span class="mono">04 / Projects</span><a href="#resources">Next: Resources</a></footer>
+    </div>
+  </section>
+
+  <section class="chapter" id="resources" aria-labelledby="resources-heading">
+    <div class="shell">
+      <div class="before-footer">
+        <header class="stack">
+          <h2 id="resources-heading" tabindex="-1">Useful references. Useful thinking.</h2>
+          <p class="lead">A curated starting point for financial and energy-transition research. External resources belong to their publishers; original models and notes will be published after review.</p>
+        </header>
+        <div class="env network">Environment corridor · Networks</div>
+        <div class="resource-filters controls rule tick" role="group" aria-label="Filter resources">
+          <button type="button" data-filter="all" aria-pressed="true" aria-controls="resource-track">All</button>
+          <button type="button" data-filter="data" aria-pressed="false" aria-controls="resource-track">Public data</button>
+          <button type="button" data-filter="research" aria-pressed="false" aria-controls="resource-track">Research</button>
+          <button type="button" data-filter="original" aria-pressed="false" aria-controls="resource-track">Planned original material</button>
+        </div>
+        <div class="resource-controls controls" role="group" aria-label="Resource carousel controls">
+          <button type="button" id="resource-prev" aria-disabled="true" aria-controls="resource-track">Previous</button>
+          <button type="button" id="resource-next" aria-disabled="true" aria-controls="resource-track">Next</button>
+          <p class="note" id="resource-position" role="status">3 entries</p>
+        </div>
+        <p class="sr" id="track-help">Scrollable resource list. With the track focused, use Left and Right arrows, Home or End. Touch devices can swipe.</p>
+        <ul class="track clean" id="resource-track" role="list" aria-label="Resource entries" aria-describedby="track-help" tabindex="0">
+          <li class="resource large stack" data-category="data">
+            <p class="mono">Public data · Third party</p>
+            <h3>Global Solar Atlas</h3>
+            <div class="placeholder">Reserved analytical figure · Large slot</div>
+            <p>Solar-resource maps and photovoltaic power-potential estimates for preliminary project research.</p>
+            <a href="https://globalsolaratlas.info/map" target="_blank" rel="noopener noreferrer" aria-label="Explore Global Solar Atlas (opens in a new tab)">Explore resource</a>
+          </li>
+          <li class="resource medium stack" data-category="research">
+            <p class="mono">Research · Third party</p>
+            <h3>IRENA publications</h3>
+            <div class="placeholder">Reserved analytical figure · Medium slot</div>
+            <p>Research on renewable-energy technologies, market development and power-generation economics.</p>
+            <a href="https://www.irena.org/Publications" target="_blank" rel="noopener noreferrer" aria-label="Browse IRENA publications (opens in a new tab)">Browse publications</a>
+          </li>
+          <li class="resource small planned stack" data-category="original">
+            <p class="mono">Original material · Planned</p>
+            <h3>Models, notes &amp; guides</h3>
+            <p>A place for reviewed financial models, explanatory articles and analytical templates as these become suitable for public release.</p>
+            <p class="note">Not yet published</p>
+          </li>
+          <li class="resource small test stack" data-category="data" data-test hidden><p class="mono">Prototype test only · Small</p><h3>Test item A</h3><p>Synthetic layout fixture, not a resource. No destination.</p></li>
+          <li class="resource large test stack" data-category="research" data-test hidden><p class="mono">Prototype test only · Large</p><h3>Test item B</h3><p>Synthetic layout fixture, not a resource. No destination.</p></li>
+          <li class="resource medium test stack" data-category="original" data-test hidden><p class="mono">Prototype test only · Medium</p><h3>Test item C</h3><p>Synthetic layout fixture, not a publication. No destination.</p></li>
+        </ul>
+        <div id="resource-empty" class="empty rule stack" hidden>
+          <h3>No entries in this view</h3>
+          <p>Try another category or restore the real collection.</p>
+          <button type="button" id="resource-reset">Restore all real entries</button>
+        </div>
+        <details class="test-settings rule">
+          <summary>Prototype only · Test collection sizes</summary>
+          <p class="note">Fixture items are synthetic and have no links. Category filters also apply to test views.</p>
+          <div class="controls">
+            <label for="resource-demo">Demo collection</label>
+            <select id="resource-demo">
+              <option value="real">Real collection (3)</option>
+              <option value="expanded">Expanded (3 real + 3 test)</option>
+              <option value="sparse">Sparse (Global Solar Atlas only)</option>
+              <option value="empty">Empty (no entries)</option>
+            </select>
+          </div>
+        </details>
+      </div>
+      <footer class="chapter-footer"><span class="mono">05 / Resources</span><a href="#contact">Next: Contact</a></footer>
+    </div>
+  </section>
+
+  <section class="chapter" id="contact" aria-labelledby="contact-heading" tabindex="-1">
+    <div class="env city">Environment corridor · City skyline · Reserved uninterrupted view</div>
+    <div class="shell">
+      <div class="closing rule before-footer">
+        <div class="stack">
+          <h2 id="contact-heading" tabindex="-1">Good work begins with a <span class="study-display-accent">conversation.</span></h2>
+          <p class="lead">I am interested in connecting with people and organizations working at the intersection of finance, business strategy, sustainable investment and the energy transition.</p>
+          <p class="rule tick mono">Professional connections · Collaboration · Opportunities</p>
+        </div>
+        <div class="stack">
+          <h3>Find me online</h3>
+          <div class="contact-actions">
+            <a href="https://www.linkedin.com/in/aaronllc/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a>
+            <a href="https://github.com/Aaronlxca" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub</a>
+            <a href="../../../resume.html">Full résumé</a>
+          </div>
+          <p>Explore my professional background, selected analytical work, or connect through LinkedIn. A dedicated public email address will be added separately.</p>
+        </div>
+      </div>
+      <footer class="chapter-footer"><span class="mono">06 / Contact · © 2026 José Aarón Lozano Campos</span><a href="#home">Back to Home</a></footer>
+    </div>
+  </section>
+</main>
+<script>
+  const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const byId = id => document.getElementById(id);
+  const desktop = matchMedia('(min-width: 64rem)');
+  const desktopCascade = matchMedia('(min-width: 64rem) and (min-height: 720px) and (hover: hover) and (pointer: fine)');
+  const header = byId('site-header');
+  const menu = byId('chapter-menu');
+  const chapters = all('main > .chapter');
+  const chapterLinks = all('[data-chapter]');
+  let active = 'home';
+  let pause = false;
+  let queued = false;
+  let interruptCascade = () => {};
+
+  function markChapter(id) {
+    active = id;
+    const index = chapters.findIndex(chapter => chapter.id === id);
+    chapters.forEach(chapter => chapter.toggleAttribute('data-active', chapter.id === id));
+    chapterLinks.forEach(link => {
+      if (link.dataset.chapter === id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    header.style.setProperty('--progress', `${(index + 1) / chapters.length * 100}%`);
+  }
+  function jump(id, focus = false, scrollPosition = 0) {
+    const chapter = chapters.find(item => item.id === id);
+    if (!chapter) return;
+    const previous = chapters.find(item => item.id === active);
+    const restoreFocus = desktopCascade.matches && previous !== chapter &&
+      previous?.contains(document.activeElement);
+    markChapter(id);
+    if (desktopCascade.matches) window.scrollTo(0, scrollPosition);
+    else chapter.scrollIntoView({ block: 'start' });
+    if (focus || restoreFocus) {
+      const heading = byId(chapter.getAttribute('aria-labelledby'));
+      const target = id === 'contact' && heading.getBoundingClientRect().bottom > window.innerHeight ? chapter : heading;
+      target.focus({ preventScroll: true });
+    }
+    if (id === 'resources') updateTrack();
+  }
+  function updateMobileChapter() {
+    queued = false;
+    if (desktopCascade.matches) return;
+    let current = chapters[0];
+    const threshold = header.getBoundingClientRect().bottom + 24;
+    for (const chapter of chapters) if (chapter.getBoundingClientRect().top <= threshold) current = chapter;
+    if (current.id !== active) markChapter(current.id);
+  }
+  function pushStudyFragment(id) {
+    if (location.hash === '#' + id) return;
+    if (desktopCascade.matches) {
+      history.replaceState({ ...history.state, studyScrollY: window.scrollY }, '');
+    }
+    history.pushState(null, '', '#' + id);
+  }
+  function syncFragment() {
+    interruptCascade();
+    const id = location.hash.slice(1);
+    const position = desktopCascade.matches && Number.isFinite(history.state?.studyScrollY)
+      ? history.state.studyScrollY : null;
+    if (chapters.some(chapter => chapter.id === id)) jump(id, false, position ?? 0);
+    else if (id === 'all-work') {
+      showAllWork(false);
+      if (position !== null) window.scrollTo(0, position);
+    } else if (!id && desktopCascade.matches) jump('home', false, position ?? 0);
+    else if (!desktopCascade.matches) updateMobileChapter();
+  }
+  function showAllWork(focus) {
+    const disclosure = byId('all-work');
+    markChapter('projects');
+    disclosure.open = true;
+    disclosure.scrollIntoView({ block: 'start' });
+    if (focus) disclosure.querySelector('summary').focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const id = link.getAttribute('href').slice(1);
+    if (!chapters.some(chapter => chapter.id === id) && id !== 'all-work' && id !== 'main') return;
+    event.preventDefault();
+    interruptCascade();
+    menu.open = false;
+    if (id === 'main') {
+      jump(active, true);
+      return;
+    }
+    pushStudyFragment(id);
+    if (id === 'all-work') showAllWork(true);
+    else jump(id, true);
+  });
+  addEventListener('popstate', syncFragment);
+  addEventListener('scroll', () => {
+    if (desktopCascade.matches || queued) return;
+    queued = true;
+    requestAnimationFrame(updateMobileChapter);
+  }, { passive:true });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !desktop.matches && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  all('[data-pause]').forEach(button => button.addEventListener('click', () => {
+    pause = !pause;
+    all('[data-pause]').forEach(control => control.setAttribute('aria-pressed', String(pause)));
+  }));
+
+  const method = byId('method-heading').closest('.method');
+  const methodChoices = all('[name="terrain-step"]', method);
+  const methodSteps = all('[data-method-step]', method);
+  const methodCaptions = ['01 · Separate elements', '02 · Connected system', '03 · Direction for action'];
+  function showMethodStep(index) {
+    if (!methodChoices[index]) return;
+    methodChoices[index].checked = true;
+    method.dataset.stage = String(index);
+    byId('method-state').textContent = methodCaptions[index];
+    methodSteps.forEach((step, position) => step.toggleAttribute('data-current', position === index));
+  }
+  methodChoices.forEach((input, index) => input.addEventListener('change', () => showMethodStep(index)));
+  showMethodStep(methodChoices.findIndex(input => input.checked));
+
+  const roleButtons = all('[data-role]');
+  const rolePanels = new Map(roleButtons.map(button => {
+    const id = button.dataset.role;
+    const disclosure = byId(`career-${id}`);
+    return [id, { disclosure, panel: disclosure.querySelector('article') }];
+  }));
+  const roleDetail = byId('role-current');
+  let role = 'navigator';
+  function placeRole(announce = false) {
+    roleButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.role === role)));
+    for (const [id, item] of rolePanels) {
+      const desired = desktop.matches && id === role ? roleDetail : item.disclosure;
+      if (item.panel.parentElement !== desired) desired.append(item.panel);
+    }
+    if (announce) byId('role-status').textContent = `Showing ${rolePanels.get(role).panel.querySelector('h3').textContent}.`;
+  }
+  roleButtons.forEach(button => button.addEventListener('click', () => {
+    role = button.dataset.role;
+    placeRole(true);
+  }));
+
+  const experienceViews = all('[data-experience-view]');
+  experienceViews.forEach(button => button.addEventListener('click', () => {
+    for (const control of experienceViews) {
+      const selected = control === button;
+      control.setAttribute('aria-pressed', String(selected));
+      byId(control.getAttribute('aria-controls')).hidden = !selected;
+    }
+  }));
+  document.querySelector('.experience-views').hidden = false;
+
+  const projects = new Map(all('[data-project]').map(article => [article.dataset.project, article]));
+  const projectOrder = ['solar', 'carbon', 'navigator'];
+  const feature = byId('feature-choice');
+  function updateFeature(announce = false) {
+    const order = [feature.value, ...projectOrder.filter(key => key !== feature.value)];
+    ['slot-feature', 'slot-support', 'slot-standard'].forEach((id, index) => {
+      const slot = byId(id);
+      const article = projects.get(order[index]);
+      if (article.parentElement !== slot) slot.append(article);
+      article.querySelector('[data-media-label]').textContent = `${slot.dataset.slotLabel} slot · Reserved project media`;
+    });
+    if (announce) byId('feature-status').textContent = `Featured: ${projects.get(feature.value).querySelector('h3').textContent}.`;
+  }
+  feature.addEventListener('change', () => updateFeature(true));
+
+  const track = byId('resource-track');
+  const position = byId('resource-position');
+  const prev = byId('resource-prev');
+  const next = byId('resource-next');
+  const demo = byId('resource-demo');
+  const resources = all('.resource', track);
+  const filters = all('[data-filter]');
+  let filter = 'all';
+  const visibleResources = () => resources.filter(card => !card.hidden);
+  const trackLimit = () => Math.max(0, track.scrollWidth - track.clientWidth);
+  const cardStart = card => card.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft - parseFloat(getComputedStyle(track).paddingLeft);
+  function updateTrack() {
+    if (!track.clientWidth && !track.hidden) return;
+    const cards = visibleResources();
+    const x = track.scrollLeft;
+    const limit = trackLimit();
+    prev.setAttribute('aria-disabled', String(!cards.length || x <= 1));
+    next.setAttribute('aria-disabled', String(!cards.length || x >= limit - 1));
+    const left = track.getBoundingClientRect().left;
+    const right = track.getBoundingClientRect().right;
+    const indices = cards.map((card, i) => {
+      const bounds = card.getBoundingClientRect();
+      return bounds.left >= left - 2 && bounds.right <= right + 2 ? i + 1 : 0;
+    }).filter(Boolean);
+    const label = !cards.length ? '0 entries' : indices.length
+      ? `Showing ${indices[0]}${indices.length > 1 ? `–${indices.at(-1)}` : ''} of ${cards.length}`
+      : `${cards.length} ${cards.length === 1 ? 'entry' : 'entries'}`;
+    if (position.textContent !== label) position.textContent = label;
+  }
+  function moveTrack(direction) {
+    const x = track.scrollLeft;
+    const limit = trackLimit();
+    const stops = [0, ...visibleResources().map(card => Math.min(limit, cardStart(card))), limit];
+    const stop = direction > 0 ? stops.find(value => value > x + 1) : stops.filter(value => value < x - 1).at(-1);
+    if (stop !== undefined) track.scrollLeft = stop;
+    updateTrack();
+  }
+  function applyFilter() {
+    filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
+    resources.forEach(card => {
+      const test = card.hasAttribute('data-test');
+      const included = demo.value === 'expanded' || (demo.value === 'real' && !test)
+        || (demo.value === 'sparse' && card === resources[0]);
+      card.hidden = !included || (filter !== 'all' && filter !== card.dataset.category);
+    });
+    const empty = !visibleResources().length;
+    track.hidden = empty;
+    byId('resource-empty').hidden = !empty;
+    track.scrollLeft = 0;
+    updateTrack();
+  }
+  filters.forEach(button => button.addEventListener('click', () => {
+    filter = button.dataset.filter;
+    applyFilter();
+  }));
+  demo.addEventListener('change', applyFilter);
+  byId('resource-reset').addEventListener('click', () => {
+    demo.value = 'real';
+    filter = 'all';
+    applyFilter();
+    filters[0].focus();
+  });
+  prev.addEventListener('click', () => { if (prev.getAttribute('aria-disabled') === 'false') moveTrack(-1); });
+  next.addEventListener('click', () => { if (next.getAttribute('aria-disabled') === 'false') moveTrack(1); });
+  track.addEventListener('scroll', updateTrack, { passive:true });
+  track.addEventListener('keydown', event => {
+    if (event.target !== track || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === 'Home' || event.key === 'End') {
+      track.scrollLeft = event.key === 'Home' ? 0 : trackLimit();
+      updateTrack();
+    } else moveTrack(event.key === 'ArrowRight' ? 1 : -1);
+  });
+
+  function layoutMode(initial = false) {
+    const changed = document.body.classList.contains('cascade') !== desktopCascade.matches;
+    document.body.classList.toggle('cascade', desktopCascade.matches);
+    history.scrollRestoration = desktopCascade.matches ? 'manual' : 'auto';
+    if (desktop.matches) menu.open = false;
+    placeRole();
+    document.documentElement.style.setProperty('--header', `${header.offsetHeight}px`);
+    if (initial && location.hash) syncFragment();
+    else if (!initial && changed) {
+      interruptCascade();
+      if (desktopCascade.matches && location.hash !== '#' + active &&
+        !(active === 'projects' && location.hash === '#all-work')) {
+        history.replaceState(null, '', '#' + active);
+      }
+      jump(active);
+    }
+    updateTrack();
+  }
+  document.body.classList.add('ready');
+  const resize = new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--header', `${header.offsetHeight}px`);
+    updateTrack();
+  });
+  resize.observe(header);
+  resize.observe(track);
+  desktop.addEventListener('change', () => {
+    if (!desktop.matches) rolePanels.get(role).disclosure.open = true;
+    layoutMode();
+  });
+  desktopCascade.addEventListener('change', () => layoutMode());
+  updateFeature();
+  applyFilter();
+  layoutMode(true);
+  addEventListener('pageshow', () => { if (!desktopCascade.matches) updateMobileChapter(); updateTrack(); });
+</script>
+<script src="refined-cascade.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1000" viewBox="0 0 960 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Luminous Intelligence — six cumulative landscape studies</title>
+  <desc id="desc">Six art-only frames hold one mountain valley as tributaries, a bridge, renewable installations and network paths appear. The completed city is shown only at Contact, with matching crops of two skyline options.</desc>
+  <metadata>Hand-authored vector projection of master-valley.svg and the approved progression in ../../phase-4-motion/STORYBOARD.md. Conceptual infrastructure takes its material cues from ../../phase-5-type-color/original/desktop-projects.jpg; city lighting refers to the horizon lighting, not the layout, of original/desktop-contact.jpg in the same phase directory. No stock or generated imagery, real location, owner project evidence, or timing result. Both Contact insets use the fixed master crop (438,111,428,150); no city symbols are used by stages 01–05.</metadata>
+  <view id="stages" viewBox="40 88 880 609"/>
+  <view id="contact-compare" viewBox="40 733 880 216"/>
+  <defs>
+    <!-- Shared registration follows master-valley.svg verbatim: same 880 × 324 coordinate field, ridge, banks, river. -->
+    <path id="farShape" d="M0 192C110 182 178 193 249 169S367 133 406 145C451 160 484 130 524 134C584 140 625 97 684 108C731 118 755 132 782 120C816 106 844 122 880 112V324H0Z"/>
+    <path id="ridge" d="M0 222C132 210 223 217 293 194C344 177 392 148 432 149C473 150 490 125 518 111C532 104 543 94 552 103C567 115 589 135 609 132C638 127 661 139 684 145C708 137 726 110 745 96C753 90 762 87 772 96C806 125 835 141 880 136V324H0Z"/>
+    <path id="rightBank" d="M880 164C823 156 777 169 750 182C718 196 669 198 637 187C607 177 577 176 552 181C564 189 580 200 566 208C545 220 502 219 493 236C485 249 526 253 551 261C589 273 551 292 522 303L475 324H880Z"/>
+    <path id="water" d="M545 178C560 186 578 200 563 207C542 217 496 219 490 235C482 251 525 258 546 265C578 276 548 289 516 301L455 324H477L525 305C559 292 591 275 553 261C533 254 487 246 496 235C504 219 545 222 568 209C586 198 566 185 551 179Z"/>
+    <path id="waterLine" d="M548 180C567 192 577 201 565 208C542 220 501 220 493 236C486 248 523 255 550 263C585 275 552 290 520 303L467 324"/>
+    <clipPath id="ridgeClip"><use href="#ridge"/></clipPath>
+    <clipPath id="valleyClip"><path d="M0 0H880V324H0Z"/></clipPath>
+    <linearGradient id="sky" x2=".76" y2="1">
+      <stop stop-color="#121a31"/><stop offset=".57" stop-color="#23264e"/><stop offset="1" stop-color="#4a4881"/>
+    </linearGradient>
+    <radialGradient id="skyLight" cx=".78" cy=".49" r=".47" gradientTransform="translate(0 .24) scale(1 .7)">
+      <stop stop-color="#86b5dc" stop-opacity=".73"/><stop offset=".45" stop-color="#648dc6" stop-opacity=".42"/><stop offset="1" stop-color="#505aab" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1=".2" y1=".8" x2=".7" y2=".1">
+      <stop stop-color="#212c4b"/><stop offset=".66" stop-color="#424d78"/><stop offset="1" stop-color="#68749a"/>
+    </linearGradient>
+    <linearGradient id="rock" x1=".4" y1="1" x2=".83" y2=".09">
+      <stop stop-color="#18273a"/><stop offset=".58" stop-color="#314657"/><stop offset="1" stop-color="#637b81"/>
+    </linearGradient>
+    <linearGradient id="bank" x1=".63" y1=".96" x2=".86" y2=".12">
+      <stop stop-color="#142536"/><stop offset=".61" stop-color="#304848"/><stop offset="1" stop-color="#677c71"/>
+    </linearGradient>
+    <linearGradient id="river" x1=".62" y1="1" x2=".72" y2=".1">
+      <stop stop-color="#285870"/><stop offset=".45" stop-color="#5f9cb4"/><stop offset="1" stop-color="#7096a8"/>
+    </linearGradient>
+    <linearGradient id="quiet" x2="1" y2="0">
+      <stop stop-color="#171e3a"/><stop offset=".34" stop-color="#171e3a" stop-opacity=".98"/><stop offset=".54" stop-color="#171e3a" stop-opacity=".76"/><stop offset=".73" stop-color="#171e3a" stop-opacity=".12"/><stop offset=".87" stop-color="#171e3a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lower" x2="0" y2="1">
+      <stop offset=".71" stop-color="#0f1728" stop-opacity="0"/><stop offset="1" stop-color="#0f1728" stop-opacity=".72"/>
+    </linearGradient>
+    <linearGradient id="solar" x2=".7" y2="1">
+      <stop stop-color="#659ac5"/><stop offset=".35" stop-color="#3e6d9b"/><stop offset="1" stop-color="#243b62"/>
+    </linearGradient>
+    <linearGradient id="stone" x1=".1" y1="0" x2=".8" y2="1">
+      <stop stop-color="#e2d9c9"/><stop offset=".55" stop-color="#9a9aaf"/><stop offset="1" stop-color="#505d74"/>
+    </linearGradient>
+    <linearGradient id="cityVeil" x2="0" y2="1">
+      <stop offset=".36" stop-color="#7898b3" stop-opacity="0"/><stop offset=".78" stop-color="#8296ae" stop-opacity=".26"/><stop offset="1" stop-color="#344f5e" stop-opacity=".4"/>
+    </linearGradient>
+    <g id="ground" clip-path="url(#valleyClip)">
+      <path fill="url(#sky)" d="M0 0H880V324H0Z"/><path fill="url(#skyLight)" d="M0 0H880V324H0Z"/>
+      <path d="M408 110C572 53 669 50 866 74M465 121C621 70 751 71 917 100" stroke="#9ca9d4" stroke-opacity=".08" stroke-width="9" fill="none"/>
+      <use href="#farShape" fill="url(#far)"/><use href="#ridge" fill="url(#rock)"/>
+      <g clip-path="url(#ridgeClip)">
+        <path fill="#1e2e45" opacity=".66" d="M552 101C552 124 539 139 535 154C531 175 513 194 487 209C472 218 445 244 439 261L354 225C367 191 395 151 432 149C480 155 506 115 552 101ZM773 97C770 120 750 142 747 157C743 182 719 205 711 225L656 194C680 172 704 145 727 115Z"/>
+        <path d="M447 169C502 159 526 138 543 122M484 196C525 179 536 163 543 152M737 131C746 123 751 108 758 104M725 169C745 152 747 140 753 133M780 115C801 126 818 145 838 147M778 147C799 153 817 175 837 180M568 147C588 158 611 153 637 155" fill="none" stroke="#adc0b2" stroke-opacity=".3" stroke-width="1.2"/>
+      </g>
+      <path d="M880 155C802 147 783 175 725 179C681 183 645 168 621 169C588 170 569 176 541 183C615 147 664 173 721 171C776 170 811 140 880 147Z" fill="#a2bdd0" opacity=".18"/>
+      <use href="#rightBank" fill="url(#bank)"/>
+      <path d="M573 238C608 234 644 247 686 256C727 265 756 254 789 238C819 222 846 219 880 222M610 251C633 255 657 263 680 268C716 278 746 275 784 255C812 241 850 236 880 236M635 279C635 270 644 271 669 278C718 292 744 290 778 275C818 258 847 250 880 250" fill="none" stroke="#93aa9b" stroke-opacity=".28" stroke-width="1"/>
+      <use href="#water" fill="url(#river)"/><use href="#waterLine" fill="none" stroke="#9fd0d9" stroke-opacity=".56" stroke-width="1.05"/>
+    </g>
+    <g id="scrim" clip-path="url(#valleyClip)">
+      <path fill="url(#lower)" d="M0 0H880V324H0Z"/><path fill="url(#quiet)" d="M0 0H880V324H0Z"/>
+    </g>
+    <g id="watershed" fill="none" stroke-linecap="round">
+      <path d="M537 125C524 141 504 149 505 163C508 177 530 167 548 181M566 126C584 145 570 148 569 157C567 169 559 177 548 181M616 147C609 157 602 163 583 163L570 163M788 128C797 148 757 153 744 168C727 188 681 177 667 184C653 191 641 198 619 193C602 188 574 182 553 183" stroke="#91bfbe" stroke-opacity=".86" stroke-width="1.8"/>
+      <path d="M705 150C700 162 688 173 674 180M640 152C635 162 633 167 626 169M636 171C635 178 645 181 654 187" stroke="#a5c1a6" stroke-opacity=".77" stroke-width="1.25"/>
+    </g>
+    <g id="foundations" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M388 247C431 238 462 229 489 230L509 234C546 240 559 219 599 223C622 225 643 230 667 232C736 241 781 207 857 202" stroke="#1b2a3f" stroke-opacity=".76" stroke-width="5"/>
+      <path d="M388 247C431 238 462 229 489 230L509 234C546 240 559 219 599 223C622 225 643 230 667 232C736 241 781 207 857 202" stroke="#a6a9a6" stroke-width="1.6"/>
+      <path d="M476 228 510 232M475 231 509 235M484 232v5m17-2v5M595 224l18-11 35 4 12 9m-49-11 9-8 30 4 14 9" stroke="#d0c4ac" stroke-width="1.25"/>
+      <path d="M728 230l23 6 30-12 19 2" stroke="#919d94" stroke-width="1.8"/>
+    </g>
+    <g id="renewables">
+      <g fill="url(#solar)" stroke="#9ec6d4" stroke-opacity=".75" stroke-width=".65">
+        <path d="M674 245l33 4 12-5-32-4ZM673 253l35 4 12-5-34-4ZM672 261l37 4 12-5-36-4ZM671 269l39 4 12-5-38-4Z"/>
+        <path d="M725 248l25-8 14 4-25 8ZM725 255l25-8 14 4-25 8ZM725 262l25-8 14 4-25 8Z"/>
+      </g>
+      <path d="M686 242l12 6m-13 2 14 6m-15 2 15 6m-16 2 17 6m37-28 13 4m-13 3 13 4m-13 3 13 4" stroke="#203755" stroke-opacity=".86" stroke-width=".85" fill="none"/>
+      <g stroke="#d5dddb" stroke-width="1.15" stroke-linecap="round" fill="none">
+        <path d="M780 190v-22m0 0 8 4m-8-4-1-10m1 10-8 6M801 185v-18m0 0 7 3m-7-3-1-8m1 8-7 5M820 177v-16m0 0 6 3m-6-3-1-7m1 7-6 4"/>
+      </g>
+    </g>
+    <g id="networks" fill="none" stroke-linecap="round">
+      <!-- Modest service and knowledge pavilions precede the completed city. -->
+      <path d="M817 202v-7l7-5 9 2v10l-9 3ZM835 201v-5l7-4 8 2v5l-9 3Z" fill="#a5a79f" stroke="#506875" stroke-width=".75"/>
+      <path d="M817 195l7-5 9 2m2 4 7-4 8 2" stroke="#93aa92" stroke-width="1.3"/>
+      <path d="M507 233C542 244 564 223 600 223S651 234 672 250M613 224C637 209 671 200 704 206S752 207 780 190M721 251C753 247 764 221 799 214S836 206 850 201" stroke="#8dd0dc" stroke-opacity=".85" stroke-width="1.35" stroke-dasharray="3 3.5"/>
+      <g fill="#b7e36a" stroke="#304951" stroke-width="1">
+        <circle cx="507" cy="233" r="2.2"/><circle cx="600" cy="223" r="2.7"/><circle cx="704" cy="206" r="2.5"/><circle cx="672" cy="250" r="2.4"/><circle cx="780" cy="190" r="2.2"/><circle cx="799" cy="214" r="2.2"/><circle cx="850" cy="201" r="2.5"/>
+      </g>
+    </g>
+    <g id="cityFoot">
+      <path d="M568 218C589 215 603 208 616 205L654 205C680 201 693 201 711 204L741 205C766 200 780 199 798 199L824 203C806 214 777 218 745 227C717 235 695 237 672 234L627 226C604 221 589 226 571 226Z" fill="#728778" stroke="#a1ad97" stroke-width=".8"/>
+      <path d="M571 225C592 221 604 217 626 220S670 233 694 232S737 225 757 219S801 214 824 203M588 218C603 215 615 211 634 213M652 214C670 210 685 209 701 212" fill="none" stroke="#bec7b0" stroke-width="1.1" opacity=".86"/>
+    </g>
+    <g id="terracedCity">
+      <use href="#cityFoot"/>
+      <!-- A: stone fronts, offset side faces, planted setbacks. Highest form sits back from the river. -->
+      <g fill="#616e89">
+        <path d="M610 181l8-4v39l-8 4ZM642 159l13-5v55l-13 4ZM669 177l10-5v33l-10 6ZM703 143l13-5v69l-13 8ZM732 169l10-5v45l-10 9ZM755 186l10-4v27l-10 6ZM786 171l13-5v32l-13 7Z"/>
+      </g>
+      <g fill="url(#stone)">
+        <path d="M591 192h7v-7h5v-6h7v41h-19ZM618 183h8v-20h8v-9h8v59h-24ZM649 192h6v-10h7v-8h7v37h-20ZM679 183h7v-22h6v-15h6v-6h5v75h-24ZM707 193h6v-14h6v-12h13v51h-25ZM733 199h6v-8h8v-7h8v31h-22ZM764 186h6v-10h8v-8h8v37h-22ZM791 194l18-5 6 3v11l-24 6Z"/>
+      </g>
+      <path d="M591 192h12m0-7h7m8-2h12m-4-20h8m0-9h9m6 38h11m0-10h9m10 1h9m-2-22h8m-2-15h8m7 47h12m0-14h12m-12-12h13m4 32h10m-7-8h12m14-5h16m-3-18h8" fill="none" stroke="#9dbb94" stroke-width="2"/>
+      <path d="M594 201h10m-10 6h10m-10 6h10m19-24h14m-14 7h14m-14 7h14m-7-28h7m17 28h11m19-10h15m-15 7h15m-15 8h15m-7-28h7m-7-8h7m-3-15h3m14 46h13m-13 7h13m-3-24h3m13 16h13m-13 7h13m18-22h11m-11 6h11" stroke="#f5e1bb" stroke-width="1.15" stroke-dasharray="3 2.4" fill="none" opacity=".83"/>
+      <path d="M572 195H821V231H572Z" fill="url(#cityVeil)"/>
+      <path d="M519 232l14-2m-16 5 8-1m-17 7 19 4m7 10 9 3" stroke="#d9cbb2" stroke-opacity=".57" fill="none" stroke-width="1.4"/>
+    </g>
+    <g id="canopyCity">
+      <use href="#cityFoot"/>
+      <!-- B: engineered roof spans, shared light wells and low civic blocks instead of towers. -->
+      <g fill="url(#stone)" stroke="#aab4b4" stroke-width=".55">
+        <path d="M587 210v-11l25-6 19 4v22l-27-2ZM628 198v-15l27-4 17 5v37l-23-2-18-5ZM659 195v-13l28-4 20 11v37l-23 5-25-8ZM698 210v-19l23-7 17 2v39l-22 4-18-3ZM737 211v-21l24-11 21 4v31l-24 8-21 3ZM775 205v-14l23-9 21 5v17l-25 9Z"/>
+      </g>
+      <g fill="#46677d" stroke="#a2c2c5" stroke-width=".7">
+        <path d="M584 201Q609 183 634 195L618 201Q606 194 584 205ZM622 187Q653 164 682 179L663 187Q648 177 622 191ZM655 190Q685 165 714 185L698 193Q677 181 655 194ZM695 194Q719 174 745 184L733 193Q714 186 695 198ZM732 193Q759 163 789 180L775 189Q756 178 732 197ZM774 195Q796 174 824 185L813 193Q795 184 774 199Z"/>
+      </g>
+      <path d="M588 206l13-3 15 2m16-12 17-4 10 2m4 6 15-4 15 4m9 7 16-7 15 2m8 1 18-8 13 1m7 7 18-7 15 1m-215 18 15 2m25-10 20 4m8 4 15 4 13-3m9 1 15 2 15-4m10-1 16-4 13-4" fill="none" stroke="#f6e7c7" stroke-dasharray="3 2" stroke-width="1.45"/>
+      <path d="M599 216l14 2 13-2m26 8 25 5m28 1 27-5m12-3 23-5m14-4 22-7" stroke="#b1c7a3" stroke-width="2.1" fill="none"/>
+      <path d="M568 201H825V232H568Z" fill="url(#cityVeil)"/>
+    </g>
+    <g id="s1"><use href="#ground"/><use href="#scrim"/></g>
+    <g id="s2"><use href="#ground"/><use href="#watershed"/><use href="#scrim"/></g>
+    <g id="s3"><use href="#ground"/><use href="#watershed"/><use href="#foundations"/><use href="#scrim"/></g>
+    <g id="s4"><use href="#ground"/><use href="#watershed"/><use href="#foundations"/><use href="#renewables"/><use href="#scrim"/></g>
+    <g id="s5Base"><use href="#ground"/><use href="#watershed"/><use href="#foundations"/><use href="#renewables"/><use href="#networks"/></g>
+    <g id="s5"><use href="#s5Base"/><use href="#scrim"/></g>
+    <g id="s6a"><use href="#s5Base"/><use href="#terracedCity"/><use href="#scrim"/></g>
+    <g id="s6b"><use href="#s5Base"/><use href="#canopyCity"/><use href="#scrim"/></g>
+  </defs>
+
+  <path d="M0 0H960V1000H0Z" fill="#101725"/>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="12" letter-spacing="1.28" fill="#a8b9cb">
+    <text x="40" y="32" fill="#b8c8dc">LUMINOUS INTELLIGENCE / PHASE 06</text>
+    <text x="920" y="32" text-anchor="end">ART PLATE 02 · CUMULATIVE STILLS</text>
+    <text x="40" y="101">01 / HOME · HEADWATERS</text>
+    <text x="492" y="101">02 / ABOUT · WATERSHED</text>
+    <text x="40" y="313">03 / EXPERIENCE · FOUNDATIONS</text>
+    <text x="492" y="313">04 / PROJECTS · RENEWABLES</text>
+    <text x="40" y="525">05 / RESOURCES · NETWORKS</text>
+    <text x="492" y="525" fill="#c9d9e4">06 / CONTACT · CITY (A SHOWN)</text>
+    <text x="40" y="745" fill="#c9d9e4">CONTACT ONLY / MATCHED SKYLINE CROPS</text>
+    <text x="40" y="784">A / TERRACED RIVERFRONT</text>
+    <text x="492" y="784">B / CIVIC CANOPIES</text>
+    <text x="40" y="977">FIXED CAMERA · ILLUSTRATIVE, NOT A REAL SITE OR PROJECT</text>
+    <text x="920" y="977" text-anchor="end">DISCRETE STATES · NOT TIMING EVIDENCE</text>
+  </g>
+  <text x="39" y="68" font-family="system-ui, sans-serif" font-size="27" font-weight="630" letter-spacing="-.65" fill="#f7f4ef">Follow the same line.</text>
+
+  <g>
+    <svg x="40" y="115" width="428" height="158" viewBox="0 0 880 324"><use href="#s1"/></svg>
+    <svg x="492" y="115" width="428" height="158" viewBox="0 0 880 324"><use href="#s2"/></svg>
+    <svg x="40" y="327" width="428" height="158" viewBox="0 0 880 324"><use href="#s3"/></svg>
+    <svg x="492" y="327" width="428" height="158" viewBox="0 0 880 324"><use href="#s4"/></svg>
+    <svg x="40" y="539" width="428" height="158" viewBox="0 0 880 324"><use href="#s5"/></svg>
+    <svg x="492" y="539" width="428" height="158" viewBox="0 0 880 324"><use href="#s6a"/></svg>
+    <path d="M40 115h428v158H40ZM492 115h428v158H492ZM40 327h428v158H40ZM492 327h428v158H492ZM40 539h428v158H40ZM492 539h428v158H492ZM40 721H920" fill="none" stroke="#536680" stroke-opacity=".47"/>
+    <svg x="40" y="799" width="428" height="150" viewBox="438 111 428 150" overflow="hidden"><use href="#s6a"/></svg>
+    <svg x="492" y="799" width="428" height="150" viewBox="438 111 428 150" overflow="hidden"><use href="#s6b"/></svg>
+    <path d="M40 799h428v150H40ZM492 799h428v150H492Z" fill="none" stroke="#536680" stroke-opacity=".47"/>
+  </g>
+</svg>

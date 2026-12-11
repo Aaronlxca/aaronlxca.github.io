@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="888" viewBox="0 0 960 888" role="img" aria-labelledby="title desc">
+  <title id="title">Luminous Intelligence — two treatments of the headwaters</title>
+  <desc id="desc">Two art-only valley studies use the same ridge, saddle, river bend and outlet. Blue-hour relief uses shaded rock and mist; mineral survey uses thin etched lines. Both become quiet on the left.</desc>
+  <metadata>Hand-authored vector study for Phase 6. Visual sources: ../../phase-5-type-color/original/desktop-home.jpg (489b79d, right-weighted relief and blue-hour light); ../../phase-5-type-color/refined-evidence/desktop-home.jpg (quiet indigo reading field and separate portrait reservation); ../../phase-4-motion/STORYBOARD.md (retained geography). No copied terrain, real location, raster input, or generated imagery. The 880 × 324 art-only frame holds its saddle at (684,145), river bend near (493,236), and outlet near (467,324). Identical indigo scrims in both frames keep x=0–299 nearly flat, easing to unmasked artwork at x=766.</metadata>
+  <view id="relief" viewBox="40 112 880 324"/>
+  <view id="survey" viewBox="40 488 880 324"/>
+  <defs>
+    <linearGradient id="sky" x2=".76" y2="1">
+      <stop stop-color="#121a31"/><stop offset=".57" stop-color="#23264e"/><stop offset="1" stop-color="#4a4881"/>
+    </linearGradient>
+    <radialGradient id="skyLight" cx=".78" cy=".49" r=".47" gradientTransform="translate(0 .24) scale(1 .7)">
+      <stop stop-color="#86b5dc" stop-opacity=".73"/><stop offset=".45" stop-color="#648dc6" stop-opacity=".42"/><stop offset="1" stop-color="#505aab" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1=".2" y1=".8" x2=".7" y2=".1">
+      <stop stop-color="#212c4b"/><stop offset=".66" stop-color="#424d78"/><stop offset="1" stop-color="#68749a"/>
+    </linearGradient>
+    <linearGradient id="rock" x1=".4" y1="1" x2=".83" y2=".09">
+      <stop stop-color="#18273a"/><stop offset=".58" stop-color="#314657"/><stop offset="1" stop-color="#637b81"/>
+    </linearGradient>
+    <linearGradient id="shadow" x1=".5" y1=".1" x2=".3" y2="1">
+      <stop stop-color="#1a2943"/><stop offset="1" stop-color="#24384a" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="bank" x1=".63" y1=".96" x2=".86" y2=".12">
+      <stop stop-color="#142536"/><stop offset=".61" stop-color="#304848"/><stop offset="1" stop-color="#677c71"/>
+    </linearGradient>
+    <linearGradient id="river" x1=".62" y1="1" x2=".72" y2=".1">
+      <stop stop-color="#285870"/><stop offset=".45" stop-color="#5f9cb4"/><stop offset="1" stop-color="#7096a8"/>
+    </linearGradient>
+    <linearGradient id="surveySky" x2=".91" y2="1">
+      <stop stop-color="#182138"/><stop offset=".56" stop-color="#29344f"/><stop offset="1" stop-color="#5a626f"/>
+    </linearGradient>
+    <linearGradient id="surveySlope" x1=".4" y1="1" x2=".86" y2=".04">
+      <stop stop-color="#232d43"/><stop offset="1" stop-color="#4b6266"/>
+    </linearGradient>
+    <linearGradient id="quiet" x2="1" y2="0">
+      <stop stop-color="#171e3a"/><stop offset=".34" stop-color="#171e3a" stop-opacity=".98"/><stop offset=".54" stop-color="#171e3a" stop-opacity=".76"/><stop offset=".73" stop-color="#171e3a" stop-opacity=".12"/><stop offset=".87" stop-color="#171e3a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lower" x2="0" y2="1">
+      <stop offset=".71" stop-color="#0f1728" stop-opacity="0"/><stop offset="1" stop-color="#0f1728" stop-opacity=".72"/>
+    </linearGradient>
+    <pattern id="screen" width="4" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 1H4" stroke="#b8c8b4" stroke-opacity=".1" stroke-width=".5"/>
+    </pattern>
+    <clipPath id="frame"><path d="M0 0H880V324H0Z"/></clipPath>
+    <path id="farShape" d="M0 192C110 182 178 193 249 169S367 133 406 145C451 160 484 130 524 134C584 140 625 97 684 108C731 118 755 132 782 120C816 106 844 122 880 112V324H0Z"/>
+    <path id="ridge" d="M0 222C132 210 223 217 293 194C344 177 392 148 432 149C473 150 490 125 518 111C532 104 543 94 552 103C567 115 589 135 609 132C638 127 661 139 684 145C708 137 726 110 745 96C753 90 762 87 772 96C806 125 835 141 880 136V324H0Z"/>
+    <path id="rightBank" d="M880 164C823 156 777 169 750 182C718 196 669 198 637 187C607 177 577 176 552 181C564 189 580 200 566 208C545 220 502 219 493 236C485 249 526 253 551 261C589 273 551 292 522 303L475 324H880Z"/>
+    <path id="water" d="M545 178C560 186 578 200 563 207C542 217 496 219 490 235C482 251 525 258 546 265C578 276 548 289 516 301L455 324H477L525 305C559 292 591 275 553 261C533 254 487 246 496 235C504 219 545 222 568 209C586 198 566 185 551 179Z"/>
+    <path id="waterLine" d="M548 180C567 192 577 201 565 208C542 220 501 220 493 236C486 248 523 255 550 263C585 275 552 290 520 303L467 324"/>
+    <clipPath id="ridgeClip"><use href="#ridge"/></clipPath>
+    <clipPath id="bankClip"><use href="#rightBank"/></clipPath>
+    <g id="ridgeInk" fill="none">
+      <path d="M294 193C372 176 397 166 436 162S509 143 530 126S547 112 553 114S589 146 618 142S663 145 686 156S740 128 755 111S791 140 816 147S846 160 891 149"/>
+      <path d="M281 207C362 195 405 179 440 177S515 158 535 141S550 125 557 131S599 161 622 153S665 157 687 166S735 148 755 129S789 150 813 158S849 172 891 159"/>
+      <path d="M264 222C363 212 398 195 453 189S514 179 535 159S553 145 562 149S599 175 621 165S665 165 689 174S738 162 753 147S787 162 809 172S846 188 891 170"/>
+      <path d="M260 233C392 224 414 206 464 203S517 192 539 174S558 163 569 167S601 185 627 177S663 174 693 186S746 175 758 166S792 174 815 188S852 200 891 182"/>
+      <path d="M230 249C361 249 431 222 480 218S529 202 548 189S572 181 581 185S606 196 629 188S671 183 693 196S747 188 766 180S790 186 826 200S858 212 893 200"/>
+      <path d="M237 265C360 261 425 245 471 236S536 220 557 204S573 194 591 196S618 209 638 201S671 195 694 205S745 204 773 194S807 206 830 213S859 222 893 217"/>
+    </g>
+    <g id="bankInk" fill="none">
+      <path d="M897 175C834 167 796 178 764 187C728 199 716 213 678 210C641 207 627 192 595 195M900 184C837 180 807 186 775 195C738 205 718 228 677 223C640 219 615 203 589 205M895 196C836 194 813 197 788 205C748 219 732 240 689 234C636 227 604 213 580 216"/>
+      <path d="M896 209C843 206 813 212 793 221C749 239 726 251 689 245C637 237 611 226 574 228C539 230 512 233 512 238C511 244 547 245 572 255C608 267 583 290 544 305L505 324"/>
+      <path d="M899 223C846 219 819 222 789 238C756 254 727 265 686 256C641 246 606 235 573 238C536 242 578 245 595 256C625 274 602 292 573 306L537 324"/>
+      <path d="M895 236C850 236 812 241 784 255C746 275 716 278 680 268S632 251 610 251C604 251 602 253 608 261C631 282 605 306 563 324"/>
+      <path d="M895 251C847 250 818 258 778 275C744 290 718 292 669 278C644 271 635 270 635 279C635 294 614 311 589 324M897 270C855 266 812 283 777 295S705 304 675 293C652 285 656 296 645 304L622 324M896 287C845 288 801 310 764 314S708 316 684 309C668 306 669 317 657 324"/>
+    </g>
+  </defs>
+
+  <path fill="#101725" d="M0 0H960V888H0Z"/>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="12" letter-spacing="1.4" fill="#a8b9cb">
+    <text x="40" y="32" fill="#b8c8dc">LUMINOUS INTELLIGENCE / PHASE 06</text>
+    <text x="920" y="32" text-anchor="end">ART PLATE 01 · HEADWATERS</text>
+    <text x="40" y="97" fill="#87bace">A / BLUE-HOUR RELIEF</text>
+    <text x="920" y="97" text-anchor="end">LAYERED LIGHT · SHADED STONE</text>
+    <text x="40" y="473" fill="#aac0aa">B / MINERAL SURVEY</text>
+    <text x="920" y="473" text-anchor="end">ETCHED LINE · MINERAL INK</text>
+    <text x="40" y="850">SAME SADDLE · SAME RIVER BEND · SAME OUTLET</text>
+    <text x="920" y="850" text-anchor="end">880 × 324 PER FRAME · CONCEPT ART</text>
+  </g>
+  <text x="39" y="68" font-family="system-ui, sans-serif" font-size="27" font-weight="630" letter-spacing="-.65" fill="#f7f4ef">One valley, two ways to see it.</text>
+
+  <g transform="translate(40 112)" clip-path="url(#frame)">
+    <path fill="url(#sky)" d="M0 0H880V324H0Z"/><path fill="url(#skyLight)" d="M0 0H880V324H0Z"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M408 110C572 53 669 50 866 74M465 121C621 70 751 71 917 100" stroke="#9ca9d4" stroke-opacity=".08" stroke-width="9"/>
+      <path d="M491 96C584 64 718 55 827 69M613 84C711 70 780 77 851 85" stroke="#b3bfde" stroke-opacity=".13"/>
+    </g>
+    <use href="#farShape" fill="url(#far)"/>
+    <use href="#ridge" fill="url(#rock)"/>
+    <g clip-path="url(#ridgeClip)">
+      <path fill="url(#shadow)" d="M552 101C552 124 539 139 535 154C531 175 513 194 487 209C472 218 445 244 439 261L354 225C367 191 395 151 432 149C480 155 506 115 552 101ZM773 97C770 120 750 142 747 157C743 182 719 205 711 225L656 194C680 172 704 145 727 115Z"/>
+      <g fill="#8da197" opacity=".22">
+        <path d="M555 111C571 121 587 135 613 137C593 141 575 134 565 127C550 122 565 136 575 148C552 135 551 126 555 111Z"/>
+        <path d="M763 93C778 98 798 124 830 134C853 144 869 141 881 141V153C861 153 837 151 823 145C807 140 801 135 790 128C779 121 778 129 788 144C774 137 771 124 762 115C754 107 753 100 763 93Z"/>
+        <path d="M594 154C607 156 620 148 639 153C654 156 665 162 681 161C661 170 652 165 639 162C620 158 613 164 594 154ZM550 153C557 162 569 173 588 178C565 173 552 177 540 189C542 178 557 171 550 153Z"/>
+      </g>
+      <path d="M447 169C502 159 526 138 543 122M484 196C525 179 536 163 543 152M737 131C746 123 751 108 758 104M725 169C745 152 747 140 753 133M780 115C801 126 818 145 838 147M778 147C799 153 817 175 837 180M568 147C588 158 611 153 637 155" fill="none" stroke="#adc0b2" stroke-opacity=".26" stroke-width="1.25" stroke-linecap="round"/>
+      <use href="#ridgeInk" stroke="#a8b9b0" opacity=".12" stroke-width=".65"/>
+    </g>
+    <path d="M880 155C802 147 783 175 725 179C681 183 645 168 621 169C588 170 569 176 541 183C615 147 664 173 721 171C776 170 811 140 880 147Z" fill="#a2bdd0" opacity=".18"/>
+    <use href="#rightBank" fill="url(#bank)"/>
+    <g clip-path="url(#bankClip)">
+      <path d="M886 164C840 161 810 172 782 177C748 184 730 204 696 206C681 206 674 202 659 200C728 200 743 177 781 171C816 165 840 153 890 154ZM651 236C680 242 705 249 734 242C754 238 771 224 790 221C777 230 768 243 744 251C712 261 677 247 651 247C629 246 610 243 593 239C609 237 628 235 651 236Z" fill="#94aa89" opacity=".23"/>
+      <use href="#bankInk" stroke="#a8bba5" opacity=".17" stroke-width=".7"/>
+    </g>
+    <use href="#water" fill="url(#river)"/>
+    <use href="#waterLine" fill="none" stroke="#9fd0d9" stroke-opacity=".56" stroke-width="1.05"/>
+    <path d="M513 233l17-3m20 36 9 5m-29 24 16-7m-56 18 15-5M795 221l30-5m-1 2 25-4" fill="none" stroke="#bfd7c9" stroke-opacity=".33" stroke-width=".85" stroke-linecap="round"/>
+    <path fill="url(#lower)" d="M0 0H880V324H0Z"/><path fill="url(#quiet)" d="M0 0H880V324H0Z"/>
+  </g>
+  <path d="M40 112H920V436H40Z" fill="none" stroke="#536680" stroke-opacity=".47"/>
+
+  <g transform="translate(40 488)" clip-path="url(#frame)">
+    <path fill="url(#surveySky)" d="M0 0H880V324H0Z"/><path fill="url(#skyLight)" opacity=".3" d="M0 0H880V324H0Z"/>
+    <use href="#farShape" fill="#333f58"/>
+    <use href="#farShape" fill="none" stroke="#9da4b7" stroke-opacity=".24" stroke-width=".8"/>
+    <use href="#ridge" fill="url(#surveySlope)" stroke="#a5b9b3" stroke-opacity=".68" stroke-width=".9"/>
+    <g clip-path="url(#ridgeClip)">
+      <path d="M0 0H880V324H0Z" fill="url(#screen)"/>
+      <use href="#ridgeInk" stroke="#a7bcb2" stroke-width=".82" opacity=".63"/>
+      <use href="#ridgeInk" transform="translate(0 5.5)" stroke="#849d96" stroke-width=".5" opacity=".33"/>
+      <path d="M553 104 564 146 553 173 537 191M762 92l-10 45-31 40m43-52 36 55M608 135l-8 30 8 20" fill="none" stroke="#bcc6af" stroke-dasharray="1.4 4.2" stroke-opacity=".6" stroke-width="1"/>
+    </g>
+    <use href="#rightBank" fill="#273f43" stroke="#9cb6a4" stroke-opacity=".53" stroke-width=".8"/>
+    <g clip-path="url(#bankClip)">
+      <path d="M0 0H880V324H0Z" fill="url(#screen)"/>
+      <path d="M880 201C817 199 805 205 782 215C749 227 729 244 688 238C641 231 606 216 576 221L575 228C613 228 638 237 689 245C726 251 750 238 793 221C817 211 850 206 880 209Z" fill="#94ad94" opacity=".14"/>
+      <use href="#bankInk" stroke="#a9c3a8" opacity=".65" stroke-width=".74"/>
+      <use href="#bankInk" transform="translate(0 5)" stroke="#7e9b83" opacity=".32" stroke-width=".56"/>
+    </g>
+    <use href="#water" fill="#5494a7"/><use href="#waterLine" fill="none" stroke="#9bd2d8" stroke-opacity=".7" stroke-width="1.05"/>
+    <path d="M727 127v-8m-4 4h8M686 145v-8m-4 4h8M760 90v-7m-4 3h8M493 236l-10 1m4-5 1 8M550 263l12 4m-6-7-2 9" fill="none" stroke="#c2cdba" stroke-opacity=".75" stroke-width=".8"/>
+    <path fill="url(#lower)" opacity=".56" d="M0 0H880V324H0Z"/><path fill="url(#quiet)" d="M0 0H880V324H0Z"/>
+  </g>
+  <path d="M40 488H920V812H40Z" fill="none" stroke="#536680" stroke-opacity=".47"/>
+  <path d="M40 830H920" stroke="#39475a"/>
+</svg>

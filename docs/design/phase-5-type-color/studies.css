@@ -1,0 +1,488 @@
+/* Phase 5 overlay only. The consolidated board still owns geometry and behavior. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../../../fonts/jakarta.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("../../../fonts/inter.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --midnight: #0F1728;
+  --warm-white: #F7F4EF;
+  --cobalt: #2F5BFF;
+  --violet: #6E59D9;
+  --cyan: #53C7E8;
+  --lime: #B7E36A;
+  --sage: #89A88D;
+  --mist: #DDE6DE;
+  --apricot: #EAB39B;
+  --navigation-blue: #10264F;
+
+  --study-display: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --study-read: Inter, system-ui, sans-serif;
+  --study-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --study-twilight: #111B31;
+  --study-indigo: #171E3A;
+  --study-night-violet: #282147;
+  --study-blue-night: #111C2D;
+  --study-violet-paper: #F0EEF3;
+  --study-ivory: #F1E9DE;
+  --study-lilac: #E6E7F2;
+  --study-mist-paper: #EDF1EA;
+
+  --study-focus: var(--cyan);
+  --study-select-ink: var(--midnight);
+  --study-select-fill: var(--cyan);
+  background: var(--midnight);
+  font-family: var(--study-read);
+}
+
+body {
+  background-color: var(--midnight);
+  color: var(--warm-white);
+  line-height: 1.6;
+}
+
+/* Shared light roles; the open page is the reading surface, not a card. */
+.chapter {
+  --paper: var(--warm-white);
+  --ink: var(--midnight);
+  --quiet: #49566A;
+  --line: #AAB3B8;
+  --study-copy: #263449;
+  --study-edge: #637286;
+  --study-focus: var(--cobalt);
+  --study-link-hover: #2846A4;
+  --study-selected: #DCE4FC;
+  --study-fill: var(--navigation-blue);
+  --study-fill-ink: var(--warm-white);
+  --study-fill-hover: #253E75;
+  --study-reserve: #EBE7E0;
+  --study-select-fill: #DCE4FC;
+  --study-env-start: #E9EBE2;
+  --study-env-end: var(--mist);
+  --study-env-ink: #40546B;
+
+  background-color: var(--paper);
+  color: var(--study-copy);
+  border-color: var(--line);
+  color-scheme: light;
+}
+
+/* A · Original Luminous rhythm. B inherits the polarity and remaps whole grounds. */
+#home,
+#projects,
+#contact {
+  --paper: var(--midnight);
+  --ink: var(--warm-white);
+  --quiet: #B9CADC;
+  --line: #46556E;
+  --study-copy: #E2E8F1;
+  --study-edge: #8799B3;
+  --study-focus: var(--cyan);
+  --study-link-hover: var(--cyan);
+  --study-selected: #303E58;
+  --study-fill: var(--lime);
+  --study-fill-ink: var(--midnight);
+  --study-fill-hover: #C9EA8C;
+  --study-reserve: #1C263A;
+  --study-select-fill: var(--cyan);
+  --study-env-start: #14213D;
+  --study-env-end: #293359;
+  --study-env-ink: #DBE6F3;
+  color-scheme: dark;
+}
+
+#experience {
+  --paper: var(--study-violet-paper);
+  --study-reserve: #E4E2EC;
+  --study-env-start: #E4E4F3;
+  --study-env-end: #DEE7E9;
+}
+
+#projects {
+  --paper: var(--study-twilight);
+  --study-env-start: #192848;
+  --study-env-end: #2C345B;
+}
+
+#resources {
+  --paper: var(--study-mist-paper);
+  --study-reserve: #E0E8E0;
+  --study-env-start: var(--mist);
+  --study-env-end: #DFEBE8;
+}
+
+#contact {
+  --study-env-start: #141E36;
+  --study-env-end: #292C4D;
+}
+
+body[data-study="b"] #home {
+  --paper: var(--study-indigo);
+  --study-reserve: #252E4D;
+  --study-env-start: #203461;
+  --study-env-end: #413983;
+}
+
+body[data-study="b"] #about {
+  --paper: var(--study-ivory);
+  --study-reserve: #E9E2D6;
+  --study-env-start: #E6DECF;
+  --study-env-end: #CDDCCD;
+}
+
+body[data-study="b"] #experience {
+  --paper: var(--study-lilac);
+  --study-reserve: #DBDEEB;
+  --study-env-start: #D9D9EF;
+  --study-env-end: #D8E6ED;
+}
+
+body[data-study="b"] #projects {
+  --paper: var(--study-night-violet);
+  --study-reserve: #342C55;
+  --study-env-start: #293363;
+  --study-env-end: #493C79;
+}
+
+body[data-study="b"] #resources {
+  --paper: var(--mist);
+  --study-reserve: #D1DDD3;
+  --study-env-start: #CBDDCD;
+  --study-env-end: #D9E9E8;
+}
+
+body[data-study="b"] #contact {
+  --paper: var(--study-blue-night);
+  --study-env-start: #18254A;
+  --study-env-end: #3E355F;
+}
+
+/* Same type ramp in both studies: palette is the comparison variable. */
+h1, h2, h3, h4 {
+  font-family: var(--study-display);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.95rem, 5.05vw, 4.45rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.04em;
+  max-width: 11.4em;
+}
+
+h2 {
+  font-size: clamp(1.875rem, 3.95vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -.04em;
+  max-width: 12em;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  font-weight: 750;
+  line-height: 1.16;
+  letter-spacing: -.025em;
+}
+
+h4 {
+  font-size: clamp(1.025rem, 1.45vw, 1.25rem);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+
+:where(.chapter) p:not(.mono, .note),
+.chapter .role-copy ul {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+.chapter .lead {
+  max-width: 64ch;
+  font-size: clamp(1rem, 1.3vw, 1.175rem);
+  line-height: 1.62;
+}
+
+#home .lead { max-width: 60ch; }
+#home, #projects, #contact { line-height: 1.65; }
+#home .lead, #projects .lead, #contact .lead { line-height: 1.65; }
+
+.identity {
+  color: var(--ink);
+  font-size: clamp(1.05rem, 1.55vw, 1.375rem);
+  line-height: 1.35;
+}
+
+/* The source heading is a single text node. Do not paint specific wrapped lines. */
+.study-display-accent { color: var(--cyan); }
+.study-project-status {
+  color: var(--ink);
+  font-family: var(--study-read);
+  font-weight: 650;
+  letter-spacing: normal;
+}
+
+.mono, .env, .placeholder,
+.desktop-roles button span, #resource-position {
+  font: 400 .8125rem / 1.5 var(--study-mono);
+  letter-spacing: .035em;
+  color: var(--quiet);
+}
+
+.project-slot .mono, .resource .mono, .role-copy .mono,
+.role-disclosure .meta, .desktop-roles button span, #resource-position {
+  text-transform: none;
+  letter-spacing: .015em;
+}
+
+.note, .counts li {
+  color: var(--quiet);
+  font-size: .875rem;
+  line-height: 1.55;
+}
+
+.counts strong {
+  color: var(--metric-ink, var(--ink));
+  font: 400 clamp(1.625rem, 3.9vw, 3.1rem) / 1 var(--study-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+}
+
+.counts li:first-child { --metric-ink: #2846A4; }
+.counts li:nth-child(2) { --metric-ink: #534592; }
+
+/* Placeholder media are intentionally opaque, labeled and dashed. Only the
+   already-reserved environmental regions carry provisional color transitions. */
+.placeholder {
+  background-color: var(--study-reserve);
+  border-color: var(--study-edge);
+}
+
+.placeholder strong {
+  color: var(--ink);
+  font: 650 .875rem / 1.35 var(--study-read);
+  letter-spacing: normal;
+}
+
+.future strong { text-transform: none; }
+.env {
+  color: var(--study-env-ink);
+  background-color: var(--study-env-start);
+  background-image: linear-gradient(108deg, var(--study-env-start), var(--study-env-end));
+}
+
+.method-figure svg g {
+  fill: var(--study-reserve);
+  stroke: var(--study-link-hover);
+}
+
+.method-network { stroke: var(--quiet); }
+.method-direction { stroke: var(--study-link-hover); }
+.method input[type="radio"] { accent-color: var(--navigation-blue); }
+.method label:has(:checked) { text-decoration-thickness: .12em; }
+
+/* Consistent affordances without color-only state, including forced colors. */
+.chapter a, .chapter summary { color: var(--ink); }
+a, summary { text-underline-offset: .22em; }
+.chapter summary { font-weight: 625; }
+.project-slot summary, .all-work summary, .test-settings summary { text-decoration: underline; }
+
+button, select, .action, .chapter-footer a, .contact-actions a {
+  font-size: .9375rem;
+  font-weight: 625;
+  line-height: 1.4;
+}
+
+select { font-weight: 500; }
+button, select, .action {
+  border-color: var(--study-edge);
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.action { text-decoration-thickness: .08em; }
+
+.chapter .primary,
+.chapter #method-next:not([aria-disabled="true"]) {
+  color: var(--study-fill-ink);
+  background-color: var(--study-fill);
+  border-color: var(--study-fill);
+}
+
+.chapter #method-prev:not([aria-disabled="true"]) {
+  border-color: var(--study-edge);
+}
+
+button[aria-pressed="true"]:not([data-role]) {
+  color: var(--ink);
+  background-color: var(--study-selected);
+  border-color: var(--study-focus);
+  text-decoration: underline;
+  text-decoration-thickness: .12em;
+}
+
+.desktop-roles button[aria-pressed="true"] {
+  background-color: var(--study-selected);
+  border-block-start-color: var(--study-focus);
+}
+
+.desktop-roles li:last-child button[aria-pressed="true"] {
+  border-block-end-color: var(--study-focus);
+}
+
+button[aria-disabled="true"],
+.method-detail button[aria-disabled="true"] {
+  color: var(--quiet);
+  background-color: var(--study-reserve);
+  border-color: var(--study-edge);
+  border-style: dashed;
+}
+
+@media (hover: hover) {
+  a:hover, .chapter a:hover, .chapter summary:hover {
+    color: var(--study-link-hover);
+    text-decoration-thickness: .13em;
+  }
+
+  button:not([aria-disabled="true"]):hover {
+    border-color: var(--study-focus);
+    text-decoration: underline;
+  }
+
+  .chapter .primary:hover,
+  .chapter #method-next:not([aria-disabled="true"]):hover {
+    color: var(--study-fill-ink);
+    background-color: var(--study-fill-hover);
+    border-color: var(--study-fill-hover);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--study-focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--study-select-ink);
+  background-color: var(--study-select-fill);
+}
+
+/* The prototype's navigation is the same blue in every chapter and study. */
+.site-header, .menu-panel, .skip {
+  --paper: var(--navigation-blue);
+  --ink: var(--warm-white);
+  --quiet: #D1DDEE;
+  --line: #526784;
+  --study-edge: #9AAECC;
+  --study-link-hover: var(--cyan);
+  --study-selected: #273D64;
+  background-color: var(--paper);
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+.brand {
+  font-family: var(--study-display);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+.brand span { color: var(--cyan); }
+.desktop-nav a, .menu-panel nav a {
+  font-size: .9375rem;
+  font-weight: 550;
+}
+
+.site-header [aria-current="location"] {
+  color: var(--ink);
+  font-weight: 750;
+  text-decoration-color: var(--cyan) !important;
+  text-decoration-thickness: .14em !important;
+}
+
+.desktop-tools a, .mobile-menu summary { font-weight: 650; }
+.ready .mobile-menu::after {
+  background: linear-gradient(to right, var(--cyan) var(--progress, 16.67%), #4D627E 0);
+}
+
+.chapter-rail {
+  --study-dot: #707B90;
+  --study-focus: var(--study-dot);
+}
+
+@supports selector(body:has(#home[data-active])) {
+  .chapter-rail {
+    --study-dot: #49566A;
+    --study-focus: var(--cobalt);
+  }
+
+  body:has(#home[data-active], #projects[data-active], #contact[data-active]) .chapter-rail {
+    --study-dot: #B9CADC;
+    --study-focus: var(--cyan);
+  }
+}
+
+.chapter-rail a::before { border-color: var(--study-dot); }
+.chapter-rail [aria-current="location"]::before {
+  background-color: var(--study-dot);
+  outline: 1px solid var(--study-focus);
+  outline-offset: 3px;
+}
+
+/* Isolated review chrome, hidden externally for clean chapter captures. */
+.study-toolbar {
+  --paper: var(--warm-white);
+  --ink: var(--midnight);
+  --study-edge: #637286;
+  --study-focus: var(--cobalt);
+  --study-link-hover: #2846A4;
+  --study-select-fill: #DCE4FC;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem .85rem;
+  padding: .4rem var(--gutter);
+  border-bottom: 1px solid var(--study-edge);
+  background-color: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+  font-size: .875rem;
+}
+
+.study-toolbar label { font-weight: 650; }
+.study-toolbar select { font-size: inherit; }
+
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+  .site-header [aria-current="location"] { text-decoration-color: currentColor !important; }
+  .chapter .primary, .chapter #method-next:not([aria-disabled="true"]) {
+    border-color: ButtonText;
+  }
+  .chapter-rail [aria-current="location"]::before {
+    outline: 1px solid Highlight;
+  }
+  .env, .ready .mobile-menu::after { background-image: none; }
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 6 · The same horizon</title>
+<style>
+  :root { color-scheme: dark; background: #111c2d; color: #f7f4ef; font: 100%/1.55 system-ui, sans-serif; }
+  body { margin: 0; }
+  main { width: min(68rem, 100% - 2rem); margin: 2rem auto; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(1.8rem, 5vw, 3.25rem); line-height: 1.12; letter-spacing: -.045em; }
+  h2 { font-size: 1.05rem; }
+  .eyebrow { color: #b9cadc; font-size: .85rem; margin-block-end: .35rem; }
+  header p:last-child, .note { margin-block: .5rem 1rem; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block-end: .85rem; }
+  .slider { display: grid; min-width: min(100%, 14rem); flex: 1; }
+  input { width: 100%; min-height: 44px; margin: 0; accent-color: #53c7e8; }
+  button { font: inherit; color: inherit; background: #10264f; border: 1px solid #9aaecc; border-radius: .4rem; min-height: 44px; padding: .4rem .75rem; }
+  button[aria-pressed="true"] { color: #111c2d; background: #b7e36a; }
+  :focus-visible { outline: 2px solid #53c7e8; outline-offset: 3px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+  .card { border-block-start: 1px solid #8799b3; padding-block-start: .65rem; }
+  .card p { margin-block: .25rem; color: #b9cadc; }
+  .frame { position: relative; aspect-ratio: 480 / 216; background: #171e3a; overflow: hidden; pointer-events: none; }
+  .frame > :is(svg, img, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .frame > .band { top: calc(42 / 216 * 100%); height: calc(81 / 216 * 100%); }
+  .frame > [hidden], [hidden] { display: none; }
+  .note { color: #b9cadc; }
+  @media (max-width: 42rem) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (forced-colors: active) {
+    .frame, .controls { display: none; }
+    :focus-visible { outline-color: Highlight; }
+  }
+</style>
+<main>
+  <header>
+    <p class="eyebrow">PHASE 6 / DISPOSABLE RENDERING STUDY</p>
+    <h1>The same horizon</h1>
+    <p>Compare one Resources → Contact seam. The bridge, river bend and ridge hold while the city is revealed through a lifting veil. These are diagrammatic test shapes, not artwork proposals.</p>
+  </header>
+  <div class="controls" hidden id="controls">
+    <button type="button" id="resources">Resources</button>
+    <button type="button" id="contact">Contact</button>
+    <button type="button" id="pause" aria-pressed="false">Pause scene</button>
+    <div class="slider">
+      <label for="progress">Manual progress <span id="value" aria-hidden="true">0%</span></label>
+      <input id="progress" type="range" min="0" max="100" value="0" step="1" aria-describedby="instructions">
+    </div>
+  </div>
+  <p class="note" id="instructions">Select either endpoint, or scrub with touch, pointer or arrow keys. Pause and reduced motion show discrete stills. Nothing runs at rest.</p>
+  <noscript><p class="note">Scripts are off. The registered Resources still is shown in all four frames.</p></noscript>
+
+  <!-- The identical source layers feed CSS, static plates and the GL textures. -->
+  <svg id="fixture" width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky-ink" x2="0" y2="1" gradientUnits="objectBoundingBox">
+        <stop stop-color="#171e3a"/><stop offset=".56" stop-color="#51436d"/><stop offset="1" stop-color="#25264d"/>
+      </linearGradient>
+      <linearGradient id="water-ink" x2="0" y2="1" gradientUnits="objectBoundingBox">
+        <stop stop-color="#525f82"/><stop offset="1" stop-color="#447b91"/>
+      </linearGradient>
+      <radialGradient id="mist-ink">
+        <stop stop-color="#9295b8"/><stop offset="1" stop-color="#9295b8" stop-opacity="0"/>
+      </radialGradient>
+      <g id="sky">
+        <path fill="url(#sky-ink)" d="M0 0h480v216H0z"/>
+        <path fill="#2b3156" d="M0 104 54 64 87 82 136 49 192 91 221 74 286 105 344 79 380 96 437 64 480 96V216H0Z"/>
+        <path fill="#43546a" d="M0 120 46 105 90 118 145 84 187 104 227 92 281 116 320 102 373 111 425 91 480 108V216H0Z"/>
+      </g>
+      <g id="city">
+        <path fill="#9c9cbc" d="M231 115V97h17v-7h15v25zm38 0V82h8V68h12v14h10v33zm32 0V94h13v-9h18v30zm35 0V82h11V70h8v12h12v33zm34 0V96h12v-7h22v26z"/>
+        <path fill="#5c6381" d="M289 68v14h10v33h-10zm43 17v30h-8V85zm23-15v12h12v33h-12zm49 19v26h-10V89z"/>
+        <path fill="none" stroke="#f7ddbe" stroke-width="1.5" d="M274 92h9m-9 5h9m-9 5h9m22 1h12m-12 5h12m18-12h9m-9 5h9m25 7h12"/>
+      </g>
+      <g id="bank">
+        <path fill="#314d56" d="M0 126 60 116 112 127 166 109 206 115 234 113 265 115 321 112 371 114 412 100 480 113v103H0Z"/>
+        <path fill="url(#water-ink)" d="M263 114q-47 12-36 23t77 20q44 10-29 59H105q109-45 105-59t-17-25 49-18Z"/>
+        <path fill="none" stroke="#7ca5b2" stroke-opacity=".6" d="M261 116q-52 7-53 18t53 16m-8 6q62 8 14 30m-11 6-32 18"/>
+        <path fill="#24394a" d="M0 165 62 153l60 11 44-10 23 9-84 53H0zm480-26-60 1-45 22-56 2q-7 20-44 52h205Z"/>
+        <path fill="none" stroke="#809c93" stroke-width="1.5" d="M74 129h47l31-10 28 1m119 12 44 1 21-11 53 1"/>
+        <path fill="#b7e36a" d="M117 127h3v3h-3zm244-6h3v3h-3z"/>
+        <!-- Anchor: deck (175–231, 136), fixed in every path and state. -->
+        <path fill="none" stroke="#cfbfd0" stroke-width="2" d="M175 136h56m-50 0q21-24 43 0m-37-5v5m30-5v5"/>
+        <path fill="none" stroke="#aea1b6" stroke-width="2" d="M180 137v8m45-8v8"/>
+      </g>
+      <g id="veil"><ellipse cx="308" cy="82" rx="111" ry="39" fill="url(#mist-ink)"/></g>
+      <!-- Precomposed, independently selectable vector plates; optional raster exports use these exact views. -->
+      <g id="plate-0"><use href="#sky"/><use href="#bank"/><use href="#veil" opacity=".68"/></g>
+      <g id="plate-1"><use href="#sky"/><use href="#city" opacity=".5"/><use href="#bank"/><use href="#veil" opacity=".40" transform="translate(4)"/></g>
+      <g id="plate-2"><use href="#sky"/><use href="#city"/><use href="#bank"/><use href="#veil" opacity=".12" transform="translate(8)"/></g>
+    </defs>
+  </svg>
+
+  <div class="grid">
+    <section class="card">
+      <h2>A · Layered parallax</h2>
+      <p>Held terrain and bridge · CSS depth on the air layer.</p>
+      <div class="frame" id="a" aria-hidden="true"><svg viewBox="0 0 480 216"><use href="#plate-0"/></svg></div>
+    </section>
+    <section class="card">
+      <h2>B · Pre-rendered cumulative</h2>
+      <p>Three registered plates · nearest still, no live mixing.</p>
+      <div class="frame" id="b" aria-hidden="true"><svg viewBox="0 0 480 216"><use href="#plate-0"/></svg></div>
+    </section>
+    <section class="card">
+      <h2>C · Lightweight WebGL</h2>
+      <p>Four textured quads · registered depth layers, not 3D.</p>
+      <div class="frame" id="c" aria-hidden="true"><svg viewBox="0 0 480 216"><use href="#plate-0"/></svg></div>
+      <p id="c-status">Still available.</p>
+    </section>
+    <section class="card">
+      <h2>D · Hybrid</h2>
+      <p>Authored fixed geography · bounded live veil only.</p>
+      <div class="frame" id="d" aria-hidden="true"><svg viewBox="0 0 480 216"><use href="#plate-0"/></svg></div>
+      <p id="d-status">Still available.</p>
+    </section>
+  </div>
+</main>
+<script src="probe.js" defer></script>
+</html>

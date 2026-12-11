@@ -1,0 +1,83 @@
+/* Screenshot-only material studies injected into the approved Study B board. */
+body[data-study][data-material] .chapter {
+  background-repeat: no-repeat;
+}
+
+body[data-study][data-material] #home {
+  background-image:
+    linear-gradient(0deg, #171e3a 0, #171e3a05 22%),
+    linear-gradient(90deg, #171e3a 0 42%, #171e3ac4 55%, #171e3a18 88%),
+    var(--study-scene);
+  background-size: cover, cover, 100% auto;
+  background-position: center, center, center bottom;
+}
+
+body[data-study][data-material] #home .home-ground {
+  background: transparent;
+}
+
+body[data-study][data-material] #experience {
+  background-image:
+    radial-gradient(ellipse 53% 23% at 90% 13%, #e6e7f242, #e6e7f2 93%),
+    var(--study-scene);
+  background-size: cover, min(60%, 860px) auto;
+  background-position: center, right top;
+}
+
+body[data-study][data-material] #projects {
+  background-image:
+    radial-gradient(ellipse at 91% 10%, #28214738, #282147 51%),
+    var(--study-scene);
+  background-size: cover, 83% auto;
+  background-position: center, right top;
+}
+
+body[data-study][data-material] #projects .project-intro,
+body[data-study][data-material] #experience .role-panel {
+  background: transparent;
+}
+
+body[data-study][data-material] #projects .env {
+  background: linear-gradient(90deg, #192848 6%, #192848bf 48%, #19284815), var(--study-scene) right 66% / cover;
+}
+
+/* Compare the same art under one soft tint per reading region. Boxes and gaps
+   are untouched; the translucent interior has an opaque chapter ground below. */
+[data-material="tinted"] #home .home-stage > .stack {
+  background: linear-gradient(98deg, #171e3a, #20294c 56%, #20294c00 100%);
+}
+
+[data-material="tinted"] #experience .desktop-role-detail,
+[data-material="tinted"] #experience .mobile-roles {
+  background:
+    linear-gradient(112deg, #f7f4efdd 12%, #e6e7f200 93%),
+    linear-gradient(90deg, #e6e7f250, #e6e7f2);
+  box-shadow: 0 12px 28px -24px #24375470;
+}
+
+body[data-study][data-material="tinted"] #projects .project-intro {
+  background:
+    linear-gradient(90deg, #2e294eef 50%, #28214773 100%),
+    var(--study-grain) center / cover;
+  background-blend-mode: multiply, normal;
+}
+
+@media (max-width: 42rem) {
+  body[data-study][data-material] #home {
+    background-size: cover, auto 59%;
+    background-position: center, 82% bottom;
+    background-image:
+      linear-gradient(180deg, #171e3a 0 49%, #171e3a30 71%, #171e3a55 91%, #171e3a),
+      var(--study-scene);
+  }
+  body[data-study][data-material] #experience,
+  body[data-study][data-material] #projects {
+    background-size: cover, auto 28%;
+  }
+  body[data-study][data-material] #experience {
+    background-image: linear-gradient(180deg, #e6e7f2cf 0 14%, #e6e7f2 32%), var(--study-scene);
+  }
+  body[data-study][data-material] #projects {
+    background-image: linear-gradient(180deg, #282147b8 0 15%, #282147 36%), var(--study-scene);
+  }
+}

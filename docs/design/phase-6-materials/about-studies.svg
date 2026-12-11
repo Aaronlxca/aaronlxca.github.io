@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="735" viewBox="0 0 1220 735" role="img" aria-labelledby="title desc">
+  <title id="title">Two static Hybrid methodology studies</title>
+  <desc id="desc">Both treatments use the same four inputs, two convergences and one outlet. Terrain survey begins with contours and separate sources. Watershed ledger begins with isolated channel branches and marks decision dependencies. In both, state two connects the same sources and state three emphasizes one path to the same outlet.</desc>
+  <defs>
+    <style>
+      text{font-family:Inter,Arial,sans-serif;fill:#0f1728}
+      .title{font-size:35px;font-weight:750}.subtitle{font-size:15px;fill:#49566a}
+      .row{font-size:19px;font-weight:750}.caption{font-size:16px;font-weight:700}
+      .fine{font-size:13.5px;fill:#49566a}.mono{font:12px "IBM Plex Mono",Consolas,monospace;fill:#49566a}
+      .bed{fill:#e3e7da;stroke:#aebbaa;stroke-width:.7}.contour{fill:none;stroke:#77948a;stroke-width:1;opacity:.53}
+      .edge{fill:none;stroke:#607984;stroke-width:2;stroke-dasharray:4 5}
+      .linked{fill:none;stroke:#345c85;stroke-width:3;stroke-linecap:round}
+      .route{fill:none;stroke:#203d7a;stroke-width:6;stroke-linecap:round}
+      .node{fill:#f7f4ef;stroke:#274762;stroke-width:2}
+      .accent{fill:#b7e36a;stroke:#203d7a;stroke-width:2}
+    </style>
+    <g id="terrain">
+      <path class="bed" d="M6 34Q54-5 117 14q51 15 86-3c54-22 110 8 120 43s-28 40-33 68c-5 32 14 34-11 54-30 22-91-7-123-6-59 2-139 23-153-26-6-20 10-34 8-51C9 70-8 50 6 34Z"/>
+      <g class="contour">
+        <path d="M16 43q43-42 100-20c21 8 38 22 62 25 47 7 76-40 119-17 38 22 13 42-15 59-19 10-26 62-10 72"/>
+        <path d="M20 50q44-37 89-19c25 11 44 37 69 38 42 2 85-47 119-26 27 16-12 39-29 47-31 17-33 59-16 83"/>
+        <path d="M25 61q33-29 75-21c37 10 47 54 80 51 44-5 91-62 108-36 10 15-30 22-49 46-18 21-17 43 2 76"/>
+        <path d="M28 72q31-21 66-23c42-3 49 66 89 61 30-4 54-36 76-38-26 25-51 47-34 80l12 21"/>
+        <path d="M21 88q46-42 72-25c24 15 49 70 90 62q23-5 49-29M22 148q48-34 90-10c21 12 26 15 47 14 29 0 47-22 51-41"/>
+        <path d="M13 153q42-27 78-16c24 7 35 22 63 22q32 0 48-11M46 164q44-21 76 1m105-3q27 4 44 8"/>
+      </g>
+    </g>
+    <g id="channels">
+      <path d="M45 49C74 36 86 82 108 89s26 9 47 18M82 118c25-11 24-24 36-24l37 13m83-65c-29 10-31 40-43 52l-40 13m103 4c-33 22-63 17-87 8l-16-12q32 27 75 39l56 20"/>
+    </g>
+    <g id="points">
+      <circle class="node" cx="45" cy="49" r="6"/><circle class="node" cx="82" cy="118" r="6"/>
+      <rect class="node" x="232" y="36" width="12" height="12"/><rect class="node" x="252" y="105" width="12" height="12"/>
+      <circle class="node" cx="286" cy="166" r="6"/>
+    </g>
+    <g id="separate">
+      <path class="linked" stroke-dasharray="2 6" d="M45 49q23-8 38 19m-1 50q12-6 17-12m139-64q-16 7-23 22m43 47q-16 11-28 13"/>
+      <use href="#points"/>
+    </g>
+    <g id="connected">
+      <use href="#channels" class="linked"/>
+      <use href="#points"/>
+      <circle class="node" cx="118" cy="94" r="5"/><circle class="accent" cx="155" cy="107" r="7"/>
+    </g>
+    <g id="resolved">
+      <use href="#channels" class="edge"/>
+      <path class="route" d="M45 49C74 36 86 82 108 89s26 9 47 18q32 27 75 39l56 20"/>
+      <use href="#points"/><circle class="accent" cx="155" cy="107" r="7"/>
+      <circle class="accent" cx="286" cy="166" r="8"/>
+    </g>
+    <g id="ledger">
+      <path d="M0 10h318M0 70h318M0 130h318M0 190h318M2 7v183M102 7v183M202 7v183M302 7v183" stroke="#b8c8c3" stroke-width=".7" stroke-dasharray="2 5"/>
+      <path d="M35 46h-16m68 72h16m131-80h-22m50 73h19m6 58h24" stroke="#77948a"/>
+    </g>
+  </defs>
+  <rect width="1220" height="735" fill="#f1e9de"/>
+  <text x="44" y="59" class="title">One watershed, two readings</text>
+  <text x="46" y="86" class="subtitle">About · Art and diagram study. These are three stills of one system in each treatment.</text>
+  <path d="M44 108h1132M44 447h1132" fill="none" stroke="#aeb5af"/>
+  <text x="44" y="142" class="row">A · Terrain survey</text>
+  <text x="44" y="167" class="fine">Contour density locates slopes; drainage ties isolated observations to a usable outlet.</text>
+  <g transform="translate(47 193)">
+    <use href="#terrain"/><use href="#separate"/>
+    <text y="218" class="caption">01 · Break it down</text><text y="241" class="fine">Four source areas; the outlet stays in view.</text>
+  </g>
+  <g transform="translate(439 193)">
+    <use href="#terrain"/><use href="#connected"/>
+    <text y="218" class="caption">02 · Connect the pieces</text><text y="241" class="fine">Read the two convergences in context.</text>
+  </g>
+  <g transform="translate(831 193)">
+    <use href="#terrain"/><use href="#resolved"/>
+    <text y="218" class="caption">03 · Turn understanding into action</text><text y="241" class="fine">One route leads to the existing outlet.</text>
+  </g>
+  <text x="44" y="479" class="row">B · Watershed ledger</text>
+  <text x="44" y="504" class="fine">Precise dependencies and connection types take priority over relief; nodes stay in geographic positions.</text>
+  <g transform="translate(47 526)">
+    <use href="#ledger"/><use href="#separate"/>
+    <text x="13" y="40" class="mono">01</text><text x="49" y="141" class="mono">02</text>
+    <text x="205" y="33" class="mono">03</text><text x="271" y="105" class="mono">04</text>
+  </g>
+  <g transform="translate(439 526)">
+    <use href="#ledger"/><use href="#connected"/>
+    <text x="102" y="74" class="mono">MERGE A</text><text x="134" y="138" class="mono">MERGE B</text>
+  </g>
+  <g transform="translate(831 526)">
+    <use href="#ledger"/><use href="#resolved"/>
+    <text x="64" y="51" class="mono">RETAINED ROUTE</text><text x="254" y="195" class="mono">OUTLET</text>
+  </g>
+</svg>

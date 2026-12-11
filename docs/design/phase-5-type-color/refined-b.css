@@ -1,0 +1,184 @@
+/* Phase 5 / Study B refinement. Type, palette and the remaining chapters are
+   inherited. All new geometry is provisional, not an artwork or motion spec. */
+
+/* Home: 8:4 open reading/reservation columns above a soft headwaters field.
+   At 1440px, the SVG box is about 367 × 477px, with no surrounding panel. */
+#home .home-rail {
+  align-self: end;
+  justify-items: center;
+}
+
+#home .portrait {
+  display: block;
+  width: min(100%, clamp(13.25rem, 63vw, 18rem));
+  height: auto;
+  aspect-ratio: 336 / 436;
+}
+
+#home .portrait path {
+  fill: none;
+  stroke: #a4a4a4;
+  stroke-width: 1.6;
+  stroke-dasharray: 7 6;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+#home .home-ground {
+  margin-top: 0;
+  border: 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to bottom, var(--paper), transparent 85%),
+    linear-gradient(108deg, var(--study-env-start), var(--study-env-end));
+}
+
+.home-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem 1.25rem;
+  padding-block: .35rem;
+}
+
+@media (min-width: 42rem) {
+  #home .portrait { width: min(100%, clamp(17rem, 25.5vw, 25rem)); }
+}
+
+@media (min-width: 64rem) {
+  #home .home-stage { gap: clamp(2.5rem, 6vw, 7rem); }
+  #home .before-footer { margin-bottom: clamp(1.4rem, 3.2vh, 2.5rem); }
+}
+
+/* About: native selectors; the overlaid grid rows reserve the tallest real
+   state, including its open concept/example space, without clipping prose. */
+body:not(.ready) .method fieldset { display: none; }
+body:not(.ready) .method-steps > li + li { margin-top: 1.5rem; }
+
+.method fieldset .controls { gap: .45rem .65rem; }
+.method legend { margin-bottom: .5rem; }
+
+.method label {
+  gap: .55rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--study-edge);
+  color: var(--ink);
+  font-size: .9375rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.method label input {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0;
+}
+
+.method label:has(:checked) {
+  background: var(--study-selected);
+  border-color: var(--navigation-blue);
+  box-shadow: inset 0 -2px var(--navigation-blue);
+}
+
+.method label:has(:focus-visible) {
+  outline: 2px solid var(--study-focus);
+  outline-offset: 3px;
+}
+
+.method .method-support {
+  margin-top: 1rem;
+  gap: .65rem clamp(.9rem, 2vw, 1.75rem);
+}
+
+.method-support > div {
+  min-block-size: 4.75rem;
+  border-top: 1px dashed var(--study-edge);
+  padding-top: .65rem;
+}
+
+.method-support dd { max-width: 46ch; }
+
+/* Experience: a shared origin below the mode controls, a 3:7 chronology /
+   professional detail split, and no top row reserved for a scene. */
+.experience-views {
+  margin-top: clamp(1.5rem, 3.2vw, 2.5rem);
+  align-items: stretch;
+}
+
+.experience-views button { padding-inline: .85rem; }
+
+.experience-views button[aria-pressed="true"] {
+  color: var(--study-fill-ink);
+  background: var(--study-fill);
+  border-color: var(--study-fill);
+}
+
+.role-stage,
+.education-view { margin-top: clamp(1.25rem, 2.75vw, 2.5rem); }
+
+.education-view {
+  display: grid;
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4.25rem);
+}
+
+.education-view section,
+.education-view .training {
+  min-width: 0;
+  border-top: 1px solid var(--study-edge);
+}
+
+.education-view h3,
+.education-view summary {
+  padding-block: .75rem;
+  font: 750 clamp(1.25rem, 1.9vw, 1.75rem) / 1.16 var(--study-display);
+  letter-spacing: -.025em;
+  color: var(--ink);
+}
+
+.education-view summary { text-decoration: underline; }
+
+.academic-list > li,
+.training-list > li {
+  padding-block: .7rem;
+  border-top: 1px solid var(--line);
+}
+
+.academic-list h4 { margin-block: .25rem; }
+.academic-list p:last-child { max-width: 40ch; }
+
+.training-list > li {
+  display: grid;
+  gap: .1rem .8rem;
+}
+
+.training-list strong {
+  color: var(--ink);
+  font-weight: 625;
+}
+
+@media (min-width: 42rem) {
+  .education-view { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+}
+
+@media (min-width: 64rem) {
+  .ready .desktop-role-detail {
+    border-top: 1px solid var(--study-edge);
+  }
+
+  .desktop-role-detail .role-panel { padding-top: .75rem; }
+
+  .training-list > li {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+@media (forced-colors: active) {
+  #home .home-ground { background-image: none; }
+  #home .portrait path { stroke: GrayText; }
+  .method label:has(:checked),
+  .experience-views button[aria-pressed="true"] { border-color: Highlight; }
+  .method label:has(:focus-visible) { outline-color: Highlight; }
+}
